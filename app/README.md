@@ -42,6 +42,12 @@ The Android application ID is `com.gamenight.app`; the iOS bundle identifier is
 For Android distribution, configure a production keystore in `android/key.properties`
 and Gradle. iOS builds require macOS and Xcode with Apple signing configured.
 
+Google Cast for the TV quest map is enabled by adding
+`--dart-define=CAST_APP_ID=<id>` to any native `flutter run`/`build` command,
+after registering and hosting the receiver (`dart run tool/build_cast_receiver.dart`).
+See [Cast to TV](../docs/cast-to-tv.md#setup-for-google-cast). Without it, the
+TV map uses the browser display only.
+
 ## Tests
 
 ```sh
@@ -51,6 +57,7 @@ dart run tool/build_web.dart         # browser tests run against the release bui
 cd e2e && npm ci && npx playwright install chromium
 npx playwright test tests/gameplay.spec.ts      # journeys, refresh, resume, offline
 npx playwright test tests/screenshots.spec.ts   # writes e2e/shots/<viewport>/*.png
+npx playwright test tests/quest_display.spec.ts # TV display engine, both transports (no web build needed)
 ```
 
 | Suite | What it covers |
@@ -62,6 +69,9 @@ npx playwright test tests/screenshots.spec.ts   # writes e2e/shots/<viewport>/*.
 | `test/app_flow_test.dart` | Home → setup defaults → handover hides the card → play; Time! splash, late-tap guard, wake lock; double-tap can't skip results or start the next clock; Resume/Discard; refresh mid-turn; Trivia reveal; paused overlay |
 | `test/content_test.dart` | 2,300 cards match the manifest, IDs preserved, no editorial keys in runtime decks |
 | `e2e/tests/gameplay.spec.ts` | Real Chromium, release build, Pixel-class viewport: full journeys for all four games, concealment during handover, refresh mid-turn (no time gained), refresh between turns + Resume, discard confirmation, **offline play after first load**, 360×640 layout |
+| `test/cast_test.dart` | Google Cast against a fake Cast device on real sockets: protocol framing, launch and join, state mirroring, connection loss, heartbeat timeout, reconnection and catch-up, address changes, takeover by another phone, recovery after an app restart, launch errors; no card content reaches the TV |
+| `test/cast_sheet_test.dart`, `test/quest_display_test.dart` | The Cast to TV sheet and status pill; the browser display server and long-poll |
+| `e2e/tests/quest_display.spec.ts` | The TV display engine in Chromium over HTTP long-poll and as the Cast receiver: live updates, reconnect overlay and catch-up, ended screen, malformed messages, receiver self-close |
 
 ## Architecture
 
@@ -112,6 +122,17 @@ The host QR uses the existing `qr_flutter` package: 260 logical pixels, circular
 
 The current UI captures are in [`docs/screenshots/`](../docs/screenshots/). They include Home, Referee setup, manual joining, and the host pairing QR; sample pairing details are synthetic and no live credentials are included. The QR capture is from a debug session, so any yellow baseline guides are Flutter diagnostics rather than app text styling; release builds omit them.
 
+## Cast to TV (live quest map)
+
+On native Android and iOS, **Cast to TV** (on the setup screen's quest map card and in the in-game menu) shows the live quest map on a TV: team pins moving along the route, scores, whose turn it is, round progress and the finish. Play continues on the phone, and no card content, answer or control reaches the TV.
+
+Two ways to connect share one display engine (`assets/quest/web/`) and one state feed (`lib/quest/quest_feed.dart`):
+
+- **Google Cast:** pick a Chromecast or Google TV from the sheet. The phone launches a Custom Web Receiver and pushes state over a Cast message channel, using a small Cast v2 sender in Dart with native DNS-SD discovery. It needs a registered, HTTPS-hosted receiver and a `CAST_APP_ID` build define.
+- **TV web browser:** turn on the browser display and open the QR code or address on any smart TV, laptop or tablet on the same Wi-Fi or hotspot. It works fully offline.
+
+Both transports recover on their own from dropped connections, address changes and the phone locking, and a Cast session is rejoined after an app restart. Setup, registration, hosting, behaviour and test coverage are in [docs/cast-to-tv.md](../docs/cast-to-tv.md).
+
 ## Single-device decisions
 
 | Topic | Decision |
@@ -156,6 +177,7 @@ Newly proposed (not in the boards): the paused overlay, the "deck empty" states,
 - Offline was verified in Chromium; Safari/Firefox installation and offline behaviour have not been tested on devices.
 - Local referee transport has automated loopback integration coverage, but two-physical-phone Wi-Fi/hotspot play, cross-platform Android/iOS pairing, camera-denial recovery, screen locking and Wi-Fi changes still require manual verification.
 - An iOS build cannot be produced on Windows; it requires macOS and Xcode.
+- Cast to TV is covered by automated tests against a fake Cast device and a stand-in receiver SDK. Real Chromecast/Google TV play, and compiling the iOS Bonjour discovery code, still need manual verification ([checklist](../docs/cast-to-tv.md#still-needs-a-real-device)). Google Cast needs the TV online once to load the receiver; offline parties use the browser display.
 - The UI is English only (Shona/Ndebele strings were an open item in the design review).
 - No real-world playtest has been run; difficulty mixes and timer lengths are editorial defaults.
 

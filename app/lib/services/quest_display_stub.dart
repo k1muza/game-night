@@ -1,4 +1,3 @@
-import '../model/game_kind.dart';
 import '../session/session_controller.dart';
 import 'quest_display.dart';
 
@@ -21,8 +20,6 @@ class _UnsupportedQuestDisplay extends QuestDisplayService {
   String? get error => null;
   @override
   int get viewers => 0;
-  @override
-  GameKind? lobbyGame;
 
   @override
   Future<void> start() async =>

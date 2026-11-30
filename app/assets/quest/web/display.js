@@ -1,51 +1,81 @@
-// Quest display client. Read-only: long-polls the Game Night app for state
-// (GET api/state?rev=N answers when the state moves past N) and renders it
-// with questBoard. Plain ES2015 + XHR for smart-TV browsers.
+// Quest display client. Read-only: receives the public game state from the
+// Game Night app and renders it with questBoard. Plain ES2015 + XHR for
+// smart-TV browsers.
+//
+// The state arrives through a transport:
+//  - by default, long-polling the app's local web server
+//    (GET api/state?rev=N answers when the state moves past N);
+//  - on a Google Cast receiver, window.questTransport (cast_receiver/receiver.js)
+//    delivers the same state as Cast messages.
+// A transport calls the handlers it is started with: state(s), ended(text)
+// and connection(ok).
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
   var stage = $('stage'), bg = $('bg'), svg = $('ov'), fxCanvas = $('fx');
   var board = window.questBoard;
-  var clientId = Math.random().toString(36).slice(2, 12);
 
-  var rev = -1, fails = 0, ended = false;
+  var ended = false;
   var latest = null;          // last state from the app
   var mapId = null, route = null, loadingMap = null;
   var sessionId = null, celebrated = null, lastScores = {}, winTimer = null;
   var hiRes = Math.max(screen.width || 0, window.innerWidth) * (window.devicePixelRatio || 1) > 2400;
 
   // ------------------------------------------------------------ transport
-  function poll() {
-    var x = new XMLHttpRequest();
-    x.open('GET', 'api/state?rev=' + rev + '&c=' + clientId + '&t=' + Date.now(), true);
-    x.timeout = 40000;
-    x.onload = function () {
-      var msg = null;
-      if (x.status === 200) { try { msg = JSON.parse(x.responseText); } catch (e) { msg = null; } }
-      if (!msg) { fail(); return; }
-      fails = 0;
-      $('conn').classList.add('hidden');
-      if (msg.ended) {
-        ended = true; rev = -1;
-        showIdle('The host ended the quest display. It comes back when they turn it on again.');
-        setTimeout(poll, 3000);
-        return;
+  var httpTransport = {
+    start: function (on) {
+      var clientId = Math.random().toString(36).slice(2, 12);
+      var rev = -1, fails = 0;
+      function poll() {
+        var x = new XMLHttpRequest();
+        x.open('GET', 'api/state?rev=' + rev + '&c=' + clientId + '&t=' + Date.now(), true);
+        x.timeout = 40000;
+        x.onload = function () {
+          var msg = null;
+          if (x.status === 200) { try { msg = JSON.parse(x.responseText); } catch (e) { msg = null; } }
+          if (!msg) { fail(); return; }
+          fails = 0;
+          on.connection(true);
+          if (msg.ended) {
+            rev = -1;
+            on.ended('The host ended the quest display. It comes back when they turn it on again.');
+            setTimeout(poll, 3000);
+            return;
+          }
+          rev = msg.rev;
+          on.state(msg.state);
+          setTimeout(poll, 30);
+        };
+        x.onerror = x.ontimeout = fail;
+        x.send();
       }
+      function fail() {
+        fails++;
+        // a short blip (Wi-Fi roam, phone briefly locked) stays invisible
+        if (fails >= 2) on.connection(false);
+        setTimeout(poll, Math.min(5000, 400 * Math.pow(2, fails)));
+      }
+      poll();
+    }
+  };
+
+  var handlers = {
+    state: function (s) {
       ended = false;
-      rev = msg.rev;
-      latest = msg.state;
+      latest = s;
       render();
-      setTimeout(poll, 30);
-    };
-    x.onerror = x.ontimeout = fail;
-    x.send();
-  }
-  function fail() {
-    fails++;
-    // a short blip (Wi-Fi roam, phone briefly locked) stays invisible
-    if (fails >= 2 && !ended) $('conn').classList.remove('hidden');
-    setTimeout(poll, Math.min(5000, 400 * Math.pow(2, fails)));
-  }
+    },
+    ended: function (text) {
+      ended = true;
+      latest = null;
+      $('conn').classList.add('hidden');
+      showIdle(text);
+    },
+    connection: function (ok) {
+      if (ok || ended) $('conn').classList.add('hidden');
+      else $('conn').classList.remove('hidden');
+    }
+  };
 
   // ------------------------------------------------------------ rendering
   function showIdle(text) {
@@ -288,5 +318,5 @@
   }
   window.addEventListener('resize', resize);
   resize();
-  poll();
+  (window.questTransport || httpTransport).start(handlers);
 })();

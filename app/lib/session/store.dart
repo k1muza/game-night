@@ -16,6 +16,11 @@ abstract class SessionStore {
   Set<String> seen(GameKind g);
   bool flag(String key);
   void setFlag(String key, bool value);
+
+  /// Small string settings (e.g. the TV the quest map was last cast to).
+  /// null removes the value.
+  String? value(String key);
+  void setValue(String key, String? value);
 }
 
 class PrefsSessionStore implements SessionStore {
@@ -62,6 +67,14 @@ class PrefsSessionStore implements SessionStore {
 
   @override
   void setFlag(String key, bool value) => _p.setBool('flag.$key', value);
+
+  @override
+  String? value(String key) => _p.getString('value.$key');
+
+  @override
+  void setValue(String key, String? value) => value == null
+      ? _p.remove('value.$key')
+      : _p.setString('value.$key', value);
 }
 
 /// In-memory store for tests.
@@ -69,6 +82,7 @@ class MemorySessionStore implements SessionStore {
   String? raw;
   final Map<GameKind, Set<String>> seenIds = {};
   final Map<String, bool> flags = {};
+  final Map<String, String> values = {};
   final Map<GameKind, List<String>> decks = {};
 
   @override
@@ -87,4 +101,9 @@ class MemorySessionStore implements SessionStore {
   bool flag(String key) => flags[key] ?? false;
   @override
   void setFlag(String key, bool value) => flags[key] = value;
+  @override
+  String? value(String key) => values[key];
+  @override
+  void setValue(String key, String? value) =>
+      value == null ? values.remove(key) : values[key] = value;
 }

@@ -123,6 +123,9 @@ class _GameNightAppState extends State<GameNightApp>
     );
     widget.fx.muted = widget.store.flag('muted');
     widget.fx.hapticsEnabled = !widget.store.flag('hapticsDisabled');
+    // Rejoin a TV that is still showing this phone's quest map from before
+    // the app restarted (no-op otherwise; never launches anything new).
+    unawaited(questDisplay.cast?.recoverLastSession());
     final phase = widget.controller.session?.phase;
     // A refresh mid-turn (or on the final screen) drops you straight back in;
     // otherwise Home shows a prominent Resume card.

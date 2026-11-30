@@ -429,10 +429,12 @@ Future<void> showGameMenu(BuildContext context) {
                 ),
                 if (scope.questDisplay?.supported ?? false)
                   _MenuRow(
-                    icon: Icons.tv_rounded,
-                    label: scope.questDisplay!.enabled
+                    icon: scope.questDisplay!.cast != null
+                        ? Icons.cast_rounded
+                        : Icons.tv_rounded,
+                    label: questDisplayActive(scope.questDisplay!)
                         ? 'Quest map on TV (on)'
-                        : 'Show quest map on a TV',
+                        : 'Cast quest map to TV',
                     onTap: () {
                       Navigator.pop(ctx);
                       showQuestDisplaySheet(context, s.game);

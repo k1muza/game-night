@@ -6,14 +6,29 @@ import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
-import '../model/game_kind.dart';
 import '../quest/quest.dart';
+import '../quest/quest_feed.dart';
 import '../session/session_controller.dart';
+import 'cast/cast.dart';
+import 'cast/cast_discovery.dart';
+import 'cast/cast_session_io.dart';
 import 'lan.dart';
 import 'quest_display.dart';
 
 QuestDisplayService createQuestDisplayService(SessionController controller) =>
-    IoQuestDisplayService(controller);
+    IoQuestDisplayService(
+      controller,
+      // Google Cast needs a registered receiver (docs/cast-to-tv.md) and the
+      // native discovery channels, which only the mobile apps have.
+      castFactory:
+          castAppId.isNotEmpty && (Platform.isAndroid || Platform.isIOS)
+          ? (feed) => IoCastController(
+              feed: feed,
+              discovery: PlatformCastDiscovery(),
+              store: controller.store,
+            )
+          : null,
+    );
 
 /// A small read-only HTTP server: the display page, the map art and one
 /// long-poll endpoint (`/api/state?rev=N`) that answers as soon as the game
@@ -29,7 +44,11 @@ class IoQuestDisplayService extends QuestDisplayService {
     this.loopbackForTesting = false,
     this.preferredPorts = const [8090, 8091, 8092, 8093],
     this.holdFor = const Duration(seconds: 25),
-  }) : _bundle = bundle ?? rootBundle;
+    super.feed,
+    CastController Function(QuestFeed feed)? castFactory,
+  }) : _bundle = bundle ?? rootBundle {
+    _cast = castFactory?.call(feed);
+  }
 
   final AssetBundle _bundle;
   final bool loopbackForTesting;
@@ -37,29 +56,27 @@ class IoQuestDisplayService extends QuestDisplayService {
   final Duration holdFor;
 
   static const _viewerWindowMs = 35000;
-  static const _coalesce = Duration(milliseconds: 60);
 
+  CastController? _cast;
   HttpServer? _server;
   StreamSubscription<HttpRequest>? _serverSub;
   StreamSubscription<List<ConnectivityResult>>? _networkSub;
   Timer? _sweep;
-  Timer? _pending;
   bool _enabled = false;
   bool _starting = false;
   bool _serverDead = false;
   int? _port;
   String? _host;
   String? _error;
-  GameKind? _lobbyGame;
   int _viewers = 0;
-  int _rev = 0;
-  String _state = '';
   Completer<void> _changed = Completer<void>();
   final _seen = <String, int>{};
   final _assets = <String, (Uint8List, String)>{};
   final _etags = <String, String>{};
   final _pendingAssets = <String, Future<(Uint8List, String)?>>{};
 
+  @override
+  CastController? get cast => _cast;
   @override
   bool get supported => true;
   @override
@@ -78,16 +95,7 @@ class IoQuestDisplayService extends QuestDisplayService {
   @visibleForTesting
   int? get port => _port;
   @visibleForTesting
-  int get revision => _rev;
-
-  @override
-  GameKind? get lobbyGame => _lobbyGame;
-  @override
-  set lobbyGame(GameKind? game) {
-    if (_lobbyGame == game) return;
-    _lobbyGame = game;
-    _schedule();
-  }
+  int get revision => feed.revision;
 
   @override
   Future<void> start() async {
@@ -101,8 +109,8 @@ class IoQuestDisplayService extends QuestDisplayService {
           : await localNetworkAddress();
       await _bind();
       _enabled = true;
-      controller.addListener(_schedule);
-      _refresh();
+      feed.retain();
+      feed.addListener(_wake);
       _sweep = Timer.periodic(
         const Duration(seconds: 5),
         (_) => _countViewers(),
@@ -159,8 +167,8 @@ class IoQuestDisplayService extends QuestDisplayService {
   Future<void> stop() async {
     if (!_enabled && !_starting) return;
     _enabled = false;
-    controller.removeListener(_schedule);
-    _pending?.cancel();
+    feed.removeListener(_wake);
+    feed.release();
     _sweep?.cancel();
     _sweep = null;
     await _networkSub?.cancel();
@@ -186,6 +194,7 @@ class IoQuestDisplayService extends QuestDisplayService {
 
   @override
   Future<void> resumeFromBackground() async {
+    unawaited(_cast?.resumeFromBackground());
     if (!_enabled) return;
     if (_serverDead || _server == null) {
       await _closeServer();
@@ -194,13 +203,16 @@ class IoQuestDisplayService extends QuestDisplayService {
       } catch (e) {
         _error = 'The display server stopped while Game Night was closed.';
         _enabled = false;
-        controller.removeListener(_schedule);
+        feed.removeListener(_wake);
+        feed.release();
+        _sweep?.cancel();
+        _sweep = null;
         notifyListeners();
         return;
       }
     }
     await _refreshAddress();
-    _refresh();
+    _wake();
   }
 
   Future<void> _refreshAddress() async {
@@ -220,31 +232,15 @@ class IoQuestDisplayService extends QuestDisplayService {
 
   @override
   void dispose() {
+    _cast?.dispose();
+    _cast = null;
     unawaited(stop());
     super.dispose();
   }
 
   // ------------------------------------------------------------------ state
 
-  /// Coalesces bursts of controller notifications into one snapshot.
-  void _schedule() {
-    if (!_enabled) return;
-    _pending ??= Timer(_coalesce, () {
-      _pending = null;
-      _refresh();
-    });
-  }
-
-  void _refresh() {
-    final next = jsonEncode(
-      questSnapshot(session: controller.session, lobbyGame: _lobbyGame),
-    );
-    if (next == _state) return;
-    _state = next;
-    _rev++;
-    _wake();
-  }
-
+  /// Answers held polls (on a feed change, or when the server stops).
   void _wake() {
     final c = _changed;
     _changed = Completer<void>();
@@ -349,11 +345,13 @@ class IoQuestDisplayService extends QuestDisplayService {
         : request.connectionInfo!.remoteAddress.address;
     _seen[viewer] = DateTime.now().millisecondsSinceEpoch;
     _countViewers();
-    if (q['rev'] == '$_rev' && _enabled) {
+    if (q['rev'] == '${feed.revision}' && _enabled) {
       await _changed.future.timeout(holdFor, onTimeout: () {});
     }
     final body = utf8.encode(
-      _enabled ? '{"rev":$_rev,"state":$_state}' : '{"rev":-1,"ended":true}',
+      _enabled
+          ? '{"rev":${feed.revision},"state":${feed.state}}'
+          : '{"rev":-1,"ended":true}',
     );
     request.response.headers
       ..set(HttpHeaders.cacheControlHeader, 'no-store')

@@ -25,7 +25,11 @@
 	<key>CFBundleVersion</key>
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>Game Night uses your local network to connect a referee phone and to show the live quest map on a TV or laptop. No internet connection is required.</string>
+	<string>Game Night uses your local network to connect a referee phone and to show the live quest map on a TV, Chromecast or laptop.</string>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_googlecast._tcp</string>
+	</array>
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSAllowsLocalNetworking</key>

@@ -1,0 +1,93 @@
+import 'dart:async';
+import 'dart:convert';
+
+import 'package:flutter/foundation.dart';
+
+import '../model/game_kind.dart';
+import '../session/session_controller.dart';
+import 'quest.dart';
+
+/// The public quest state every TV display renders, shared by all display
+/// transports (the local web server and Google Cast).
+///
+/// [state] is the JSON of [questSnapshot]; [revision] goes up each time it
+/// changes. Bursts of controller notifications are coalesced into one update.
+/// The feed only follows the game while at least one display has called
+/// [retain], so an unused TV feature costs nothing during play.
+class QuestFeed extends ChangeNotifier {
+  QuestFeed(
+    this.controller, {
+    this.coalesce = const Duration(milliseconds: 60),
+  });
+
+  final SessionController controller;
+  final Duration coalesce;
+
+  GameKind? _lobbyGame;
+  String _state = '';
+  int _revision = 0;
+  int _holds = 0;
+  Timer? _pending;
+
+  /// The game being set up, shown on displays before the session starts.
+  GameKind? get lobbyGame => _lobbyGame;
+  set lobbyGame(GameKind? game) {
+    if (_lobbyGame == game) return;
+    _lobbyGame = game;
+    _schedule();
+  }
+
+  /// Current snapshot as JSON. Up to date whenever the feed is retained.
+  String get state {
+    if (_holds == 0) _refresh(notify: false);
+    return _state;
+  }
+
+  int get revision {
+    if (_holds == 0) _refresh(notify: false);
+    return _revision;
+  }
+
+  /// Starts following the game for one display. Pair with [release].
+  void retain() {
+    if (_holds++ == 0) {
+      controller.addListener(_schedule);
+      _refresh(notify: false);
+    }
+  }
+
+  void release() {
+    if (_holds == 0) return;
+    if (--_holds == 0) {
+      controller.removeListener(_schedule);
+      _pending?.cancel();
+      _pending = null;
+    }
+  }
+
+  void _schedule() {
+    if (_holds == 0) return;
+    _pending ??= Timer(coalesce, () {
+      _pending = null;
+      _refresh();
+    });
+  }
+
+  void _refresh({bool notify = true}) {
+    final next = jsonEncode(
+      questSnapshot(session: controller.session, lobbyGame: _lobbyGame),
+    );
+    if (next == _state) return;
+    _state = next;
+    _revision++;
+    if (notify) notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _pending?.cancel();
+    if (_holds > 0) controller.removeListener(_schedule);
+    _holds = 0;
+    super.dispose();
+  }
+}
