@@ -42,11 +42,11 @@ The Android application ID is `com.gamenight.app`; the iOS bundle identifier is
 For Android distribution, configure a production keystore in `android/key.properties`
 and Gradle. iOS builds require macOS and Xcode with Apple signing configured.
 
-Google Cast for the TV quest map is enabled by adding
-`--dart-define=CAST_APP_ID=<id>` to any native `flutter run`/`build` command,
-after registering and hosting the receiver (`dart run tool/build_cast_receiver.dart`).
-See [Cast to TV](../docs/cast-to-tv.md#setup-for-google-cast). Without it, the
-TV map uses the browser display only.
+Google Cast for the TV quest map works out of the box through the free
+DashCast receiver, with no registration. To use your own registered receiver
+instead, add `--dart-define=CAST_APP_ID=<id>` to any native `flutter run`/`build`
+command. `--dart-define=CAST_DASHCAST=false` turns Google Cast off. See
+[Cast to TV](../docs/cast-to-tv.md#setup-for-google-cast).
 
 ## Tests
 
@@ -128,7 +128,7 @@ On native Android and iOS, **Cast to TV** (on the setup screen's quest map card 
 
 Two ways to connect share one display engine (`assets/quest/web/`) and one state feed (`lib/quest/quest_feed.dart`):
 
-- **Google Cast:** pick a Chromecast or Google TV from the sheet. The phone launches a Custom Web Receiver and pushes state over a Cast message channel, using a small Cast v2 sender in Dart with native DNS-SD discovery. It needs a registered, HTTPS-hosted receiver and a `CAST_APP_ID` build define.
+- **Google Cast:** pick a Chromecast or Google TV from the sheet. A small Cast v2 sender in Dart, with native DNS-SD discovery, opens the map on the TV. By default it launches the free, already-registered DashCast receiver and points it at the phone's browser display, so no registration or payment is needed. With a `CAST_APP_ID` build define it uses your own HTTPS-hosted receiver instead, which gets state over a Cast message channel.
 - **TV web browser:** turn on the browser display and open the QR code or address on any smart TV, laptop or tablet on the same Wi-Fi or hotspot. It works fully offline.
 
 Both transports recover on their own from dropped connections, address changes and the phone locking, and a Cast session is rejoined after an app restart. Setup, registration, hosting, behaviour and test coverage are in [docs/cast-to-tv.md](../docs/cast-to-tv.md).

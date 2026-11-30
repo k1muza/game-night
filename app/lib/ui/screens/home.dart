@@ -9,6 +9,7 @@ import '../../session/session.dart';
 import '../../theme/tokens.dart';
 import '../widgets/common.dart';
 import '../widgets/glyphs.dart';
+import 'quest_display.dart';
 import 'sheets.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -64,6 +65,9 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                       const FullscreenButton(),
                       const SizedBox(width: 8),
+                      const QuestTvButton(),
+                      if (scope.questDisplay?.supported ?? false)
+                        const SizedBox(width: 8),
                       IconSquare(
                         icon: scope.fx.muted
                             ? Icons.volume_off_rounded
@@ -102,7 +106,8 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           SliverLayoutBuilder(
             builder: (context, constraints) {
-              final columns = constraints.crossAxisExtent >= GnBreakpoints.desktop
+              final columns =
+                  constraints.crossAxisExtent >= GnBreakpoints.desktop
                   ? 4
                   : constraints.crossAxisExtent >= GnBreakpoints.tablet
                   ? 3
@@ -238,7 +243,7 @@ class _GameTileState extends State<_GameTile> {
                   ),
                 ),
               ],
-          ),
+            ),
           ),
         ),
       ),

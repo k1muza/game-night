@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:game_night/model/game_kind.dart';
@@ -27,6 +28,31 @@ class FakeDiscovery implements CastDiscovery {
   Future<void> stop() async => stops++;
 
   void emit(List<CastDevice> list) => _controller.add(list);
+}
+
+/// Stands in for the browser display that DashCast opens.
+class FakePage extends ChangeNotifier implements CastPage {
+  String? _url = 'http://192.168.1.20:8090/';
+  int opens = 0, releases = 0;
+  String? failWith;
+
+  @override
+  String? get url => _url;
+
+  @override
+  Future<String> open() async {
+    opens++;
+    if (failWith != null) throw StateError(failWith!);
+    return _url ??= 'http://192.168.1.20:8090/';
+  }
+
+  @override
+  Future<void> release() async => releases++;
+
+  void move(String? url, {bool notify = true}) {
+    _url = url;
+    if (notify) notifyListeners();
+  }
 }
 
 /// Polls [condition] until it holds (real sockets and timers run meanwhile).
@@ -452,7 +478,7 @@ void main() {
       await until(() => cast.status == CastStatus.connected, reason: 'moved');
       expect(cast.device!.port, moved.port);
       expect(moved.launches, 0);
-      expect(moved.lastState, isNotNull);
+      await until(() => moved.lastState != null, reason: "state sent");
       await moved.close();
     });
 
@@ -626,6 +652,175 @@ void main() {
       cast.stopScan();
       expect(discovery.stops, 1);
       expect(cast.devices, isEmpty);
+    });
+  });
+
+  group('DashCast (no registered receiver)', () {
+    late Harness h;
+    late QuestFeed feed;
+    late FakeCastDevice tv;
+    late FakePage page;
+    late FakeDiscovery discovery;
+    final controllers = <IoCastController>[];
+
+    IoCastController make() {
+      final c = IoCastController(
+        feed: feed,
+        discovery: discovery,
+        store: h.store,
+        appId: dashCastAppId,
+        namespace: dashCastNamespace,
+        page: page,
+        connector: (host, port) => Socket.connect(host, port),
+        pingEvery: const Duration(milliseconds: 100),
+        deadAfter: const Duration(milliseconds: 450),
+        retryDelays: const [Duration(milliseconds: 50)],
+        giveUpAfter: const Duration(seconds: 3),
+        launchTimeout: const Duration(seconds: 2),
+        recoverScanFor: const Duration(milliseconds: 300),
+      );
+      controllers.add(c);
+      return c;
+    }
+
+    List<Map<String, dynamic>> loads() =>
+        tv.received.where((m) => m.containsKey('url')).toList();
+
+    setUp(() async {
+      h = Harness();
+      feed = QuestFeed(h.controller);
+      tv = await FakeCastDevice.start(
+        appId: dashCastAppId,
+        namespace: dashCastNamespace,
+      );
+      page = FakePage();
+      discovery = FakeDiscovery();
+    });
+
+    tearDown(() async {
+      for (final c in controllers) {
+        c.dispose();
+      }
+      controllers.clear();
+      await tv.close();
+      feed.dispose();
+    });
+
+    test('opens this phone\'s browser display on the TV', () async {
+      final cast = make();
+      expect(cast.note, contains('DashCast'));
+      await cast.connect(tv.device);
+      expect(cast.status, CastStatus.connected);
+      expect(page.opens, 1, reason: 'browser display started on demand');
+      expect(tv.launches, 1);
+      await until(() => loads().isNotEmpty, reason: 'load sent');
+      expect(loads().single, {
+        'url': 'http://192.168.1.20:8090/',
+        'force': true,
+        'reload': false,
+        'reload_time': 0,
+      });
+      // State reaches the TV through the browser display, not Cast messages.
+      h.start(GameKind.sprint);
+      await Future<void>.delayed(const Duration(milliseconds: 200));
+      expect(tv.received.where((m) => m['type'] == 'state'), isEmpty);
+    });
+
+    test('keeps casting after DashCast navigates to the page', () async {
+      final cast = make();
+      await cast.connect(tv.device);
+      await until(() => loads().isNotEmpty, reason: "load sent");
+      tv.navigate(); // DashCast follows the load to the page
+      await Future<void>.delayed(const Duration(milliseconds: 2000));
+      expect(cast.status, CastStatus.connected);
+      expect(cast.error, isNull);
+    });
+
+    test('a dropped link rejoins without reloading the page', () async {
+      final cast = make();
+      await cast.connect(tv.device);
+      await until(() => loads().isNotEmpty, reason: "load sent");
+      tv.navigate(); // DashCast follows the load to the page
+      tv.dropConnections();
+      await until(() => cast.status == CastStatus.reconnecting);
+      await until(() => cast.status == CastStatus.connected);
+      expect(tv.launches, 1);
+      expect(loads(), hasLength(1));
+    });
+
+    test('a new phone address reopens DashCast on it', () async {
+      final cast = make();
+      await cast.connect(tv.device);
+      await until(() => loads().isNotEmpty, reason: "load sent");
+      tv.navigate(); // DashCast follows the load to the page
+      page.move('http://10.0.0.7:8090/');
+      await until(
+        () => tv.launches == 2 && cast.status == CastStatus.connected,
+      );
+      await until(() => loads().length == 2);
+      expect(loads().last['url'], 'http://10.0.0.7:8090/');
+      expect(tv.requests, contains('STOP'));
+    });
+
+    test('turning the browser display off ends casting', () async {
+      final cast = make();
+      await cast.connect(tv.device);
+      page.move(null);
+      await until(() => cast.status == CastStatus.idle);
+      expect(cast.error, contains('browser display was turned off'));
+      expect(tv.requests, contains('STOP'));
+    });
+
+    test('Stop closes DashCast and stops the page it started', () async {
+      final cast = make();
+      await cast.connect(tv.device);
+      await cast.disconnect();
+      expect(cast.status, CastStatus.idle);
+      expect(tv.requests, contains('STOP'));
+      expect(page.releases, 1);
+      expect(tv.received.where((m) => m['type'] == 'ended'), isEmpty);
+    });
+
+    test('recovers after an app restart without reloading the TV', () async {
+      final first = make();
+      await first.connect(tv.device);
+      await until(() => loads().isNotEmpty, reason: "load sent");
+      tv.navigate(); // DashCast follows the load to the page
+      first.dispose();
+      controllers.remove(first);
+
+      final restarted = make();
+      await restarted.recoverLastSession();
+      expect(restarted.status, CastStatus.connected);
+      expect(page.opens, 2, reason: 'serves the page again');
+      expect(tv.launches, 1);
+      expect(loads(), hasLength(1));
+    });
+
+    test('recovery reopens DashCast if the phone\'s address changed', () async {
+      final first = make();
+      await first.connect(tv.device);
+      await until(() => loads().isNotEmpty, reason: "load sent");
+      tv.navigate(); // DashCast follows the load to the page
+      first.dispose();
+      controllers.remove(first);
+      page.move('http://10.0.0.7:8090/', notify: false);
+
+      final restarted = make();
+      await restarted.recoverLastSession();
+      expect(restarted.status, CastStatus.connected);
+      expect(tv.launches, 2);
+      await until(() => loads().length == 2);
+      expect(loads().last['url'], 'http://10.0.0.7:8090/');
+    });
+
+    test('explains when the page can\'t be served', () async {
+      page.failWith = 'No Wi-Fi address found.';
+      final cast = make();
+      await cast.connect(tv.device);
+      expect(cast.status, CastStatus.idle);
+      expect(cast.error, 'No Wi-Fi address found.');
+      expect(tv.launches, 0);
     });
   });
 

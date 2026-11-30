@@ -149,12 +149,41 @@ class QuestDisplayPill extends StatelessWidget {
   }
 }
 
+/// Home's TV button: opens Cast to TV, and lights up while a TV is showing
+/// the map (cast connected or reconnecting, or the browser display on).
+class QuestTvButton extends StatelessWidget {
+  const QuestTvButton({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final display = AppScope.of(context).questDisplay;
+    if (display == null || !display.supported) return const SizedBox.shrink();
+    return ListenableBuilder(
+      listenable: Listenable.merge([display, ?display.cast]),
+      builder: (context, _) {
+        final on = questDisplayActive(display);
+        return IconSquare(
+          icon: on ? Icons.connected_tv_rounded : Icons.tv_rounded,
+          label: on ? 'Quest map on TV (on). Cast to TV' : 'Cast to TV',
+          color: on ? Gn.correctDeep : Gn.surface2,
+          onTap: () => showQuestDisplaySheet(
+            context,
+            AppScope.read(context).controller.session?.game,
+          ),
+        );
+      },
+    );
+  }
+}
+
 /// True when any TV display is active, for menu labels.
 bool questDisplayActive(QuestDisplayService display) =>
     display.enabled ||
     (display.cast?.status ?? CastStatus.idle) != CastStatus.idle;
 
-Future<void> showQuestDisplaySheet(BuildContext context, GameKind game) {
+/// Opens the Cast to TV sheet. Without a [game] (e.g. from Home), the TV
+/// shows its waiting screen until a game is set up.
+Future<void> showQuestDisplaySheet(BuildContext context, [GameKind? game]) {
   final scope = AppScope.of(context);
   final display = scope.questDisplay;
   if (display == null || !display.supported) {
@@ -189,7 +218,7 @@ Future<void> showQuestDisplaySheet(BuildContext context, GameKind game) {
 class _QuestDisplayPanel extends StatelessWidget {
   const _QuestDisplayPanel({required this.display, required this.game});
   final QuestDisplayService display;
-  final GameKind game;
+  final GameKind? game;
 
   @override
   Widget build(BuildContext context) {
@@ -212,7 +241,8 @@ class _QuestDisplayPanel extends StatelessWidget {
         ),
         const SizedBox(height: 14),
         Text(
-          'Show the ${game.title} quest map on a TV. Teams march along the '
+          'Show the ${game == null ? '' : '${game!.title} '}quest map on a '
+          'TV. Teams march along the '
           'road as they score. Cards, answers and controls stay on this '
           'phone.',
           style: Gn.uiStyle(14, color: Gn.text2, height: 1.4),
@@ -220,6 +250,13 @@ class _QuestDisplayPanel extends StatelessWidget {
         if (cast != null) ...[
           const SizedBox(height: 20),
           const Eyebrow('Google Cast'),
+          if (cast.note != null) ...[
+            const SizedBox(height: 4),
+            Text(
+              cast.note!,
+              style: Gn.uiStyle(13, color: Gn.text3, height: 1.35),
+            ),
+          ],
           const SizedBox(height: 8),
           _CastSection(cast: cast),
           const SizedBox(height: 24),

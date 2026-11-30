@@ -72,6 +72,11 @@ String _hex(int argb) =>
 /// * `idle`: no game (the display shows a waiting screen).
 /// * `lobby`: the host is setting up [lobbyGame]; the map is shown empty.
 /// * `game`: a session exists; positions are scores clamped to the route.
+///
+/// Team scores are live: during a turn the active team's score already
+/// includes the points it has earned so far (a ticked Sprint term, a correct
+/// Charades or Trivia answer, a Tabuu violation), so markers move the moment
+/// a point is won and step back when it is undone.
 Map<String, Object?> questSnapshot({Session? session, GameKind? lobbyGame}) {
   if (lobbyGame != null) {
     return {'status': 'lobby', 'map': lobbyGame.name, 'game': lobbyGame.title};
@@ -82,6 +87,7 @@ Map<String, Object?> questSnapshot({Session? session, GameKind? lobbyGame}) {
   final top = s.scores.isEmpty ? 0 : s.scores.reduce(max);
   String id(int i) => 't$i';
   final last = s.history.isEmpty ? null : s.history.last;
+  final (liveTeam, livePoints) = _unbanked(s);
   return {
     'status': 'game',
     'session': '${s.createdAt}-${s.seed}',
@@ -110,8 +116,29 @@ Map<String, Object?> questSnapshot({Session? session, GameKind? lobbyGame}) {
           'name': t.name,
           'color': _hex(teamStyles[t.paletteIndex].color.toARGB32()),
           'shape': teamStyles[t.paletteIndex].shape.name,
-          'score': s.scores[i],
+          'score': s.scores[i] + (i == liveTeam ? livePoints : 0),
         },
     ],
+  };
+}
+
+/// Points earned in the current turn that are not in [Session.scores] yet:
+/// the running total while the turn is played, and a referee-mode result
+/// while it awaits the host's review (corrections included). Same rules as
+/// [SessionController.turnScore].
+(int team, int points) _unbanked(Session s) {
+  final t = s.turn;
+  return switch (s.phase) {
+    Phase.playing when t != null => (
+      s.teamIndex,
+      s.game == GameKind.sprint && t.ended == null
+          ? t.marked.length
+          : t.points,
+    ),
+    Phase.turnReview when s.history.isNotEmpty => (
+      s.history.last.team,
+      s.history.last.points,
+    ),
+    _ => (-1, 0),
   };
 }

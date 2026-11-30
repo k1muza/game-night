@@ -7,7 +7,6 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 import '../quest/quest.dart';
-import '../quest/quest_feed.dart';
 import '../session/session_controller.dart';
 import 'cast/cast.dart';
 import 'cast/cast_discovery.dart';
@@ -18,17 +17,67 @@ import 'quest_display.dart';
 QuestDisplayService createQuestDisplayService(SessionController controller) =>
     IoQuestDisplayService(
       controller,
-      // Google Cast needs a registered receiver (docs/cast-to-tv.md) and the
-      // native discovery channels, which only the mobile apps have.
+      // Google Cast needs the native discovery channels (mobile apps only)
+      // and a receiver: our own registered one (CAST_APP_ID) or DashCast
+      // opening this phone's browser display. See docs/cast-to-tv.md.
       castFactory:
-          castAppId.isNotEmpty && (Platform.isAndroid || Platform.isIOS)
-          ? (feed) => IoCastController(
-              feed: feed,
-              discovery: PlatformCastDiscovery(),
-              store: controller.store,
-            )
+          (Platform.isAndroid || Platform.isIOS) &&
+              (castAppId.isNotEmpty || useDashCast)
+          ? (display) => castAppId.isNotEmpty
+                ? IoCastController(
+                    feed: display.feed,
+                    discovery: PlatformCastDiscovery(),
+                    store: controller.store,
+                  )
+                : IoCastController(
+                    feed: display.feed,
+                    discovery: PlatformCastDiscovery(),
+                    store: controller.store,
+                    appId: dashCastAppId,
+                    namespace: dashCastNamespace,
+                    page: BrowserDisplayPage(display),
+                  )
           : null,
     );
+
+/// The browser display as the page DashCast opens on the TV. Starts the
+/// display server on demand and stops it again only if it started it.
+class BrowserDisplayPage implements CastPage {
+  BrowserDisplayPage(this.display);
+  final QuestDisplayService display;
+  bool _started = false;
+
+  @override
+  Future<String> open() async {
+    if (!display.enabled) {
+      await display.start();
+      _started = display.enabled;
+    }
+    final url = display.url;
+    if (url == null) {
+      throw StateError(
+        display.error ?? 'Couldn’t start the quest map on this phone.',
+      );
+    }
+    return url;
+  }
+
+  @override
+  String? get url => display.url;
+
+  @override
+  Future<void> release() async {
+    if (!_started) return;
+    _started = false;
+    if (display.enabled) await display.stop();
+  }
+
+  @override
+  void addListener(VoidCallback listener) => display.addListener(listener);
+  @override
+  void removeListener(VoidCallback listener) =>
+      display.removeListener(listener);
+}
 
 /// A small read-only HTTP server: the display page, the map art and one
 /// long-poll endpoint (`/api/state?rev=N`) that answers as soon as the game
@@ -45,9 +94,9 @@ class IoQuestDisplayService extends QuestDisplayService {
     this.preferredPorts = const [8090, 8091, 8092, 8093],
     this.holdFor = const Duration(seconds: 25),
     super.feed,
-    CastController Function(QuestFeed feed)? castFactory,
+    CastController Function(IoQuestDisplayService display)? castFactory,
   }) : _bundle = bundle ?? rootBundle {
-    _cast = castFactory?.call(feed);
+    _cast = castFactory?.call(this);
   }
 
   final AssetBundle _bundle;

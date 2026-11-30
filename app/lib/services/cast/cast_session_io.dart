@@ -9,11 +9,17 @@ import 'cast.dart';
 import 'cast_channel.dart';
 import 'cast_discovery.dart';
 
-/// Casts the quest map with the Cast v2 protocol from Dart.
+/// Casts the quest map with the Cast v2 protocol from Dart, in one of two
+/// ways:
 ///
-/// Launches (or joins) the Custom Web Receiver identified by [appId], then
-/// pushes every [QuestFeed] update on [questCastNamespace]. The receiver
-/// renders with the same display engine as the browser display.
+/// * Own receiver (default): launches (or joins) the Custom Web Receiver
+///   [appId] and pushes every [QuestFeed] update on [namespace]. The
+///   receiver renders with the same display engine as the browser display.
+/// * DashCast ([page] set): launches the free DashCast receiver and points
+///   it at [page], this phone's browser display, with a top-level
+///   navigation (`force`). From then on the TV long-polls the phone like any
+///   browser display; this controller only launches, watches and stops the
+///   receiver, and relaunches it if the page's address changes.
 ///
 /// Recovery:
 /// * a dropped or silent link is retried with backoff for [giveUpAfter],
@@ -30,6 +36,8 @@ class IoCastController extends CastController {
     required this.discovery,
     required this.store,
     this.appId = castAppId,
+    this.namespace = questCastNamespace,
+    this.page,
     this.connector = secureCastConnector,
     this.pingEvery = const Duration(seconds: 5),
     this.deadAfter = const Duration(seconds: 16),
@@ -50,6 +58,12 @@ class IoCastController extends CastController {
   final CastDiscovery discovery;
   final SessionStore store;
   final String appId;
+
+  /// The receiver's message namespace.
+  final String namespace;
+
+  /// DashCast mode: the page the TV opens.
+  final CastPage? page;
   final CastConnector connector;
   final Duration pingEvery;
   final Duration deadAfter;
@@ -81,6 +95,10 @@ class IoCastController extends CastController {
   /// Sessions this phone started, by device, so picking the same TV again
   /// rejoins instead of restarting.
   final _owned = <String, String>{};
+
+  /// DashCast mode: the page URL each device was pointed at.
+  final _loaded = <String, String>{};
+  bool _pageHeld = false;
   bool _wanted = false;
   bool _feedHeld = false;
   bool _reconnectScan = false;
@@ -103,6 +121,13 @@ class IoCastController extends CastController {
   CastStatus get status => _status;
   @override
   String? get error => _error;
+  @override
+  String? get note => _dash
+      ? 'Opens through the free DashCast receiver: the TV needs internet to '
+            'start it, then shows the map straight from this phone.'
+      : null;
+
+  bool get _dash => page != null;
 
   // ---------------------------------------------------------------- scanning
 
@@ -205,6 +230,8 @@ class IoCastController extends CastController {
       }
       saved = CastDevice.fromJson(j);
       _session = j['session'] as String?;
+      final url = j['url'];
+      if (url is String) _loaded[saved.id] = url;
     } catch (_) {
       store.setValue(storeKey, null);
       return;
@@ -274,19 +301,42 @@ class IoCastController extends CastController {
           app['sessionId'] != _session) {
         throw const _CastEnded('Another phone started casting to this TV.');
       }
+      String? url;
+      if (_dash) {
+        try {
+          url = await page!.open();
+        } catch (e) {
+          throw _CastEnded(
+            e is StateError ? e.message : 'Couldn’t start the quest map: $e',
+          );
+        }
+        if (epoch != _epoch) throw CastRequestException('CLOSED');
+      }
+      var relaunch = false;
       if (app != null &&
           mode == _Mode.start &&
           app['sessionId'] != _owned[target.id]) {
         // Another phone's (or a forgotten) map: start a fresh receiver so
         // only this phone drives the TV. The other phone is told.
+        relaunch = true;
+      } else if (app != null && _dash && _loaded[target.id] != url) {
+        // The page moved (new Wi-Fi address or port). DashCast can't be
+        // messaged once it has navigated, so open it afresh.
+        relaunch = true;
+      }
+      if (relaunch) {
         await ch.request(platformReceiverId, nsReceiver, {
           'type': 'STOP',
-          'sessionId': app['sessionId'],
+          'sessionId': app!['sessionId'],
         });
         app = null;
       }
+      var fresh = false;
       if (app == null) {
+        fresh = true;
         switch (mode) {
+          case _ when relaunch:
+            app = await _launch(ch, epoch);
           case _Mode.recover:
             throw const _CastEnded(null);
           case _Mode.reconnect when !_tvIdle(status):
@@ -295,14 +345,16 @@ class IoCastController extends CastController {
           case _Mode.start:
             app = await _launch(ch, epoch);
         }
-      } else if (!_ready(app)) {
+      } else if (!_dash && !_ready(app)) {
+        // (DashCast drops its namespace once it has navigated to the page;
+        // a running session of ours is already showing it.)
         app = await _waitReady(ch, epoch);
       }
       if (epoch != _epoch) {
         unawaited(ch.close());
         return _Opened.cancelled;
       }
-      _attach(ch, app);
+      _attach(ch, app, loadUrl: fresh ? url : null);
       return _Opened.connected;
     } on _CastEnded catch (e) {
       unawaited(ch?.close());
@@ -363,22 +415,24 @@ class IoCastController extends CastController {
     throw CastRequestException('LAUNCH_TIMEOUT');
   }
 
-  void _attach(CastChannel ch, Map<String, dynamic> app) {
-    _transportId = app['transportId'] as String;
+  void _attach(CastChannel ch, Map<String, dynamic> app, {String? loadUrl}) {
+    final transport = app['transportId'] as String;
     _session = app['sessionId'] as String?;
     if (_session != null) _owned[_device!.id] = _session!;
     _channel = ch;
-    ch.send(_transportId!, nsConnection, {
-      'type': 'CONNECT',
-      'origin': <String, Object?>{},
-      'userAgent': 'GameNight',
-      'senderInfo': {
-        'sdkType': 2,
-        'version': '1.0',
-        'platform': Platform.isIOS ? 2 : 1,
-        'connectionType': 1,
-      },
-    });
+    // DashCast is only talked to once, to load the page; the own receiver
+    // keeps a virtual connection for state messages.
+    if (!_dash || loadUrl != null) _connectTo(ch, transport);
+    if (_dash && loadUrl != null) {
+      ch.send(transport, namespace, {
+        'url': loadUrl,
+        'force': true, // top-level navigation: no mixed-content iframe
+        'reload': false,
+        'reload_time': 0,
+      });
+      _loaded[_device!.id] = loadUrl;
+    }
+    _transportId = _dash ? null : transport;
     _channelSub = ch.messages.listen((m) => _onMessage(ch, m));
     unawaited(ch.closed.then((reason) => _onClosed(ch)));
     _status = CastStatus.connected;
@@ -391,11 +445,26 @@ class IoCastController extends CastController {
       jsonEncode({
         ..._device!.toJson(),
         'session': _session,
+        'url': ?_loaded[_device!.id],
         'at': DateTime.now().millisecondsSinceEpoch,
       }),
     );
     notifyListeners();
     _sendState();
+  }
+
+  void _connectTo(CastChannel ch, String transport) {
+    ch.send(transport, nsConnection, {
+      'type': 'CONNECT',
+      'origin': <String, Object?>{},
+      'userAgent': 'GameNight',
+      'senderInfo': {
+        'sdkType': 2,
+        'version': '1.0',
+        'platform': Platform.isIOS ? 2 : 1,
+        'connectionType': 1,
+      },
+    });
   }
 
   void _onMessage(CastChannel ch, CastMessage m) {
@@ -408,7 +477,8 @@ class IoCastController extends CastController {
         json['type'] == 'CLOSE' &&
         m.source == _transportId) {
       _endSoon();
-    } else if (m.namespace == questCastNamespace &&
+    } else if (!_dash &&
+        m.namespace == namespace &&
         m.source == _transportId &&
         json['type'] == 'sync') {
       _sendState();
@@ -479,12 +549,15 @@ class IoCastController extends CastController {
 
   void _sendState() {
     final ch = _channel, transport = _transportId;
-    if (ch == null || transport == null || _status != CastStatus.connected) {
+    if (_dash ||
+        ch == null ||
+        transport == null ||
+        _status != CastStatus.connected) {
       return;
     }
     ch.sendRaw(
       transport,
-      questCastNamespace,
+      namespace,
       '{"type":"state","rev":${feed.revision},"state":${feed.state}}',
     );
   }
@@ -496,8 +569,10 @@ class IoCastController extends CastController {
     final ch = _channel, transport = _transportId, session = _session;
     _wanted = false;
     _detach();
-    if (ch != null && stopApp && transport != null) {
-      ch.sendRaw(transport, questCastNamespace, '{"type":"ended"}');
+    if (ch != null && stopApp) {
+      if (transport != null) {
+        ch.sendRaw(transport, namespace, '{"type":"ended"}');
+      }
       if (session != null) {
         try {
           await ch.request(platformReceiverId, nsReceiver, {
@@ -512,6 +587,7 @@ class IoCastController extends CastController {
     await ch?.close(connections: [?transport]);
     store.setValue(storeKey, null);
     _reset(null);
+    if (_dash && stopApp) await page!.release();
   }
 
   /// Ends casting without touching the TV, showing [message] to the user.
@@ -522,6 +598,7 @@ class IoCastController extends CastController {
     if (ch != null) unawaited(ch.close(connections: [?transport]));
     store.setValue(storeKey, null);
     _reset(message);
+    if (_dash) unawaited(page!.release());
   }
 
   void _endSilently() {
@@ -550,6 +627,10 @@ class IoCastController extends CastController {
     _error = message;
     _session = null;
     _releaseReconnectScan();
+    if (_pageHeld) {
+      _pageHeld = false;
+      page!.removeListener(_onPage);
+    }
     if (_feedHeld) {
       _feedHeld = false;
       feed.removeListener(_sendState);
@@ -559,10 +640,43 @@ class IoCastController extends CastController {
   }
 
   void _holdFeed() {
+    if (_dash) {
+      // The browser display follows the feed for DashCast; watch the page.
+      if (!_pageHeld) {
+        _pageHeld = true;
+        page!.addListener(_onPage);
+      }
+      return;
+    }
     if (_feedHeld) return;
     _feedHeld = true;
     feed.retain();
     feed.addListener(_sendState);
+  }
+
+  /// DashCast mode: the TV shows [page] at the URL it was given.
+  void _onPage() {
+    if (_status != CastStatus.connected || _device == null) return;
+    final url = page!.url;
+    if (url == null) {
+      unawaited(
+        _stopCasting(stopApp: true).then((_) {
+          _error =
+              'Casting stopped because the browser display was turned '
+              'off.';
+          if (!_disposed) notifyListeners();
+        }),
+      );
+    } else if (url != _loaded[_device!.id]) {
+      // New address: reopen DashCast on it (handled by _open).
+      final ch = _channel;
+      _detach();
+      if (ch != null) unawaited(ch.close());
+      _status = CastStatus.reconnecting;
+      _lostAt = DateTime.now();
+      notifyListeners();
+      _retryNow();
+    }
   }
 
   void _releaseReconnectScan() {
@@ -602,11 +716,10 @@ class IoCastController extends CastController {
     return null;
   }
 
-  /// True when the receiver page has registered our message namespace.
-  static bool _ready(Map<String, dynamic> app) {
+  /// True when the receiver page has registered its message namespace.
+  bool _ready(Map<String, dynamic> app) {
     final ns = app['namespaces'];
-    return ns is List &&
-        ns.any((n) => n is Map && n['name'] == questCastNamespace);
+    return ns is List && ns.any((n) => n is Map && n['name'] == namespace);
   }
 
   /// True when nothing but the idle screen (Backdrop/ambient) is running.

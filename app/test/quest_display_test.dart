@@ -113,6 +113,93 @@ void main() {
       expect(snap['winners'], ['t0']);
       expect(snap['activeTeam'], isNull);
     });
+
+    group('markers move as points are won, not at the end of the turn', () {
+      List<int> scores(Harness h) => [
+        for (final t in questSnapshot(session: h.s)['teams'] as List)
+          t['score'] as int,
+      ];
+
+      test('Sprint: ticking a term moves now, unticking moves back', () {
+        final h = Harness()..start(GameKind.sprint);
+        final c = h.controller;
+        c.startTurn();
+        expect(scores(h), [0, 0]);
+        c.toggleTerm(0);
+        expect(scores(h), [1, 0]);
+        c.toggleTerm(3);
+        expect(scores(h), [2, 0]);
+        c.toggleTerm(0);
+        expect(scores(h), [1, 0]);
+        c.finishTurn();
+        expect(scores(h), [1, 0], reason: 'banking the turn changes nothing');
+        c.nextTurn();
+        c.startTurn();
+        c.toggleTerm(2);
+        expect(scores(h), [1, 1], reason: 'the second team moves live too');
+      });
+
+      test('Charades: a correct guess moves now, undo moves back', () {
+        final h = Harness()..start(GameKind.charades);
+        final c = h.controller;
+        c.startTurn();
+        c.mark(Outcome.correct);
+        c.mark(Outcome.correct);
+        expect(scores(h), [2, 0]);
+        c.mark(Outcome.pass);
+        expect(scores(h), [2, 0]);
+        c.undoLast();
+        c.undoLast();
+        expect(scores(h), [1, 0]);
+      });
+
+      test('Tabuu: a violation steps back immediately', () {
+        final h = Harness()..start(GameKind.forbidden);
+        final c = h.controller;
+        c.startTurn();
+        c.mark(Outcome.correct);
+        c.mark(Outcome.correct);
+        c.mark(Outcome.violation);
+        expect(scores(h), [1, 0]);
+        c.undoLast();
+        expect(scores(h), [2, 0]);
+      });
+
+      test('Trivia: a correct locked answer moves now', () {
+        final h = Harness()..start(GameKind.trivia);
+        final c = h.controller;
+        c.startTurn();
+        c.selectOption(h.s.turn!.optionOrder.indexOf(0));
+        expect(scores(h), [0, 0], reason: 'selecting is not answering');
+        c.lockAnswer();
+        expect(scores(h), [1, 0]);
+        c.nextQuestion();
+        c.selectOption(h.s.turn!.optionOrder.indexOf(1)); // a wrong option
+        c.lockAnswer();
+        expect(scores(h), [1, 0]);
+      });
+
+      test('referee review: the pending result shows, corrections included', () {
+        final h = Harness()..start(GameKind.sprint, mode: PlayMode.referee);
+        final c = h.controller..setRefereeConnectionReady(true);
+        c.startTurn();
+        // In referee mode the referee phone rules on each term.
+        final card = h.s.turn!.cardInstanceId!;
+        c.setSprintTerm(0, card, correct: true);
+        c.setSprintTerm(1, card, correct: true);
+        expect(scores(h), [2, 0]);
+        c.setSprintTerm(1, card, correct: false);
+        expect(scores(h), [1, 0]);
+        c.setSprintTerm(1, card, correct: true);
+        c.finishTurn();
+        expect(h.s.phase, Phase.turnReview);
+        expect(scores(h), [2, 0]);
+        c.reviewSprintTerm(1, Outcome.disqualified);
+        expect(scores(h), [1, 0]);
+        c.confirmReview();
+        expect(scores(h), [1, 0]);
+      });
+    });
   });
 
   group('server', () {

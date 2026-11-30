@@ -13,7 +13,9 @@ Path shapePath(TeamShape s, double size) {
   final p = Path();
   switch (s) {
     case TeamShape.circle:
-      p.addOval(Rect.fromCircle(center: Offset(12 * k, 12 * k), radius: 9.5 * k));
+      p.addOval(
+        Rect.fromCircle(center: Offset(12 * k, 12 * k), radius: 9.5 * k),
+      );
     case TeamShape.triangle:
       p
         ..moveTo(12 * k, 2.5 * k)
@@ -21,7 +23,15 @@ Path shapePath(TeamShape s, double size) {
         ..lineTo(1.5 * k, 21 * k)
         ..close();
     case TeamShape.square:
-      p.addRRect(RRect.fromLTRBR(3.5 * k, 3.5 * k, 20.5 * k, 20.5 * k, Radius.circular(3 * k)));
+      p.addRRect(
+        RRect.fromLTRBR(
+          3.5 * k,
+          3.5 * k,
+          20.5 * k,
+          20.5 * k,
+          Radius.circular(3 * k),
+        ),
+      );
     case TeamShape.diamond:
       p
         ..moveTo(12 * k, 1.5 * k)
@@ -49,7 +59,13 @@ Path shapePath(TeamShape s, double size) {
 }
 
 class ShapeIcon extends StatelessWidget {
-  const ShapeIcon(this.shape, {super.key, required this.color, this.size = 18, this.stroke});
+  const ShapeIcon(
+    this.shape, {
+    super.key,
+    required this.color,
+    this.size = 18,
+    this.stroke,
+  });
   final TeamShape shape;
   final Color color;
   final double size;
@@ -59,9 +75,9 @@ class ShapeIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SizedBox.square(
-        dimension: size,
-        child: CustomPaint(painter: _ShapePainter(shape, color, stroke)),
-      );
+    dimension: size,
+    child: CustomPaint(painter: _ShapePainter(shape, color, stroke)),
+  );
 }
 
 class _ShapePainter extends CustomPainter {
@@ -76,17 +92,19 @@ class _ShapePainter extends CustomPainter {
     canvas.drawPath(path, Paint()..color = color);
     if (stroke != null) {
       canvas.drawPath(
-          path,
-          Paint()
-            ..color = stroke!
-            ..style = PaintingStyle.stroke
-            ..strokeJoin = StrokeJoin.round
-            ..strokeWidth = size.width / 16);
+        path,
+        Paint()
+          ..color = stroke!
+          ..style = PaintingStyle.stroke
+          ..strokeJoin = StrokeJoin.round
+          ..strokeWidth = size.width / 16,
+      );
     }
   }
 
   @override
-  bool shouldRepaint(_ShapePainter o) => o.shape != shape || o.color != color || o.stroke != stroke;
+  bool shouldRepaint(_ShapePainter o) =>
+      o.shape != shape || o.color != color || o.stroke != stroke;
 }
 
 class TeamMark extends StatelessWidget {
@@ -109,8 +127,10 @@ class Spark extends StatelessWidget {
   final Color color;
 
   @override
-  Widget build(BuildContext context) =>
-      SizedBox.square(dimension: size, child: CustomPaint(painter: _SparkPainter(color)));
+  Widget build(BuildContext context) => SizedBox.square(
+    dimension: size,
+    child: CustomPaint(painter: _SparkPainter(color)),
+  );
 }
 
 Path sparkPath(Rect r) {
@@ -137,7 +157,13 @@ class _SparkPainter extends CustomPainter {
 
 /// Game glyph: Sprint stacked bars, Charades figure, Trivia shapes, Forbidden bubble.
 class GameGlyph extends StatelessWidget {
-  const GameGlyph(this.game, {super.key, this.size = 24, this.color = Gn.ink, this.cut = Gn.card});
+  const GameGlyph(
+    this.game, {
+    super.key,
+    this.size = 24,
+    this.color = Gn.ink,
+    this.cut = Gn.card,
+  });
   final GameKind game;
   final double size;
   final Color color;
@@ -146,8 +172,10 @@ class GameGlyph extends StatelessWidget {
   final Color cut;
 
   @override
-  Widget build(BuildContext context) =>
-      SizedBox.square(dimension: size, child: CustomPaint(painter: _GlyphPainter(game, color, cut)));
+  Widget build(BuildContext context) => SizedBox.square(
+    dimension: size,
+    child: CustomPaint(painter: _GlyphPainter(game, color, cut)),
+  );
 }
 
 class _GlyphPainter extends CustomPainter {
@@ -201,24 +229,34 @@ class _GlyphPainter extends CustomPainter {
       case GameKind.forbidden:
         // A speech bubble, struck through.
         final bubble = Path()
-          ..addRRect(RRect.fromLTRBR(2 * k, 3 * k, 22 * k, 17 * k, Radius.circular(3.5 * k)))
+          ..addRRect(
+            RRect.fromLTRBR(
+              2 * k,
+              3 * k,
+              22 * k,
+              17 * k,
+              Radius.circular(3.5 * k),
+            ),
+          )
           ..moveTo(5 * k, 16 * k)
           ..lineTo(4.5 * k, 22 * k)
           ..lineTo(11 * k, 16 * k)
           ..close();
         canvas.drawPath(bubble, fill);
         canvas.drawLine(
-            Offset(7 * k, 13 * k),
-            Offset(17 * k, 7 * k),
-            Paint()
-              ..color = cut
-              ..strokeWidth = 2.6 * k
-              ..strokeCap = StrokeCap.round);
+          Offset(7 * k, 13 * k),
+          Offset(17 * k, 7 * k),
+          Paint()
+            ..color = cut
+            ..strokeWidth = 2.6 * k
+            ..strokeCap = StrokeCap.round,
+        );
     }
   }
 
   @override
-  bool shouldRepaint(_GlyphPainter o) => o.game != game || o.color != color || o.cut != cut;
+  bool shouldRepaint(_GlyphPainter o) =>
+      o.game != game || o.color != color || o.cut != cut;
 }
 
 /// Ink tile holding a game glyph, as on the home cards.
@@ -229,12 +267,20 @@ class GlyphTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-        width: size,
-        height: size,
-        decoration: BoxDecoration(color: Gn.ink, borderRadius: BorderRadius.circular(size * 0.3)),
-        alignment: Alignment.center,
-        child: GameGlyph(game, size: size * 0.55, color: game.palette.accent, cut: Gn.ink),
-      );
+    width: size,
+    height: size,
+    decoration: BoxDecoration(
+      color: Gn.ink,
+      borderRadius: BorderRadius.circular(size * 0.3),
+    ),
+    alignment: Alignment.center,
+    child: GameGlyph(
+      game,
+      size: size * 0.55,
+      color: game.palette.accent,
+      cut: Gn.ink,
+    ),
+  );
 }
 
 /// Background motif per game (Brand-Games board): stripes, burst, shapes, hatch.
@@ -242,7 +288,8 @@ class GameMotif extends StatelessWidget {
   const GameMotif(this.game, {super.key});
   final GameKind game;
   @override
-  Widget build(BuildContext context) => CustomPaint(painter: _MotifPainter(game), child: const SizedBox.expand());
+  Widget build(BuildContext context) =>
+      CustomPaint(painter: _MotifPainter(game), child: const SizedBox.expand());
 }
 
 class _MotifPainter extends CustomPainter {
@@ -260,14 +307,22 @@ class _MotifPainter extends CustomPainter {
         p.strokeWidth = 14;
         for (var i = 0; i < 3; i++) {
           final y = 22.0 + i * 30;
-          canvas.drawLine(Offset(s.width * 0.42 + i * 18, y), Offset(s.width - 16, y), p);
+          canvas.drawLine(
+            Offset(s.width * 0.42 + i * 18, y),
+            Offset(s.width - 16, y),
+            p,
+          );
         }
       case GameKind.charades:
         p.strokeWidth = 4;
         final o = Offset(s.width * 0.74, s.height * 0.42);
         for (var i = 0; i < 12; i++) {
           final a = i * pi / 6;
-          canvas.drawLine(o + Offset(cos(a), sin(a)) * 14, o + Offset(cos(a), sin(a)) * 74, p);
+          canvas.drawLine(
+            o + Offset(cos(a), sin(a)) * 14,
+            o + Offset(cos(a), sin(a)) * 74,
+            p,
+          );
         }
       case GameKind.trivia:
         void at(TeamShape sh, double x, double y, double sz) {
@@ -283,7 +338,11 @@ class _MotifPainter extends CustomPainter {
       case GameKind.forbidden:
         p.strokeWidth = 16;
         for (var x = -s.height; x < s.width + s.height; x += 46) {
-          canvas.drawLine(Offset(x, s.height), Offset(x + s.height * 0.8, 0), p);
+          canvas.drawLine(
+            Offset(x, s.height),
+            Offset(x + s.height * 0.8, 0),
+            p,
+          );
         }
     }
   }
@@ -297,8 +356,10 @@ class LogoMark extends StatelessWidget {
   const LogoMark({super.key, this.size = 40});
   final double size;
   @override
-  Widget build(BuildContext context) =>
-      SizedBox.square(dimension: size, child: CustomPaint(painter: LogoMarkPainter()));
+  Widget build(BuildContext context) => SizedBox.square(
+    dimension: size,
+    child: CustomPaint(painter: LogoMarkPainter()),
+  );
 }
 
 class LogoMarkPainter extends CustomPainter {
@@ -315,13 +376,22 @@ class LogoMarkPainter extends CustomPainter {
       canvas.save();
       canvas.translate(cx * k, 54 * k);
       canvas.rotate(angle);
-      final r = RRect.fromRectAndRadius(Rect.fromCenter(center: Offset.zero, width: 40 * k, height: 54 * k),
-          Radius.circular(7 * k));
-      canvas.drawRRect(r.shift(Offset(0, 2.5 * k)), Paint()..color = Colors.black.withValues(alpha: 0.25));
+      final r = RRect.fromRectAndRadius(
+        Rect.fromCenter(center: Offset.zero, width: 40 * k, height: 54 * k),
+        Radius.circular(7 * k),
+      );
+      canvas.drawRRect(
+        r.shift(Offset(0, 2.5 * k)),
+        Paint()..color = Colors.black.withValues(alpha: 0.25),
+      );
       canvas.drawRRect(r, Paint()..color = color);
       if (color == Gn.card) {
-        canvas.drawPath(sparkPath(Rect.fromCenter(center: Offset.zero, width: 20 * k, height: 20 * k)),
-            Paint()..color = Gn.ink);
+        canvas.drawPath(
+          sparkPath(
+            Rect.fromCenter(center: Offset.zero, width: 20 * k, height: 20 * k),
+          ),
+          Paint()..color = Gn.ink,
+        );
       }
       canvas.restore();
     }

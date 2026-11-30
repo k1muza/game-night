@@ -6,6 +6,7 @@ import 'package:game_night/model/game_kind.dart';
 import 'package:game_night/services/cast/cast.dart';
 import 'package:game_night/services/fx.dart';
 import 'package:game_night/services/quest_display.dart';
+import 'package:game_night/session/session_controller.dart';
 import 'package:game_night/ui/screens/quest_display.dart';
 
 import 'helpers.dart';
@@ -88,6 +89,13 @@ class ScriptedDisplay extends QuestDisplayService {
 
   @override
   Future<void> resumeFromBackground() async {}
+}
+
+/// Like the web build: no TV display.
+class UnsupportedDisplay extends ScriptedDisplay {
+  UnsupportedDisplay(SessionController controller) : super(controller, null);
+  @override
+  bool get supported => false;
 }
 
 const tv = CastDevice(
@@ -186,6 +194,56 @@ void main() {
     await t.pump();
     expect(display.on, isTrue);
     expect(find.text('192.168.1.20:8090'), findsOneWidget);
+  });
+
+  testWidgets('Home has a TV button left of the sound button', (t) async {
+    t.view.physicalSize = const Size(390, 844);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    final cast = ScriptedCast();
+    await t.pumpWidget(
+      GameNightApp(
+        controller: h.controller,
+        fx: SilentFx(),
+        store: h.store,
+        questDisplay: ScriptedDisplay(h.controller, cast),
+      ),
+    );
+    await t.pump();
+
+    final tv = find.bySemanticsLabel('Cast to TV');
+    final sound = find.bySemanticsLabel(RegExp('^Sound (on|off)'));
+    expect(tv, findsOneWidget);
+    expect(t.getCenter(tv).dx, lessThan(t.getCenter(sound).dx));
+    expect(t.getCenter(tv).dy, t.getCenter(sound).dy);
+    expect(find.byIcon(Icons.tv_rounded), findsOneWidget);
+
+    // Lights up while a TV shows the map.
+    cast.set((c) => c.status = CastStatus.connected);
+    await t.pump();
+    expect(find.byIcon(Icons.connected_tv_rounded), findsOneWidget);
+
+    await t.tap(find.bySemanticsLabel(RegExp('Cast to TV')));
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 400));
+    expect(find.text('Cast to TV'), findsOneWidget, reason: 'sheet title');
+    expect(find.textContaining('Show the quest map on a TV'), findsOneWidget);
+  });
+
+  testWidgets('Home has no TV button where the TV map is unsupported', (
+    t,
+  ) async {
+    await t.pumpWidget(
+      GameNightApp(
+        controller: h.controller,
+        fx: SilentFx(),
+        store: h.store,
+        questDisplay: UnsupportedDisplay(h.controller),
+      ),
+    );
+    await t.pump();
+    expect(find.byIcon(Icons.tv_rounded), findsNothing);
+    expect(find.bySemanticsLabel(RegExp('^Sound (on|off)')), findsOneWidget);
   });
 
   testWidgets('status pill reflects every transport', (t) async {

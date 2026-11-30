@@ -5,12 +5,44 @@
 import 'package:flutter/foundation.dart';
 
 /// The Custom Web Receiver's application ID from the Cast SDK Developer
-/// Console. Builds without one (the default) hide Google Cast and keep the
-/// browser display. Set with --dart-define=CAST_APP_ID=XXXXXXXX.
+/// Console. Set with --dart-define=CAST_APP_ID=XXXXXXXX. Builds without one
+/// cast through DashCast instead (see [useDashCast]).
 const castAppId = String.fromEnvironment('CAST_APP_ID');
 
 /// Custom message namespace shared with cast_receiver/receiver.js.
 const questCastNamespace = 'urn:x-cast:com.gamenight.quest';
+
+/// Builds without [castAppId] cast through DashCast, a free, already
+/// registered generic receiver that opens a web page on the TV: here, this
+/// phone's browser display. No Cast console registration is needed. Turn it
+/// off with --dart-define=CAST_DASHCAST=false.
+const useDashCast = bool.fromEnvironment('CAST_DASHCAST', defaultValue: true);
+
+/// DashCast's app ID and namespace (the pair Home Assistant/pychromecast
+/// use). Overridable in case it moves, e.g. to the original stestagg
+/// receiver: 5C3F0A3C / urn:x-cast:es.offd.dashcast.
+const dashCastAppId = String.fromEnvironment(
+  'CAST_DASHCAST_APP_ID',
+  defaultValue: '84912283',
+);
+const dashCastNamespace = String.fromEnvironment(
+  'CAST_DASHCAST_NAMESPACE',
+  defaultValue: 'urn:x-cast:com.madmod.dashcast',
+);
+
+/// A page this phone serves that a generic receiver (DashCast) opens on the
+/// TV. Notifies when its address may have changed.
+abstract class CastPage implements Listenable {
+  /// Starts serving the page if needed and returns its URL. Throws with a
+  /// user-facing message if it can't.
+  Future<String> open();
+
+  /// The page's URL, or null while it is not served.
+  String? get url;
+
+  /// Stops serving the page if [open] started it.
+  Future<void> release();
+}
 
 /// A Cast receiver found on the local network.
 @immutable
@@ -107,6 +139,9 @@ abstract class CastController extends ChangeNotifier {
 
   /// Why the last attempt failed or casting ended, for the user.
   String? get error;
+
+  /// A line about how casting works in this build, shown in the sheet.
+  String? get note => null;
 
   /// Device discovery runs while at least one caller holds a scan.
   void startScan();
