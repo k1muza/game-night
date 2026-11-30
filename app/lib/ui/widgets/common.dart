@@ -814,16 +814,24 @@ class _InputGuardState extends State<InputGuard> {
       AbsorbPointer(absorbing: _armed, child: widget.child);
 }
 
+/// Shared layout cutovers, measured in Flutter logical pixels.
+abstract final class GnBreakpoints {
+  static const tablet = 720.0;
+  static const desktop = 1000.0;
+}
+
 /// Max-width, safe-area page frame with the design's 20 px side gutter.
 class PageFrame extends StatelessWidget {
   const PageFrame({
     super.key,
     required this.child,
     this.background,
+    this.maxWidth = 480,
     this.padding = const EdgeInsets.fromLTRB(20, 12, 20, 16),
   });
   final Widget child;
   final Color? background;
+  final double maxWidth;
   final EdgeInsets padding;
 
   @override
@@ -834,7 +842,7 @@ class PageFrame extends StatelessWidget {
       child: SafeArea(
         child: Center(
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 480),
+            constraints: BoxConstraints(maxWidth: maxWidth),
             child: Padding(padding: padding, child: child),
           ),
         ),

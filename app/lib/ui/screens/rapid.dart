@@ -84,6 +84,7 @@ class _RapidPlayState extends State<RapidPlay> {
         return Stack(
           children: [
             PageFrame(
+              maxWidth: 1000,
               background: warn ? Gn.warmTable : Gn.table,
               padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
               child: Column(
@@ -197,7 +198,15 @@ class _RapidPlayState extends State<RapidPlay> {
                                   vertical: 4,
                                 ),
                                 child: Center(
-                                  child: widget.cardBuilder(context, t.cardId!),
+                                  child: ConstrainedBox(
+                                    constraints: const BoxConstraints(
+                                      maxWidth: 760,
+                                    ),
+                                    child: widget.cardBuilder(
+                                      context,
+                                      t.cardId!,
+                                    ),
+                                  ),
                                 ),
                               ),
                             ),

@@ -329,6 +329,7 @@ class _SetupScreenState extends State<SetupScreen> {
         : _seconds + 30;
     final minutes = (turns * perTurn / 60).round();
     return PageFrame(
+      maxWidth: 1040,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -362,101 +363,142 @@ class _SetupScreenState extends State<SetupScreen> {
           ),
           const SizedBox(height: 12),
           Expanded(
-            child: ListView(
-              padding: EdgeInsets.zero,
-              children: [
-                _Hero(game: g),
-                if (g == GameKind.sprint || g == GameKind.forbidden) ...[
-                  const SizedBox(height: 14),
-                  const Eyebrow('Play mode'),
-                  const SizedBox(height: 7),
-                  _Segmented<PlayMode>(
-                    options: const [
-                      ('Classic', PlayMode.classic),
-                      ('Referee', PlayMode.referee),
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final modeAvailable =
+                    g == GameKind.sprint || g == GameKind.forbidden;
+                if (constraints.maxWidth >= GnBreakpoints.tablet) {
+                  return Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Expanded(
+                        child: ListView(
+                          padding: EdgeInsets.zero,
+                          children: [
+                            _Hero(game: g),
+                            if (modeAvailable) ...[
+                              const SizedBox(height: 14),
+                              _modeSection(context),
+                            ],
+                            const SizedBox(height: 22),
+                            _summary(turns, minutes),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(width: 24),
+                      Expanded(
+                        child: ListView(
+                          padding: EdgeInsets.zero,
+                          children: [_teamsSection()],
+                        ),
+                      ),
                     ],
-                    value: _mode,
-                    onChanged: (v) {
-                      if (v == PlayMode.referee &&
-                          !AppScope.of(context).referee.supported) {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
-                            content: Text(
-                              'Referee mode is only available in the Android and iOS app.',
-                            ),
-                          ),
-                        );
-                        return;
-                      }
-                      setState(() => _mode = v);
-                    },
-                  ),
-                  const SizedBox(height: 7),
-                  Text(
-                    _mode == PlayMode.classic
-                        ? 'Classic: One phone.'
-                        : 'Referee: Two phones with independent scoring.',
-                    style: Gn.uiStyle(
-                      13,
-                      color: Gn.text3,
-                      weight: FontWeight.w600,
-                    ),
-                  ),
-                ],
-                const SizedBox(height: 22),
-                Row(
+                  );
+                }
+                return ListView(
+                  padding: EdgeInsets.zero,
                   children: [
-                    const Eyebrow('Teams'),
-                    const Spacer(),
-                    Text(
-                      'Names optional',
-                      style: Gn.uiStyle(13, color: Gn.text3),
-                    ),
+                    _Hero(game: g),
+                    if (modeAvailable) ...[
+                      const SizedBox(height: 14),
+                      _modeSection(context),
+                    ],
+                    const SizedBox(height: 22),
+                    _teamsSection(),
+                    const SizedBox(height: 14),
+                    _summary(turns, minutes),
+                    const SizedBox(height: 20),
                   ],
-                ),
-                const SizedBox(height: 10),
-                for (final (i, (p, ctrl)) in _teams.indexed) ...[
-                  _TeamRow(
-                    palette: p,
-                    controller: ctrl,
-                    onRemove: _teams.length > 2
-                        ? () => setState(() {
-                            _teams.removeAt(i).$2.dispose();
-                          })
-                        : null,
-                  ),
-                  const SizedBox(height: 8),
-                ],
-                if (_teams.length < 6)
-                  _DashedButton(
-                    label: 'Add a team',
-                    onTap: () => setState(_addTeam),
-                  ),
-                const SizedBox(height: 14),
-                Text(
-                  '$_rounds rounds · $turns turns · about $minutes min',
-                  style: Gn.uiStyle(
-                    13,
-                    color: Gn.text3,
-                    weight: FontWeight.w600,
-                  ),
-                ),
-                const SizedBox(height: 20),
-              ],
+                );
+              },
             ),
           ),
           const SizedBox(height: 8),
-          GnButton(
-            label: 'Start game',
-            icon: Icons.play_arrow_rounded,
-            color: pal.accent,
-            lip: pal.deep,
-            onPressed: _start,
+          Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 560),
+              child: GnButton(
+                label: 'Start game',
+                icon: Icons.play_arrow_rounded,
+                color: pal.accent,
+                lip: pal.deep,
+                onPressed: _start,
+              ),
+            ),
           ),
         ],
       ),
     );
   }
+
+  Widget _modeSection(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      const Eyebrow('Play mode'),
+      const SizedBox(height: 7),
+      _Segmented<PlayMode>(
+        options: const [
+          ('Classic', PlayMode.classic),
+          ('Referee', PlayMode.referee),
+        ],
+        value: _mode,
+        onChanged: (v) {
+          if (v == PlayMode.referee &&
+              !AppScope.of(context).referee.supported) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(
+                content: Text(
+                  'Referee mode is only available in the Android and iOS app.',
+                ),
+              ),
+            );
+            return;
+          }
+          setState(() => _mode = v);
+        },
+      ),
+      const SizedBox(height: 7),
+      Text(
+        _mode == PlayMode.classic
+            ? 'Classic: One phone.'
+            : 'Referee: Two phones with independent scoring.',
+        style: Gn.uiStyle(13, color: Gn.text3, weight: FontWeight.w600),
+      ),
+    ],
+  );
+
+  Widget _teamsSection() => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      Row(
+        children: [
+          const Eyebrow('Teams'),
+          const Spacer(),
+          Text('Names optional', style: Gn.uiStyle(13, color: Gn.text3)),
+        ],
+      ),
+      const SizedBox(height: 10),
+      for (final (i, (p, ctrl)) in _teams.indexed) ...[
+        _TeamRow(
+          palette: p,
+          controller: ctrl,
+          onRemove: _teams.length > 2
+              ? () => setState(() {
+                  _teams.removeAt(i).$2.dispose();
+                })
+              : null,
+        ),
+        const SizedBox(height: 8),
+      ],
+      if (_teams.length < 6)
+        _DashedButton(label: 'Add a team', onTap: () => setState(_addTeam)),
+    ],
+  );
+
+  Widget _summary(int turns, int minutes) => Text(
+    '$_rounds rounds · $turns turns · about $minutes min',
+    style: Gn.uiStyle(13, color: Gn.text3, weight: FontWeight.w600),
+  );
 }
 
 class _Hero extends StatelessWidget {

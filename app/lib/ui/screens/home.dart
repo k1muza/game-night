@@ -44,6 +44,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final c = scope.controller;
     final resumable = c.hasUnfinished;
     return PageFrame(
+      maxWidth: 1160,
       child: CustomScrollView(
         slivers: [
           SliverToBoxAdapter(
@@ -99,19 +100,28 @@ class _HomeScreenState extends State<HomeScreen> {
               ],
             ),
           ),
-          SliverGrid.count(
-            crossAxisCount: 2,
-            mainAxisSpacing: 14,
-            crossAxisSpacing: 12,
-            childAspectRatio: 0.84,
-            children: [
-              for (final (i, g) in GameKind.values.indexed)
-                _GameTile(
-                  game: g,
-                  tilt: const [-1.2, 1.0, 0.8, -1.0][i],
-                  onTap: () => scope.nav.setup(g),
-                ),
-            ],
+          SliverLayoutBuilder(
+            builder: (context, constraints) {
+              final columns = constraints.crossAxisExtent >= GnBreakpoints.desktop
+                  ? 4
+                  : constraints.crossAxisExtent >= GnBreakpoints.tablet
+                  ? 3
+                  : 2;
+              return SliverGrid.count(
+                crossAxisCount: columns,
+                mainAxisSpacing: 14,
+                crossAxisSpacing: 12,
+                childAspectRatio: columns == 2 ? 0.84 : 1.0,
+                children: [
+                  for (final (i, g) in GameKind.values.indexed)
+                    _GameTile(
+                      game: g,
+                      tilt: const [-1.2, 1.0, 0.8, -1.0][i],
+                      onTap: () => scope.nav.setup(g),
+                    ),
+                ],
+              );
+            },
           ),
           SliverToBoxAdapter(
             child: Padding(
@@ -228,7 +238,7 @@ class _GameTileState extends State<_GameTile> {
                   ),
                 ),
               ],
-            ),
+          ),
           ),
         ),
       ),

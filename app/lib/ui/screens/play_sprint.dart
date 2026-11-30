@@ -26,6 +26,7 @@ class SprintPlayScreen extends StatelessWidget {
         return Stack(
           children: [
             PageFrame(
+              maxWidth: 840,
               background: warn ? Gn.warmTable : Gn.table,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,

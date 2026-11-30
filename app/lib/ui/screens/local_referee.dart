@@ -57,6 +57,7 @@ class _HostPairingScreenState extends State<HostPairingScreen> {
     final connected = _service.isHostConnected;
     final game = scope.controller.session?.game;
     return PageFrame(
+      maxWidth: 820,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -371,6 +372,7 @@ class _JoinRefereeScreenState extends State<JoinRefereeScreen> {
   Widget build(BuildContext context) {
     final scope = AppScope.of(context);
     return PageFrame(
+      maxWidth: 820,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -667,6 +669,7 @@ class _RefereeGameScreenState extends State<RefereeGameScreen> {
     final state = _service.snapshot;
     if (state == null) {
       return PageFrame(
+        maxWidth: 820,
         child: Column(
           children: [
             _PageHeader(
@@ -701,6 +704,7 @@ class _RefereeGameScreenState extends State<RefereeGameScreen> {
     final team = (state['team'] as Map).cast<String, dynamic>();
     final remaining = _remaining(state);
     return PageFrame(
+      maxWidth: 820,
       background: remaining <= 5000 && remaining > 0 ? Gn.warmTable : Gn.table,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1285,6 +1289,7 @@ class RefereeHostReviewScreen extends StatelessWidget {
     final connected = scope.referee.isHostConnected;
     final library = controller.library;
     return PageFrame(
+      maxWidth: 820,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

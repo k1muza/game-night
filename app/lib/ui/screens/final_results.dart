@@ -52,6 +52,7 @@ class _FinalResultsScreenState extends State<FinalResultsScreen> with SingleTick
 
     return Stack(children: [
       PageFrame(
+        maxWidth: 960,
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Expanded(
             child: ListView(padding: const EdgeInsets.only(top: 12), children: [

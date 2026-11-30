@@ -22,6 +22,7 @@ class TriviaPlayScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = AppScope.of(context).controller;
+    final wide = MediaQuery.sizeOf(context).width >= GnBreakpoints.tablet;
     return TurnClock(builder: (context, rem, total) {
       final s = c.session!;
       final t = s.turn!;
@@ -40,8 +41,18 @@ class TriviaPlayScreen extends StatelessWidget {
         return TileState.other;
       }
 
+      Widget answerTile(int i) => _AnswerTile(
+        letter: _letters[i],
+        shape: _shapes[i],
+        text: options[t.optionOrder[i]],
+        state: stateOf(i),
+        compact: revealed && stateOf(i) == TileState.other,
+        onTap: revealed ? null : () => c.selectOption(i),
+      );
+
       return Stack(children: [
         PageFrame(
+          maxWidth: 1000,
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             SizedBox(
               height: 64,
@@ -103,18 +114,23 @@ class TriviaPlayScreen extends StatelessWidget {
                       ),
                     ),
                   const SizedBox(height: 16),
-                  for (var i = 0; i < 4; i++) ...[
-                    _AnswerTile(
-                      letter: _letters[i],
-                      shape: _shapes[i],
-                      text: options[t.optionOrder[i]],
-                      state: stateOf(i),
-                      // After the reveal only the answer (and a wrong pick) stay full
-                      // size, so the explanation fits without scrolling on small phones.
-                      compact: revealed && stateOf(i) == TileState.other,
-                      onTap: revealed ? null : () => c.selectOption(i),
-                    ),
-                    SizedBox(height: revealed ? 8 : 10),
+                  if (wide) ...[
+                    for (var row = 0; row < 2; row++) ...[
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(child: answerTile(row * 2)),
+                          const SizedBox(width: 10),
+                          Expanded(child: answerTile(row * 2 + 1)),
+                        ],
+                      ),
+                      SizedBox(height: revealed ? 8 : 10),
+                    ],
+                  ] else ...[
+                    for (var i = 0; i < 4; i++) ...[
+                      answerTile(i),
+                      SizedBox(height: revealed ? 8 : 10),
+                    ],
                   ],
                   if (revealed) _Explanation(text: q.explanation, outcome: ev!.outcome, answer: q.answer),
                 ]),
@@ -246,7 +262,7 @@ class _AnswerTile extends StatelessWidget {
             color: bg,
             borderRadius: BorderRadius.circular(22),
             border: Border.all(color: border, width: 3),
-          ),
+        ),
           child: Row(children: [
             Container(
               width: compact ? 30 : 46,

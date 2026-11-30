@@ -86,6 +86,7 @@ class _Splash extends StatelessWidget {
       GameKind.trivia => ('$got', 'correct'),
     };
     return PageFrame(
+      maxWidth: 900,
       background: bg,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -237,6 +238,7 @@ class TurnResultsScreen extends StatelessWidget {
     final nextIdx = c.nextTeamIndex;
     final standings = c.standings;
     return PageFrame(
+      maxWidth: 900,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

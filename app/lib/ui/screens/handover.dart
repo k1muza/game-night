@@ -62,6 +62,7 @@ class _HandoverScreenState extends State<HandoverScreen> {
     final pal = s.game.palette;
     final (title, body) = handoverCopy(s);
     return PageFrame(
+      maxWidth: 880,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

@@ -15,6 +15,10 @@ flutter run -d chrome                # development
 dart run tool/build_web.dart         # release build + offline service worker → build/web
 ```
 
+## Responsive layout
+
+Layout breakpoints use Flutter logical pixels. At 720 px, setup becomes a two-column form and Trivia answers switch to a 2 × 2 grid; the home screen uses two, three, or four game cards per row at narrow, tablet, and desktop widths. Gameplay and result screens expand within screen-specific maximum widths so controls and cards remain readable. This covers desktop browser windows through Flutter web; native Windows, macOS, and Linux runners are not included in this repo.
+
 `assets/decks/` is generated and git-ignored: `content/*/cards.jsonl` stays the single source of truth.
 
 ## Native builds

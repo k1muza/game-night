@@ -127,6 +127,9 @@ ThemeData buildTheme() {
       error: Gn.violation,
     ),
     textSelectionTheme: const TextSelectionThemeData(cursorColor: Gn.spark, selectionColor: Color(0x55FFD23F)),
+    bottomSheetTheme: const BottomSheetThemeData(
+      constraints: BoxConstraints(maxWidth: 720),
+    ),
     splashFactory: NoSplash.splashFactory,
     highlightColor: Colors.transparent,
     useMaterial3: true,
