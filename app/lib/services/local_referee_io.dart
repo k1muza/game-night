@@ -10,6 +10,7 @@ import 'package:flutter/foundation.dart';
 import '../model/game_kind.dart';
 import '../session/session.dart';
 import '../session/session_controller.dart';
+import 'lan.dart';
 import 'local_referee_types.dart';
 
 LocalRefereeService createLocalRefereeService(SessionController controller) =>
@@ -193,57 +194,8 @@ class IoLocalRefereeService extends LocalRefereeService {
 
   Future<String> _localAddress() async {
     if (_allowLoopbackForTesting) return InternetAddress.loopbackIPv4.address;
-    final interfaces = await NetworkInterface.list(
-      type: InternetAddressType.IPv4,
-      includeLoopback: false,
-      includeLinkLocal: false,
-    );
-    final candidates = <(String, String)>[
-      for (final interface in interfaces)
-        if (!_isVpnInterface(interface.name) &&
-            !_isCellularInterface(interface.name))
-          for (final address in interface.addresses)
-            if (address.type == InternetAddressType.IPv4 &&
-                _isPrivate(address.address))
-              (interface.name, address.address),
-    ];
-    if (candidates.isEmpty) {
-      throw const SocketException(
-        'Could not identify a private local-network address. Connect to Wi-Fi or a hotspot and disable any VPN.',
-      );
-    }
-    if (candidates.length == 1) return candidates.single.$2;
-    for (final candidate in candidates) {
-      final address = candidate.$2;
-      if (address.startsWith('172.20.10.') ||
-          address.startsWith('192.168.43.') ||
-          address.startsWith('192.168.49.') ||
-          address.startsWith('192.168.137.')) {
-        return address;
-      }
-    }
-    final wifi = candidates.where(
-      (candidate) =>
-          _isWifiInterface(candidate.$1) && !_isVpnInterface(candidate.$1),
-    );
-    if (wifi.length == 1) return wifi.single.$2;
-    return candidates.first.$2;
+    return localNetworkAddress();
   }
-
-  bool _isWifiInterface(String name) => RegExp(
-    r'(wlan|wifi|swlan|en\d*|ap\d*|eth\d*|ethernet)',
-    caseSensitive: false,
-  ).hasMatch(name);
-
-  bool _isVpnInterface(String name) => RegExp(
-    r'(vpn|tun|tap|utun|ppp|ipsec|wireguard|zt|tailscale|llw\d*|p2p)',
-    caseSensitive: false,
-  ).hasMatch(name);
-
-  bool _isCellularInterface(String name) => RegExp(
-    r'(rmnet|r_mnet|ccmni|pdp_ip|clat|wwan|cell|mobile|radio)',
-    caseSensitive: false,
-  ).hasMatch(name);
 
   Future<void> _acceptPeer(HttpRequest request, int generation) async {
     if (generation != _generation || _stopping) return;
@@ -1494,14 +1446,7 @@ class IoLocalRefereeService extends LocalRefereeService {
     }
   }
 
-  bool _isPrivate(String address) {
-    final parsed = InternetAddress.tryParse(address);
-    if (parsed == null || parsed.type != InternetAddressType.IPv4) return false;
-    final bytes = parsed.rawAddress;
-    return bytes[0] == 10 ||
-        (bytes[0] == 172 && bytes[1] >= 16 && bytes[1] <= 31) ||
-        (bytes[0] == 192 && bytes[1] == 168);
-  }
+  bool _isPrivate(String address) => isPrivateIPv4(address);
 
   String _randomHex(int bytes) => List.generate(
     bytes,

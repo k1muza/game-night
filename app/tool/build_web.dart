@@ -43,6 +43,9 @@ Future<void> main(List<String> args) async {
         rel.endsWith('.map') ||
         rel.endsWith('.symbols') ||
         rel == 'assets/NOTICES' ||
+        // Quest maps are served to TVs by the native apps only; the web
+        // build never shows them, so don't make browsers download them.
+        rel.startsWith('assets/assets/quest/') ||
         // Engine binaries: the page reports the variant it actually loaded
         // (CanvasKit, or its smaller Chromium build) and the worker caches
         // just that — see web/flutter_bootstrap.js.

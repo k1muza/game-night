@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Game Night · Quest</title>
+<link rel="stylesheet" href="display.css">
+</head>
+<body>
+<div id="stage" class="hidden">
+  <img id="bg" alt="">
+  <svg id="ov" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div id="hud">
+    <div id="status" aria-live="polite"></div>
+    <div id="chips"></div>
+  </div>
+  <div id="win" class="hidden" aria-live="assertive">
+    <div class="win-card">
+      <svg class="win-crown" viewBox="-14 -16 28 18" aria-hidden="true"><path d="M-11 0 L-11 -11 L-5.5 -5 L0 -13 L5.5 -5 L11 -11 L11 0 Z"/></svg>
+      <div class="win-title"></div>
+      <div class="win-sub"></div>
+      <div class="win-scores"></div>
+    </div>
+  </div>
+</div>
+<div id="idle">
+  <div class="idle-card">
+    <div class="idle-mark">Game Night</div>
+    <div class="idle-title">Quest display</div>
+    <div class="idle-text">Connected. The map appears when the host sets up a game.</div>
+  </div>
+</div>
+<div id="conn" class="hidden">Reconnecting to Game Night…</div>
+<script src="board.js"></script>
+<script src="display.js"></script>
+</body>
+</html>

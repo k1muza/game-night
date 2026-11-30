@@ -5,10 +5,12 @@ import 'package:flutter/material.dart';
 import '../../app.dart';
 import '../../model/cards.dart';
 import '../../model/game_kind.dart';
+import '../../services/quest_display.dart';
 import '../../session/session.dart';
 import '../../theme/tokens.dart';
 import '../widgets/common.dart';
 import '../widgets/glyphs.dart';
+import 'quest_display.dart';
 import 'sheets.dart';
 
 class SetupScreen extends StatefulWidget {
@@ -26,6 +28,7 @@ class _SetupScreenState extends State<SetupScreen> {
   int _questions = 5;
   Difficulty? _difficulty;
   PlayMode _mode = PlayMode.classic;
+  QuestDisplayService? _display;
 
   @override
   void initState() {
@@ -35,7 +38,25 @@ class _SetupScreenState extends State<SetupScreen> {
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Connected TVs preview this game's map while teams are set up.
+    _display ??= AppScope.read(context).questDisplay;
+    _display?.lobbyGame = widget.game;
+  }
+
+  int get _journeyStops => journeyStopsFor(
+    GameConfig(
+      game: widget.game,
+      rounds: _rounds,
+      seconds: _seconds,
+      questionsPerTurn: _questions,
+    ),
+  );
+
+  @override
   void dispose() {
+    _display?.lobbyGame = null;
     for (final t in _teams) {
       t.$2.dispose();
     }
@@ -91,6 +112,7 @@ class _SetupScreenState extends State<SetupScreen> {
         questionsPerTurn: _questions,
         difficulty: _difficulty,
         mode: _mode,
+        questStops: _journeyStops,
       ),
       teams,
     );
@@ -381,6 +403,8 @@ class _SetupScreenState extends State<SetupScreen> {
                               _modeSection(context),
                             ],
                             const SizedBox(height: 22),
+                            QuestMapCard(game: g, stops: _journeyStops),
+                            const SizedBox(height: 14),
                             _summary(turns, minutes),
                           ],
                         ),
@@ -405,6 +429,8 @@ class _SetupScreenState extends State<SetupScreen> {
                     ],
                     const SizedBox(height: 22),
                     _teamsSection(),
+                    const SizedBox(height: 22),
+                    QuestMapCard(game: g, stops: _journeyStops),
                     const SizedBox(height: 14),
                     _summary(turns, minutes),
                     const SizedBox(height: 20),

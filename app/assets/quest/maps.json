@@ -1,0 +1,60 @@
+{
+  "maps": [
+    {
+      "game": "sprint",
+      "island": "terrace",
+      "title": "Sprint Quest",
+      "subtitle": "The Hairpin Road to Stonecrest",
+      "start": "Lanternhaven Quay",
+      "destination": "Stonecrest",
+      "stops": [
+        30,
+        40,
+        50,
+        60
+      ]
+    },
+    {
+      "game": "charades",
+      "island": "african",
+      "title": "Charades Quest",
+      "subtitle": "To the Great Enclosure",
+      "start": "Dziva Landing",
+      "destination": "Great Enclosure",
+      "stops": [
+        30,
+        40,
+        50,
+        60
+      ]
+    },
+    {
+      "game": "trivia",
+      "island": "kingdom",
+      "title": "Trivia Quest",
+      "subtitle": "The Road to Highcrown",
+      "start": "Saltmere Harbour",
+      "destination": "Highcrown",
+      "stops": [
+        30,
+        40,
+        50,
+        60
+      ]
+    },
+    {
+      "game": "forbidden",
+      "island": "fen",
+      "title": "Tabuu Quest",
+      "subtitle": "The Long Causeway",
+      "start": "Saltcote Harbour",
+      "destination": "Ashholm Minster",
+      "stops": [
+        30,
+        40,
+        50,
+        60
+      ]
+    }
+  ]
+}

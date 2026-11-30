@@ -248,6 +248,7 @@ class SessionController extends ChangeNotifier {
       questionsPerTurn: s.config.questionsPerTurn,
       difficulty: s.config.difficulty,
       mode: PlayMode.classic,
+      questStops: s.config.questStops ?? s.config.journeyStops,
     );
     _commit();
   }

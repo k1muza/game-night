@@ -35,6 +35,11 @@ flutter:
     - assets/decks/charades.json
     - assets/decks/trivia.json
     - assets/decks/forbidden.json
+    # Live quest maps (tool/import_quest_maps.py) and the TV display page.
+    - assets/quest/maps.json
+    - assets/quest/maps/
+    - assets/quest/web/
+    - assets/quest/web/fonts/
   fonts:
     - family: Bricolage Grotesque
       fonts:

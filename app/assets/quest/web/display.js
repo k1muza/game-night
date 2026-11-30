@@ -1,0 +1,292 @@
+// Quest display client. Read-only: long-polls the Game Night app for state
+// (GET api/state?rev=N answers when the state moves past N) and renders it
+// with questBoard. Plain ES2015 + XHR for smart-TV browsers.
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var stage = $('stage'), bg = $('bg'), svg = $('ov'), fxCanvas = $('fx');
+  var board = window.questBoard;
+  var clientId = Math.random().toString(36).slice(2, 12);
+
+  var rev = -1, fails = 0, ended = false;
+  var latest = null;          // last state from the app
+  var mapId = null, route = null, loadingMap = null;
+  var sessionId = null, celebrated = null, lastScores = {}, winTimer = null;
+  var hiRes = Math.max(screen.width || 0, window.innerWidth) * (window.devicePixelRatio || 1) > 2400;
+
+  // ------------------------------------------------------------ transport
+  function poll() {
+    var x = new XMLHttpRequest();
+    x.open('GET', 'api/state?rev=' + rev + '&c=' + clientId + '&t=' + Date.now(), true);
+    x.timeout = 40000;
+    x.onload = function () {
+      var msg = null;
+      if (x.status === 200) { try { msg = JSON.parse(x.responseText); } catch (e) { msg = null; } }
+      if (!msg) { fail(); return; }
+      fails = 0;
+      $('conn').classList.add('hidden');
+      if (msg.ended) {
+        ended = true; rev = -1;
+        showIdle('The host ended the quest display. It comes back when they turn it on again.');
+        setTimeout(poll, 3000);
+        return;
+      }
+      ended = false;
+      rev = msg.rev;
+      latest = msg.state;
+      render();
+      setTimeout(poll, 30);
+    };
+    x.onerror = x.ontimeout = fail;
+    x.send();
+  }
+  function fail() {
+    fails++;
+    // a short blip (Wi-Fi roam, phone briefly locked) stays invisible
+    if (fails >= 2 && !ended) $('conn').classList.remove('hidden');
+    setTimeout(poll, Math.min(5000, 400 * Math.pow(2, fails)));
+  }
+
+  // ------------------------------------------------------------ rendering
+  function showIdle(text) {
+    stage.classList.add('hidden');
+    $('idle').classList.remove('hidden');
+    $('idle').querySelector('.idle-text').textContent = text;
+  }
+
+  function render() {
+    var s = latest;
+    if (!s || s.status === 'idle') {
+      showIdle('Connected. The map appears when the host sets up a game.');
+      return;
+    }
+    if (s.map !== mapId) { loadMap(s.map); return; }
+    if (loadingMap) return; // render() runs again when the map is ready
+    $('idle').classList.add('hidden');
+    stage.classList.remove('hidden');
+    resize();
+    if (s.status === 'lobby') renderLobby(s); else renderGame(s);
+  }
+
+  function get(url, ok, bad) {
+    var x = new XMLHttpRequest();
+    x.open('GET', url, true);
+    x.onload = function () { if (x.status === 200) ok(x.responseText); else bad(); };
+    x.onerror = bad;
+    x.send();
+  }
+
+  function loadMap(id) {
+    if (loadingMap === id) return;
+    loadingMap = id;
+    bg.classList.remove('ready');
+    get('maps/' + id + '.route.json', function (text) {
+      if (loadingMap !== id) return;
+      route = JSON.parse(text);
+      var img = new Image();
+      var shown = false;
+      var show = function () {
+        if (shown || loadingMap !== id) return;
+        shown = true;
+        bg.src = img.src;
+        bg.classList.add('ready');
+        mapId = id; loadingMap = null;
+        sessionId = null; celebrated = null; lastScores = {};
+        board.init({ route: route, svg: svg, stopCount: 30 });
+        document.title = route.title + ' · Game Night';
+        render();
+      };
+      img.onload = show;
+      img.onerror = function () {
+        if (hiRes) { hiRes = false; img.src = 'maps/' + id + '.webp'; } else show();
+      };
+      img.src = 'maps/' + id + (hiRes ? '@2x' : '') + '.webp';
+    }, function () {
+      loadingMap = null;
+      setTimeout(render, 2000);
+    });
+  }
+
+  function renderLobby(s) {
+    if (sessionId !== null) { board.init({ route: route, svg: svg, stopCount: 30 }); sessionId = null; celebrated = null; }
+    board.applyState({ teams: [], activeTeamId: null });
+    hideWin();
+    setStatus(s.game, 'Get ready to set off…', null);
+    $('chips').innerHTML = '';
+  }
+
+  function renderGame(s) {
+    var fresh = s.session !== sessionId;
+    if (fresh) {
+      if (sessionId !== null) board.init({ route: route, svg: svg, stopCount: s.stops });
+      sessionId = s.session; celebrated = null; lastScores = {};
+      hideWin();
+    }
+    var playingPhase = s.phase === 'ready' || s.phase === 'playing' || s.phase === 'turnReview';
+    board.applyState({
+      stopCount: s.stops,
+      activeTeamId: playingPhase ? s.activeTeam : null,
+      teams: s.teams.map(function (t) { return { id: t.id, name: t.name, color: t.color, shape: t.shape, score: t.score }; }),
+    }, { instant: fresh });
+    renderChips(s, fresh);
+    renderStatus(s);
+    if (s.finished) {
+      if (celebrated !== s.session) {
+        celebrated = s.session;
+        board.celebrate(s.winners, { instant: fresh }, function () { showWin(s); fireworks(fresh ? 4000 : 9000); });
+      }
+    } else hideWin();
+  }
+
+  function teamById(s, id) { return s.teams.filter(function (t) { return t.id === id; })[0]; }
+
+  function setStatus(top, main, progress, team) {
+    var st = $('status');
+    st.innerHTML = '';
+    var a = document.createElement('div'); a.className = 'st-top'; a.textContent = top; st.appendChild(a);
+    var b = document.createElement('div'); b.className = 'st-main';
+    if (team) { var dot = document.createElement('i'); dot.style.background = team.color; b.appendChild(dot); }
+    b.appendChild(document.createTextNode(main));
+    st.appendChild(b);
+    if (progress != null) {
+      var bar = document.createElement('div'); bar.className = 'st-bar';
+      var fill = document.createElement('b'); fill.style.width = Math.round(progress * 100) + '%';
+      bar.appendChild(fill); st.appendChild(bar);
+    }
+  }
+
+  function renderStatus(s) {
+    var top = s.game + ' · Round ' + s.round + ' of ' + s.rounds;
+    var progress = s.totalTurns ? s.turnsPlayed / s.totalTurns : 0;
+    var active = teamById(s, s.activeTeam);
+    if (s.finished) {
+      var names = s.winners.map(function (id) { var w = teamById(s, id); return w ? w.name : ''; });
+      setStatus(s.game + (s.endedEarly ? ' · Ended early' : ' · Quest complete'),
+        names.join(' & ') + (names.length === 1 ? ' wins!' : ' win!'), 1, names.length === 1 ? teamById(s, s.winners[0]) : null);
+      return;
+    }
+    if (s.phase === 'playing' && active) setStatus(top, 'Now playing: ' + active.name, progress, active);
+    else if (s.phase === 'turnReview' && active) setStatus(top, 'Checking ' + active.name + '’s turn', progress, active);
+    else if (s.phase === 'turnResults' && s.lastTurn) {
+      var t = teamById(s, s.lastTurn.team), p = s.lastTurn.points;
+      var moved = p > 0 ? ' moves ' + p + (p === 1 ? ' step' : ' steps') : (p < 0 ? ' slips back ' + -p : ' stays put');
+      setStatus(top, t.name + moved, progress, t);
+    } else if (active) setStatus(top, 'Up next: ' + active.name, progress, active);
+    else setStatus(top, '', progress);
+  }
+
+  function ordinal(n) { return n + (n % 10 === 1 && n % 100 !== 11 ? 'st' : n % 10 === 2 && n % 100 !== 12 ? 'nd' : n % 10 === 3 && n % 100 !== 13 ? 'rd' : 'th'); }
+
+  function shapeSvg(t) {
+    var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    s.setAttribute('viewBox', '-12 -12 24 24');
+    var p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    var d = { circle: 'M-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z', triangle: 'M0 -10L9.5 7.5L-9.5 7.5Z', square: 'M-8 -8H8V8H-8Z',
+      diamond: 'M0 -10.5L10 0L0 10.5L-10 0Z', hex: 'M9.5 0L4.8 8.2L-4.8 8.2L-9.5 0L-4.8 -8.2L4.8 -8.2Z',
+      star: 'M0 -10.5L2.8 -3.4L10.3 -3.2L4.4 1.4L6.5 8.6L0 4.4L-6.5 8.6L-4.4 1.4L-10.3 -3.2L-2.8 -3.4Z' }[t.shape] || 'M-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z';
+    p.setAttribute('d', d); p.setAttribute('fill', t.color); p.setAttribute('stroke', '#3b2b25'); p.setAttribute('stroke-width', '2');
+    p.setAttribute('stroke-linejoin', 'round');
+    s.appendChild(p);
+    return s;
+  }
+
+  function renderChips(s, fresh) {
+    var box = $('chips');
+    box.innerHTML = '';
+    var playingPhase = s.phase === 'ready' || s.phase === 'playing' || s.phase === 'turnReview';
+    s.teams.forEach(function (t) {
+      var rank = 1 + s.teams.filter(function (o) { return o.score > t.score; }).length;
+      var c = document.createElement('div');
+      c.className = 'chip' + (playingPhase && t.id === s.activeTeam ? ' active' : '') +
+        (!fresh && lastScores[t.id] != null && lastScores[t.id] !== t.score ? ' bump' : '');
+      c.appendChild(shapeSvg(t));
+      var nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = t.name; c.appendChild(nm);
+      var rk = document.createElement('span'); rk.className = 'rk'; rk.textContent = ordinal(rank); c.appendChild(rk);
+      var sc = document.createElement('span'); sc.className = 'sc'; sc.textContent = t.score; c.appendChild(sc);
+      box.appendChild(c);
+      lastScores[t.id] = t.score;
+    });
+  }
+
+  // ------------------------------------------------------------ victory
+  function showWin(s) {
+    var winners = s.winners.map(function (id) { return teamById(s, id); }).filter(Boolean);
+    var w = $('win');
+    var dest = route.milestones && route.milestones.length ? route.milestones[route.milestones.length - 1].name : 'the destination';
+    w.querySelector('.win-title').textContent = winners.length === 1 ? winners[0].name + ' wins!' :
+      'A ' + winners.length + '-way tie!';
+    w.querySelector('.win-sub').textContent = (winners.length === 1 ? 'First to ' : winners.map(function (t) { return t.name; }).join(' & ') + ' reach ') + dest;
+    var sc = w.querySelector('.win-scores');
+    sc.innerHTML = '';
+    s.teams.slice().sort(function (a, b) { return b.score - a.score; }).forEach(function (t) {
+      var span = document.createElement('span');
+      var dot = document.createElement('i'); dot.style.background = t.color; span.appendChild(dot);
+      span.appendChild(document.createTextNode(t.name + ' ' + t.score));
+      sc.appendChild(span);
+    });
+    w.classList.remove('compact');
+    w.classList.remove('hidden');
+    clearTimeout(winTimer);
+    // after the moment, shrink the banner so the finished map shows through
+    winTimer = setTimeout(function () { w.classList.add('compact'); }, 10000);
+  }
+  function hideWin() { clearTimeout(winTimer); $('win').classList.add('hidden'); }
+
+  // Canvas fireworks over the destination, plus confetti. Runs for `ms`, then stops.
+  var fxRun = 0;
+  function fireworks(ms) {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var run = ++fxRun;
+    var ctx = fxCanvas.getContext('2d');
+    var dpr = Math.min(1.5, window.devicePixelRatio || 1);
+    var W = fxCanvas.width = Math.round(stage.clientWidth * dpr), H = fxCanvas.height = Math.round(stage.clientHeight * dpr);
+    var f = board.finishPoint();
+    var parts = [], t0 = null, nextBurst = 0;
+    var palette = ['#f2c94c', '#fff3b0', '#ff7ab6', '#5cc8ff', '#b4e33d', '#ffffff', '#ff9f43'];
+    function burst(x, y, n, power) {
+      var c = palette[Math.floor(Math.random() * palette.length)];
+      for (var i = 0; i < n; i++) {
+        var a = Math.random() * Math.PI * 2, v = (0.4 + Math.random()) * power * W / 1000;
+        parts.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - power * W / 4000, life: 1, decay: 0.008 + Math.random() * 0.01, c: c, r: (2 + Math.random() * 2) * dpr, kind: 'spark' });
+      }
+    }
+    for (var i = 0; i < 140; i++) {
+      parts.push({ x: Math.random() * W, y: -Math.random() * H * 0.6, vx: (Math.random() - 0.5) * W / 1500, vy: (0.8 + Math.random()) * H / 900,
+        life: 1, decay: 0.0025, c: palette[i % palette.length], r: (3 + Math.random() * 3) * dpr, kind: 'confetti', spin: Math.random() * 6 });
+    }
+    function frame(now) {
+      if (run !== fxRun) return;
+      if (t0 === null) t0 = now;
+      var el = now - t0;
+      if (el < ms && el >= nextBurst) {
+        var ox = f.x * W + (Math.random() - 0.5) * W * 0.18, oy = f.y * H - Math.random() * H * 0.22;
+        burst(ox, oy, 46, 7 + Math.random() * 4);
+        nextBurst = el + 420 + Math.random() * 520;
+      }
+      ctx.clearRect(0, 0, W, H);
+      parts = parts.filter(function (p) { return p.life > 0 && p.y < H + 20; });
+      parts.forEach(function (p) {
+        p.x += p.vx; p.y += p.vy;
+        if (p.kind === 'spark') { p.vy += 0.045 * dpr; p.vx *= 0.985; p.vy *= 0.985; }
+        else { p.spin += 0.1; p.x += Math.sin(p.spin) * 0.6; }
+        p.life -= p.decay;
+        ctx.globalAlpha = Math.max(0, Math.min(1, p.life * 1.4));
+        ctx.fillStyle = p.c;
+        if (p.kind === 'spark') { ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill(); }
+        else { ctx.fillRect(p.x, p.y, p.r * 1.6, p.r * (0.6 + Math.abs(Math.sin(p.spin)))); }
+      });
+      if (el < ms || parts.length) requestAnimationFrame(frame);
+      else ctx.clearRect(0, 0, W, H);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  // ------------------------------------------------------------ layout
+  function resize() {
+    var w = stage.clientWidth || window.innerWidth;
+    document.documentElement.style.setProperty('--u', (w / 100) + 'px');
+  }
+  window.addEventListener('resize', resize);
+  resize();
+  poll();
+})();

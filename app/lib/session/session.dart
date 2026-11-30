@@ -57,6 +57,7 @@ class GameConfig {
     this.questionsPerTurn = 5,
     this.difficulty,
     this.mode = PlayMode.classic,
+    this.questStops,
   }) : seconds = seconds ?? 0;
 
   final GameKind game;
@@ -70,6 +71,13 @@ class GameConfig {
   final Difficulty? difficulty;
   final PlayMode mode;
 
+  /// Stops on the quest map route (1 point = 1 stop). null = sized from the
+  /// other settings by [journeyStopsFor].
+  final int? questStops;
+
+  /// Length of the quest-map journey for this game.
+  int get journeyStops => questStops ?? journeyStopsFor(this);
+
   int get effectiveSeconds => seconds > 0 ? seconds : game.defaultSeconds;
 
   Map<String, dynamic> toJson() => {
@@ -79,6 +87,7 @@ class GameConfig {
     'q': questionsPerTurn,
     'd': difficulty?.name,
     'm': mode.name,
+    'qs': journeyStops,
   };
 
   factory GameConfig.fromJson(Map<String, dynamic> j) => GameConfig(
@@ -88,6 +97,27 @@ class GameConfig {
     questionsPerTurn: j['q'],
     difficulty: j['d'] == null ? null : Difficulty.parse(j['d']),
     mode: j['m'] == null ? PlayMode.classic : PlayMode.values.byName(j['m']),
+    questStops: j['qs'],
+  );
+}
+
+/// Route lengths every quest map is baked with.
+const questStopOptions = [30, 40, 50, 60];
+
+/// Picks the shortest quest journey that the best-case top score fits on, so
+/// one point is one step and a strong team gets close to the destination.
+int journeyStopsFor(GameConfig c) {
+  final perTurn = switch (c.game) {
+    GameKind.sprint => 5.0,
+    GameKind.trivia => c.questionsPerTurn.toDouble(),
+    // Untimed-deck games: a fast team lands roughly one card every 8-10 s.
+    GameKind.charades => c.effectiveSeconds / 10,
+    GameKind.forbidden => c.effectiveSeconds / 8,
+  };
+  final top = (perTurn * c.rounds).ceil();
+  return questStopOptions.firstWhere(
+    (n) => n >= top,
+    orElse: () => questStopOptions.last,
   );
 }
 

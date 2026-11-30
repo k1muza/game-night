@@ -8,6 +8,7 @@ import '../../session/session.dart';
 import '../../theme/tokens.dart';
 import '../widgets/common.dart';
 import '../widgets/glyphs.dart';
+import 'quest_display.dart';
 
 /// Rules from the design's "How to play" boards (SP1, CH1, TR1, FW1), adapted
 /// to one shared phone.
@@ -426,6 +427,17 @@ Future<void> showGameMenu(BuildContext context) {
                     setSheet(() {});
                   },
                 ),
+                if (scope.questDisplay?.supported ?? false)
+                  _MenuRow(
+                    icon: Icons.tv_rounded,
+                    label: scope.questDisplay!.enabled
+                        ? 'Quest map on TV (on)'
+                        : 'Show quest map on a TV',
+                    onTap: () {
+                      Navigator.pop(ctx);
+                      showQuestDisplaySheet(context, s.game);
+                    },
+                  ),
                 _MenuRow(
                   icon: Icons.info_outline_rounded,
                   label: 'About & diagnostics',

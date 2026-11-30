@@ -1,0 +1,80 @@
+/* Quest display. Sized in --u (1% of the 16:9 stage width) so the HUD reads
+   the same from the sofa on any screen. --u is kept current by display.js. */
+@font-face { font-family: 'Cinzel'; src: url('fonts/Cinzel.ttf'); font-weight: 400 900; }
+
+:root { --u: 1vw; --ink: #3b2b25; --paper: #fbf4e2; --gold: #f2c94c; --night: #14101c; }
+html, body { margin: 0; height: 100%; background: var(--night); overflow: hidden; color: var(--ink); }
+body { font-family: 'Cinzel', Georgia, 'Times New Roman', serif; cursor: none; -webkit-font-smoothing: antialiased; }
+.hidden { display: none !important; }
+
+#stage { position: absolute; left: 0; right: 0; top: 0; bottom: 0; margin: auto;
+  width: 100vw; height: 56.25vw; max-height: 100vh; max-width: 177.78vh; }
+#bg, #ov, #fx { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+#bg { opacity: 0; transition: opacity .8s ease; }
+#bg.ready { opacity: 1; }
+#fx { pointer-events: none; }
+
+/* --------------------------------------------------------------- HUD */
+#hud { position: absolute; left: 1.4%; right: 1.4%; bottom: 2.4%; display: flex; align-items: flex-end;
+  gap: calc(var(--u) * .9); pointer-events: none; }
+#status { flex: 0 0 auto; min-width: calc(var(--u) * 15); max-width: calc(var(--u) * 26);
+  background: rgba(32, 24, 30, .86); color: var(--paper); border-radius: calc(var(--u) * .9);
+  padding: calc(var(--u) * .55) calc(var(--u) * 1.1) calc(var(--u) * .7);
+  box-shadow: 0 calc(var(--u) * .25) calc(var(--u) * .8) rgba(0, 0, 0, .35); }
+#status:empty { display: none; }
+.st-top { font-size: calc(var(--u) * 1.05); letter-spacing: .12em; text-transform: uppercase; opacity: .78; font-weight: 700; }
+.st-main { font-size: calc(var(--u) * 1.55); font-weight: 700; line-height: 1.15; margin-top: calc(var(--u) * .2);
+  overflow: hidden; max-height: 2.3em; overflow-wrap: break-word; }
+.st-main i { display: inline-block; width: calc(var(--u) * 1.1); height: calc(var(--u) * 1.1); border-radius: 50%;
+  vertical-align: -.08em; margin-right: calc(var(--u) * .45); box-shadow: 0 0 0 calc(var(--u) * .12) var(--paper); }
+.st-bar { height: calc(var(--u) * .32); background: rgba(251, 244, 226, .22); border-radius: 99px; margin-top: calc(var(--u) * .5); overflow: hidden; }
+.st-bar b { display: block; height: 100%; background: var(--gold); border-radius: 99px; transition: width .8s ease; }
+
+#chips { flex: 1 1 auto; display: flex; flex-wrap: wrap; justify-content: center; gap: calc(var(--u) * .6); }
+.chip { display: flex; align-items: center; gap: calc(var(--u) * .5); background: rgba(251, 244, 226, .95);
+  border: calc(var(--u) * .14) solid var(--ink); border-radius: calc(var(--u) * 1);
+  padding: calc(var(--u) * .3) calc(var(--u) * .85) calc(var(--u) * .3) calc(var(--u) * .45);
+  box-shadow: 0 calc(var(--u) * .25) calc(var(--u) * .6) rgba(0, 0, 0, .28); font-weight: 700;
+  font-size: calc(var(--u) * 1.3); transition: transform .35s ease, box-shadow .35s ease; max-width: calc(var(--u) * 19); }
+.chip svg { width: calc(var(--u) * 2); height: calc(var(--u) * 2); flex: 0 0 auto; }
+.chip .nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chip .sc { font-size: calc(var(--u) * 1.75); margin-left: calc(var(--u) * .2); min-width: 1.2em; text-align: right; }
+.chip .rk { font-size: calc(var(--u) * .9); opacity: .65; letter-spacing: .04em; }
+.chip.active { transform: translateY(calc(var(--u) * -.45)); box-shadow: 0 0 0 calc(var(--u) * .28) var(--gold), 0 calc(var(--u) * .4) calc(var(--u) * 1) rgba(0, 0, 0, .35); }
+.chip.bump { animation: bump .7s ease; }
+@keyframes bump { 0% { transform: scale(1); } 35% { transform: scale(1.12); } 100% { transform: scale(1); } }
+
+/* -------------------------------------------------------------- Winner */
+#win { position: absolute; left: 0; right: 0; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center;
+  pointer-events: none; transition: all 1s ease; }
+.win-card { text-align: center; background: var(--paper); border: calc(var(--u) * .22) solid var(--ink);
+  border-radius: calc(var(--u) * 1.6); padding: calc(var(--u) * 1.4) calc(var(--u) * 3.2) calc(var(--u) * 1.6);
+  box-shadow: 0 0 0 calc(var(--u) * .5) rgba(242, 201, 76, .85), 0 calc(var(--u) * 1) calc(var(--u) * 3) rgba(0, 0, 0, .45);
+  animation: winIn .9s cubic-bezier(.34, 1.56, .64, 1) backwards; max-width: 70%; transition: transform 1s ease; }
+.win-crown { width: calc(var(--u) * 6); height: calc(var(--u) * 4); fill: var(--gold); stroke: var(--ink); stroke-width: 1.2; stroke-linejoin: round; }
+.win-title { font-size: calc(var(--u) * 4.2); font-weight: 900; line-height: 1.05; margin-top: calc(var(--u) * .2); }
+.win-sub { font-size: calc(var(--u) * 1.6); margin-top: calc(var(--u) * .5); opacity: .8; font-weight: 700; }
+.win-scores { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(var(--u) * .5) calc(var(--u) * 1.4);
+  margin-top: calc(var(--u) * 1); font-size: calc(var(--u) * 1.3); font-weight: 700; }
+.win-scores span i { display: inline-block; width: .8em; height: .8em; border-radius: 50%; margin-right: .35em; vertical-align: -.05em; }
+/* after the moment the card fades away; the status box keeps the result */
+#win.compact { opacity: 0; }
+@keyframes winIn { from { opacity: 0; transform: scale(.6) translateY(calc(var(--u) * 3)); } to { opacity: 1; transform: none; } }
+
+/* ------------------------------------------------------- Idle / status */
+#idle { position: absolute; left: 0; right: 0; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(ellipse at 50% 40%, #2a2140 0%, var(--night) 70%); }
+.idle-card { text-align: center; color: var(--paper); padding: 4vmin; }
+.idle-mark { font-size: 2.4vmin; letter-spacing: .4em; text-transform: uppercase; opacity: .7; font-weight: 700; }
+.idle-title { font-size: 9vmin; font-weight: 900; margin: 1.5vmin 0; color: var(--gold); }
+.idle-text { font-size: 3vmin; opacity: .85; max-width: 60vmin; margin: 0 auto; line-height: 1.35; }
+
+#conn { position: absolute; top: 2vmin; right: 2vmin; background: rgba(20, 16, 28, .88); color: var(--paper);
+  font-size: 2.2vmin; font-weight: 700; padding: 1vmin 2vmin; border-radius: 99px; border: .25vmin solid var(--gold);
+  animation: pulse 1.6s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .55; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .chip, #bg, #win, .win-card, .st-bar b { transition: none; animation: none; }
+  #conn { animation: none; }
+}

@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'model/game_kind.dart';
 import 'services/fx.dart';
 import 'services/local_referee.dart';
+import 'services/quest_display.dart';
 import 'session/session.dart';
 import 'session/session_controller.dart';
 import 'session/store.dart';
@@ -32,6 +33,7 @@ class AppScope extends InheritedWidget {
     required this.store,
     required this.referee,
     required this.nav,
+    this.questDisplay,
     required super.child,
   });
   final SessionController controller;
@@ -39,6 +41,9 @@ class AppScope extends InheritedWidget {
   final SessionStore store;
   final LocalRefereeService referee;
   final AppNav nav;
+
+  /// Live quest map server for TVs. null in tests that don't need it.
+  final QuestDisplayService? questDisplay;
 
   static AppScope of(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<AppScope>()!;
@@ -81,11 +86,13 @@ class GameNightApp extends StatefulWidget {
     required this.fx,
     required this.store,
     this.referee,
+    this.questDisplay,
   });
   final SessionController controller;
   final Fx fx;
   final SessionStore store;
   final LocalRefereeService? referee;
+  final QuestDisplayService? questDisplay;
 
   @override
   State<GameNightApp> createState() => _GameNightAppState();
@@ -97,6 +104,9 @@ class _GameNightAppState extends State<GameNightApp>
   late final bool _ownsReferee = widget.referee == null;
   late final LocalRefereeService referee =
       widget.referee ?? createLocalRefereeService(widget.controller);
+  late final bool _ownsQuestDisplay = widget.questDisplay == null;
+  late final QuestDisplayService questDisplay =
+      widget.questDisplay ?? createQuestDisplayService(widget.controller);
 
   @override
   void initState() {
@@ -124,6 +134,7 @@ class _GameNightAppState extends State<GameNightApp>
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     if (_ownsReferee) referee.dispose();
+    if (_ownsQuestDisplay) questDisplay.dispose();
     super.dispose();
   }
 
@@ -132,6 +143,7 @@ class _GameNightAppState extends State<GameNightApp>
     if (state == AppLifecycleState.resumed) {
       widget.controller.tick();
       unawaited(referee.resumeFromBackground());
+      unawaited(questDisplay.resumeFromBackground());
       widget.fx.keepAwake(
         (widget.controller.session?.phase == Phase.playing &&
                 widget.controller.session?.turn?.paused != true) ||
@@ -160,6 +172,7 @@ class _GameNightAppState extends State<GameNightApp>
       store: widget.store,
       referee: referee,
       nav: nav,
+      questDisplay: questDisplay,
       child: MaterialApp(
         title: 'Game Night',
         debugShowCheckedModeBanner: false,

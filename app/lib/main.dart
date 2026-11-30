@@ -7,6 +7,7 @@ import 'app.dart';
 import 'model/cards.dart';
 import 'services/fx.dart';
 import 'services/local_referee.dart';
+import 'services/quest_display.dart';
 import 'session/session.dart';
 import 'session/session_controller.dart';
 import 'session/store.dart';
@@ -37,6 +38,7 @@ Future<void> main() async {
       fx: Fx(),
       store: store,
       referee: createLocalRefereeService(controller),
+      questDisplay: createQuestDisplayService(controller),
     ),
   );
 }
