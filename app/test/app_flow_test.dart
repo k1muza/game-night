@@ -159,6 +159,66 @@ void main() {
     expect(find.text('Haptic feedback'), findsOneWidget);
   });
 
+  testWidgets('setup settings persist per game until changed', (t) async {
+    final a = AppHarness();
+    await a.pump(t);
+    final nav = t.widget<AppScope>(find.byType(AppScope)).nav;
+
+    nav.setup(GameKind.sprint);
+    await t.pump(const Duration(milliseconds: 400));
+    await t.tap(find.byIcon(Icons.settings_rounded));
+    await t.pump();
+    await t.pump(const Duration(seconds: 1)); // sheet slide-in
+    await t.tap(find.bySemanticsLabel('More turns'));
+    await t.tap(find.text('60s'));
+    await t.pump();
+    await t.tap(find.bySemanticsLabel('Close settings'));
+    await t.pump();
+    await t.pump(const Duration(seconds: 1)); // sheet slide-out
+
+    // Leave and come back: the screen is rebuilt from scratch.
+    nav.home();
+    await t.pump(const Duration(milliseconds: 400));
+    nav.setup(GameKind.sprint);
+    await t.pump(const Duration(milliseconds: 400));
+    await tapText(t, 'Start game');
+    expect(a.h.s.config.rounds, 6);
+    expect(a.h.s.config.seconds, 60);
+
+    // Other games keep their own defaults.
+    a.h.controller.discard();
+    nav.setup(GameKind.charades);
+    await t.pump(const Duration(milliseconds: 400));
+    await tapText(t, 'Start game');
+    expect(a.h.s.config.rounds, 5);
+  });
+
+  testWidgets('game menu fits and scrolls on a short screen', (t) async {
+    final a = AppHarness();
+    await a.pump(t);
+    t.view.physicalSize = const Size(360, 560);
+    a.h.start(GameKind.sprint);
+    t.widget<AppScope>(find.byType(AppScope)).nav.session();
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 800));
+
+    await t.tap(find.bySemanticsLabel('Game menu'));
+    await t.pump();
+    await t.pump(const Duration(seconds: 1)); // sheet slide-in
+    expect(t.takeException(), isNull, reason: 'no RenderFlex overflow');
+
+    final last = find.text('End game and see results');
+    await t.scrollUntilVisible(
+      last,
+      100,
+      scrollable: find.descendant(
+        of: find.byType(BottomSheet),
+        matching: find.byType(Scrollable),
+      ),
+    );
+    expect(last.hitTestable(), findsOneWidget);
+  });
+
   testWidgets('referee pairing and game screens initialize from AppScope', (
     t,
   ) async {

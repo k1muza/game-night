@@ -338,7 +338,10 @@ class _ShellState extends State<_Shell> {
         : widget.nav.route;
     final Widget screen = switch (route) {
       AppRoute.home => const HomeScreen(),
-      AppRoute.setup => SetupScreen(game: widget.nav.setupGame),
+      AppRoute.setup => SetupScreen(
+        key: ValueKey(widget.nav.setupGame),
+        game: widget.nav.setupGame,
+      ),
       AppRoute.hostPairing => const HostPairingScreen(),
       AppRoute.joinReferee => const JoinRefereeScreen(),
       AppRoute.referee => const RefereeGameScreen(),

@@ -367,148 +367,156 @@ Future<void> showGameMenu(BuildContext context) {
   final s = scope.controller.session!;
   return showModalBottomSheet(
     context: context,
+    // Up to nine rows: let the sheet grow past half height and scroll when it
+    // still doesn't fit (small phones, landscape, large text).
+    isScrollControlled: true,
     backgroundColor: Gn.table,
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
     ),
     builder: (ctx) => SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(20, 20, 20, 12),
-        child: StatefulBuilder(
-          builder: (ctx, setSheet) {
-            return Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        'Game menu',
-                        style: Gn.displayStyle(24, spacing: 0),
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+          maxHeight: MediaQuery.of(ctx).size.height * 0.92,
+        ),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(20, 20, 20, 12),
+          child: StatefulBuilder(
+            builder: (ctx, setSheet) {
+              return Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          'Game menu',
+                          style: Gn.displayStyle(24, spacing: 0),
+                        ),
                       ),
-                    ),
-                    GameChip(s.game),
-                  ],
-                ),
-                const SizedBox(height: 16),
-                _MenuRow(
-                  icon: Icons.help_outline_rounded,
-                  label: 'How to play',
-                  onTap: () {
-                    Navigator.pop(ctx);
-                    showHowToPlay(context, s.game);
-                  },
-                ),
-                _MenuRow(
-                  icon: scope.fx.muted
-                      ? Icons.volume_off_rounded
-                      : Icons.volume_up_rounded,
-                  label: scope.fx.muted ? 'Sound is off' : 'Sound is on',
-                  onTap: () {
-                    scope.fx.muted = !scope.fx.muted;
-                    scope.store.setFlag('muted', scope.fx.muted);
-                    setSheet(() {});
-                  },
-                ),
-                _MenuRow(
-                  icon: scope.fx.hapticsEnabled
-                      ? Icons.vibration_rounded
-                      : Icons.mobile_off_rounded,
-                  label: scope.fx.hapticsEnabled
-                      ? 'Haptics are on'
-                      : 'Haptics are off',
-                  onTap: () {
-                    scope.fx.hapticsEnabled = !scope.fx.hapticsEnabled;
-                    scope.store.setFlag(
-                      'hapticsDisabled',
-                      !scope.fx.hapticsEnabled,
-                    );
-                    setSheet(() {});
-                  },
-                ),
-                if (scope.questDisplay?.supported ?? false)
+                      GameChip(s.game),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
                   _MenuRow(
-                    icon: scope.questDisplay!.cast != null
-                        ? Icons.cast_rounded
-                        : Icons.tv_rounded,
-                    label: questDisplayActive(scope.questDisplay!)
-                        ? 'Quest map on TV (on)'
-                        : 'Cast quest map to TV',
+                    icon: Icons.help_outline_rounded,
+                    label: 'How to play',
                     onTap: () {
                       Navigator.pop(ctx);
-                      showQuestDisplaySheet(context, s.game);
+                      showHowToPlay(context, s.game);
                     },
                   ),
-                _MenuRow(
-                  icon: Icons.info_outline_rounded,
-                  label: 'About & diagnostics',
-                  onTap: () {
-                    Navigator.pop(ctx);
-                    showAboutDiagnostics(context);
-                  },
-                ),
-                _MenuRow(
-                  icon: Icons.shuffle_rounded,
-                  label: 'Shuffle deck',
-                  onTap: () async {
-                    Navigator.pop(ctx);
-                    if (await confirm(
-                      context,
-                      title: 'Shuffle this deck?',
-                      body:
-                          'The persistent card queue will be randomly reordered. It will continue from the shuffled order.',
-                      yes: 'Shuffle',
-                    )) {
-                      scope.controller.reshuffle();
-                    }
-                  },
-                ),
-                if (scope.fx.fullscreenSupported)
                   _MenuRow(
-                    icon: scope.fx.fullscreen.value
-                        ? Icons.fullscreen_exit_rounded
-                        : Icons.fullscreen_rounded,
-                    label: scope.fx.fullscreen.value
-                        ? 'Exit full screen'
-                        : 'Full screen',
+                    icon: scope.fx.muted
+                        ? Icons.volume_off_rounded
+                        : Icons.volume_up_rounded,
+                    label: scope.fx.muted ? 'Sound is off' : 'Sound is on',
                     onTap: () {
-                      setFullscreenPreference(
-                        scope,
-                        !scope.fx.fullscreen.value,
+                      scope.fx.muted = !scope.fx.muted;
+                      scope.store.setFlag('muted', scope.fx.muted);
+                      setSheet(() {});
+                    },
+                  ),
+                  _MenuRow(
+                    icon: scope.fx.hapticsEnabled
+                        ? Icons.vibration_rounded
+                        : Icons.mobile_off_rounded,
+                    label: scope.fx.hapticsEnabled
+                        ? 'Haptics are on'
+                        : 'Haptics are off',
+                    onTap: () {
+                      scope.fx.hapticsEnabled = !scope.fx.hapticsEnabled;
+                      scope.store.setFlag(
+                        'hapticsDisabled',
+                        !scope.fx.hapticsEnabled,
                       );
-                      Navigator.pop(ctx);
+                      setSheet(() {});
                     },
                   ),
-                _MenuRow(
-                  icon: Icons.home_rounded,
-                  label: 'Home (your game is saved)',
-                  onTap: () {
-                    Navigator.pop(ctx);
-                    scope.nav.home();
-                  },
-                ),
-                _MenuRow(
-                  icon: Icons.flag_rounded,
-                  label: 'End game and see results',
-                  color: Gn.violation,
-                  onTap: () async {
-                    Navigator.pop(ctx);
-                    if (await confirm(
-                      context,
-                      title: 'End the game now?',
-                      body:
-                          'Scores so far become the final standings. Teams may not have had equal turns.',
-                      yes: 'End game',
-                      danger: true,
-                    )) {
-                      scope.controller.endGame();
-                    }
-                  },
-                ),
-              ],
-            );
-          },
+                  if (scope.questDisplay?.supported ?? false)
+                    _MenuRow(
+                      icon: scope.questDisplay!.cast != null
+                          ? Icons.cast_rounded
+                          : Icons.tv_rounded,
+                      label: questDisplayActive(scope.questDisplay!)
+                          ? 'Quest map on TV (on)'
+                          : 'Cast quest map to TV',
+                      onTap: () {
+                        Navigator.pop(ctx);
+                        showQuestDisplaySheet(context, s.game);
+                      },
+                    ),
+                  _MenuRow(
+                    icon: Icons.info_outline_rounded,
+                    label: 'About & diagnostics',
+                    onTap: () {
+                      Navigator.pop(ctx);
+                      showAboutDiagnostics(context);
+                    },
+                  ),
+                  _MenuRow(
+                    icon: Icons.shuffle_rounded,
+                    label: 'Shuffle deck',
+                    onTap: () async {
+                      Navigator.pop(ctx);
+                      if (await confirm(
+                        context,
+                        title: 'Shuffle this deck?',
+                        body:
+                            'The persistent card queue will be randomly reordered. It will continue from the shuffled order.',
+                        yes: 'Shuffle',
+                      )) {
+                        scope.controller.reshuffle();
+                      }
+                    },
+                  ),
+                  if (scope.fx.fullscreenSupported)
+                    _MenuRow(
+                      icon: scope.fx.fullscreen.value
+                          ? Icons.fullscreen_exit_rounded
+                          : Icons.fullscreen_rounded,
+                      label: scope.fx.fullscreen.value
+                          ? 'Exit full screen'
+                          : 'Full screen',
+                      onTap: () {
+                        setFullscreenPreference(
+                          scope,
+                          !scope.fx.fullscreen.value,
+                        );
+                        Navigator.pop(ctx);
+                      },
+                    ),
+                  _MenuRow(
+                    icon: Icons.home_rounded,
+                    label: 'Home (your game is saved)',
+                    onTap: () {
+                      Navigator.pop(ctx);
+                      scope.nav.home();
+                    },
+                  ),
+                  _MenuRow(
+                    icon: Icons.flag_rounded,
+                    label: 'End game and see results',
+                    color: Gn.violation,
+                    onTap: () async {
+                      Navigator.pop(ctx);
+                      if (await confirm(
+                        context,
+                        title: 'End the game now?',
+                        body:
+                            'Scores so far become the final standings. Teams may not have had equal turns.',
+                        yes: 'End game',
+                        danger: true,
+                      )) {
+                        scope.controller.endGame();
+                      }
+                    },
+                  ),
+                ],
+              );
+            },
+          ),
         ),
       ),
     ),

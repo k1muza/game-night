@@ -1,5 +1,7 @@
 // Game setup (prototype "Quick play" + S06 game details). Accept the defaults
 // and start in one tap; everything else is optional and collapsed.
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 
 import '../../app.dart';
@@ -35,6 +37,63 @@ class _SetupScreenState extends State<SetupScreen> {
     super.initState();
     _addTeam();
     _addTeam();
+    _loadSettings();
+  }
+
+  String get _settingsKey => 'setup.${widget.game.name}';
+
+  bool get _modeAvailable =>
+      widget.game == GameKind.sprint || widget.game == GameKind.forbidden;
+
+  /// Restores the last settings chosen for this game. Values that are no
+  /// longer valid (e.g. a removed timer option) fall back to the defaults.
+  void _loadSettings() {
+    final scope = AppScope.read(context);
+    final raw = scope.store.value(_settingsKey);
+    if (raw == null) return;
+    try {
+      final j = jsonDecode(raw) as Map<String, dynamic>;
+      final g = widget.game;
+      final r = j['r'];
+      if (r is int && r >= 1 && r <= 10) _rounds = r;
+      final s = j['s'];
+      if (s is int && g.timerOptions.contains(s)) _seconds = s;
+      final q = j['q'];
+      if (q is int && const [3, 5, 7].contains(q)) _questions = q;
+      final d = j['d'];
+      if (d is String) {
+        final parsed = Difficulty.values.asNameMap()[d];
+        if (parsed != null && g.difficulties.contains(parsed)) {
+          _difficulty = parsed;
+        }
+      }
+      if (j['m'] == PlayMode.referee.name &&
+          _modeAvailable &&
+          scope.referee.supported) {
+        _mode = PlayMode.referee;
+      }
+    } catch (_) {
+      scope.store.setValue(_settingsKey, null); // corrupt: start fresh
+    }
+  }
+
+  void _saveSettings() {
+    AppScope.read(context).store.setValue(
+      _settingsKey,
+      jsonEncode({
+        'r': _rounds,
+        's': _seconds,
+        'q': _questions,
+        'd': _difficulty?.name,
+        'm': _mode.name,
+      }),
+    );
+  }
+
+  /// Applies a settings change, persists it and refreshes the screen.
+  void _update(VoidCallback change) {
+    setState(change);
+    _saveSettings();
   }
 
   @override
@@ -184,7 +243,7 @@ class _SetupScreenState extends State<SetupScreen> {
                       value: _rounds,
                       min: 1,
                       max: 10,
-                      onChanged: (v) => setState(() {
+                      onChanged: (v) => _update(() {
                         _rounds = v;
                         setSheet(() {});
                       }),
@@ -203,7 +262,7 @@ class _SetupScreenState extends State<SetupScreen> {
                       _Segmented(
                         options: [for (final s in g.timerOptions) ('${s}s', s)],
                         value: _seconds,
-                        onChanged: (v) => setState(() {
+                        onChanged: (v) => _update(() {
                           _seconds = v;
                           setSheet(() {});
                         }),
@@ -222,7 +281,7 @@ class _SetupScreenState extends State<SetupScreen> {
                       _Segmented(
                         options: [for (final s in g.timerOptions) ('${s}s', s)],
                         value: _seconds,
-                        onChanged: (v) => setState(() {
+                        onChanged: (v) => _update(() {
                           _seconds = v;
                           setSheet(() {});
                         }),
@@ -242,7 +301,7 @@ class _SetupScreenState extends State<SetupScreen> {
                       _Segmented(
                         options: const [('3', 3), ('5', 5), ('7', 7)],
                         value: _questions,
-                        onChanged: (v) => setState(() {
+                        onChanged: (v) => _update(() {
                           _questions = v;
                           setSheet(() {});
                         }),
@@ -266,7 +325,7 @@ class _SetupScreenState extends State<SetupScreen> {
                           _ChoiceChip(
                             label: 'Mixed',
                             selected: _difficulty == null,
-                            onTap: () => setState(() {
+                            onTap: () => _update(() {
                               _difficulty = null;
                               setSheet(() {});
                             }),
@@ -275,7 +334,7 @@ class _SetupScreenState extends State<SetupScreen> {
                             _ChoiceChip(
                               label: d.label,
                               selected: _difficulty == d,
-                              onTap: () => setState(() {
+                              onTap: () => _update(() {
                                 _difficulty = d;
                                 setSheet(() {});
                               }),
@@ -387,8 +446,7 @@ class _SetupScreenState extends State<SetupScreen> {
           Expanded(
             child: LayoutBuilder(
               builder: (context, constraints) {
-                final modeAvailable =
-                    g == GameKind.sprint || g == GameKind.forbidden;
+                final modeAvailable = _modeAvailable;
                 if (constraints.maxWidth >= GnBreakpoints.tablet) {
                   return Row(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -480,7 +538,7 @@ class _SetupScreenState extends State<SetupScreen> {
             );
             return;
           }
-          setState(() => _mode = v);
+          _update(() => _mode = v);
         },
       ),
       const SizedBox(height: 7),
