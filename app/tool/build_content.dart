@@ -13,8 +13,6 @@ import 'dart:io';
 
 import 'package:crypto/crypto.dart';
 
-const _difficulties = {'easy', 'medium', 'hard', 'expert'};
-
 final List<String> errors = [];
 
 /// Output files, written only once every deck has validated.
@@ -51,6 +49,16 @@ String diff(
   final d = str(r, key, id);
   if (!allowed.contains(d)) fail(id, 'difficulty "$d" not in $allowed');
   return d;
+}
+
+/// A 1–10 editorial rating (Trivia hardness and interest).
+int rating(Map<String, dynamic> r, String key, String id) {
+  final v = r[key];
+  if (v is! int || v < 1 || v > 10) {
+    fail(id, '"$key" must be a whole number from 1 to 10');
+    return 0;
+  }
+  return v;
 }
 
 List<Map<String, dynamic>> readJsonl(File f) {
@@ -204,6 +212,7 @@ void main(List<String> args) {
           final id = r['cardId'] as String;
           final a = str(r, 'correctAnswer', id);
           final x = strList(r, 'distractors', id, 3);
+          rating(r, 'interest', id); // editorial only, not shipped
           final all = {a.toLowerCase(), ...x.map((e) => e.toLowerCase())};
           if (all.length != 4)
             fail(id, 'answer options are not four distinct values');
@@ -213,7 +222,7 @@ void main(List<String> args) {
             'a': a,
             'x': x,
             'e': str(r, 'explanation', id),
-            'd': diff(r, 'difficulty', id, _difficulties),
+            'h': rating(r, 'hardness', id),
             'c': str(r, 'productionCategory', id),
           };
         }(),

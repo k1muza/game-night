@@ -159,7 +159,7 @@ Map<String, Object?>? _triviaSnapshot(
     'number': t.qIndex + 1,
     'of': t.slots.length,
     'category': q.category,
-    'difficulty': q.difficulty.label,
+    'difficulty': 'Hardness ${q.hardness}/10',
     'question': q.question,
     'options': [for (final o in t.optionOrder) q.options[o]],
     'selected': ev == null ? t.selected : null,

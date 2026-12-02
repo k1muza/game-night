@@ -1,0 +1,800 @@
+{"cardId":"TR-REV-0001","previousDifficulty":"medium","hardness":3,"interest":4,"note":"School geography; Masvingo name change well known"}
+{"cardId":"TR-REV-0002","previousDifficulty":"hard","hardness":4,"interest":3,"note":"Mutapa taught in history; Monomotapa familiar"}
+{"cardId":"TR-PROD-0003","previousDifficulty":"easy","hardness":3,"interest":4,"note":"Coat of arms seen on every document"}
+{"cardId":"TR-PROD-0004","previousDifficulty":"medium","hardness":3,"interest":3,"note":"Motto known but close distractors"}
+{"cardId":"TR-PROD-0005","previousDifficulty":"medium","hardness":2,"interest":3,"note":"Zimbabwe Bird/ruins obvious"}
+{"cardId":"TR-PROD-0006","previousDifficulty":"medium","hardness":5,"interest":3,"note":"Author names familiar from school literature"}
+{"cardId":"TR-REV-0003","previousDifficulty":"hard","hardness":3,"interest":4,"note":"Nkomo and Mugabe well known"}
+{"cardId":"TR-PROD-0008","previousDifficulty":"medium","hardness":3,"interest":4,"note":"Hoe and AK on coat of arms"}
+{"cardId":"TR-REV-0004","previousDifficulty":"medium","hardness":3,"interest":4,"note":"Dzimba dzemabwe taught in school"}
+{"cardId":"TR-PROD-0010","previousDifficulty":"medium","hardness":3,"interest":3,"note":"Lancaster House famous; Lusaka a distractor"}
+{"cardId":"TR-REV-0005","previousDifficulty":"expert","hardness":7,"interest":2,"note":"Danamombe niche; Rozvi guessable"}
+{"cardId":"TR-PROD-0012","previousDifficulty":"medium","hardness":3,"interest":3,"note":"2013 constitution widely discussed"}
+{"cardId":"TR-PROD-0013","previousDifficulty":"medium","hardness":2,"interest":4,"note":"UDI known to everyone"}
+{"cardId":"TR-REV-0006","previousDifficulty":"hard","hardness":4,"interest":4,"note":"Marechera known from school literature"}
+{"cardId":"TR-REV-0007","previousDifficulty":"medium","hardness":3,"interest":3,"note":"Forbes border is Mutare, commonly known"}
+{"cardId":"TR-PROD-0016","previousDifficulty":"medium","hardness":2,"interest":2,"note":"Obvious; distractors are South African groups"}
+{"cardId":"TR-PROD-0017","previousDifficulty":"medium","hardness":4,"interest":4,"note":"Soapstone carving familiar locally"}
+{"cardId":"TR-PROD-0018","previousDifficulty":"hard","hardness":7,"interest":3,"note":"Kilwa coins niche history"}
+{"cardId":"TR-PROD-0019","previousDifficulty":"medium","hardness":6,"interest":3,"note":"Khami known; Domboshava distractor plausible"}
+{"cardId":"TR-PROD-0020","previousDifficulty":"hard","hardness":6,"interest":2,"note":"Torwa vs Rozvi confusion likely"}
+{"cardId":"TR-PROD-0021","previousDifficulty":"hard","hardness":6,"interest":2,"note":"Ming guessable; niche"}
+{"cardId":"TR-PROD-0022","previousDifficulty":"easy","hardness":2,"interest":2,"note":"Zambezi obvious"}
+{"cardId":"TR-PROD-0023","previousDifficulty":"medium","hardness":3,"interest":1,"note":"Redundant Zambezi question"}
+{"cardId":"TR-PROD-0024","previousDifficulty":"medium","hardness":5,"interest":2,"note":"Lower Zambezi guessable by name"}
+{"cardId":"TR-PROD-0025","previousDifficulty":"hard","hardness":7,"interest":2,"note":"Sapi and Chewore niche"}
+{"cardId":"TR-PROD-0026","previousDifficulty":"medium","hardness":3,"interest":3,"note":"Dry season game viewing common sense"}
+{"cardId":"TR-PROD-0027","previousDifficulty":"easy","hardness":3,"interest":7,"note":"Musona nickname familiar to fans"}
+{"cardId":"TR-PROD-0028","previousDifficulty":"easy","hardness":1,"interest":5,"note":"Bosso known by all"}
+{"cardId":"TR-PROD-0029","previousDifficulty":"medium","hardness":4,"interest":6,"note":"Ndlovu at Coventry well known"}
+{"cardId":"TR-PROD-0030","previousDifficulty":"medium","hardness":2,"interest":6,"note":"Grobbelaar famous Zimbabwean keeper"}
+{"cardId":"TR-PROD-0031","previousDifficulty":"medium","hardness":3,"interest":7,"note":"Benjani derby goal remembered"}
+{"cardId":"TR-PROD-0032","previousDifficulty":"medium","hardness":6,"interest":7,"note":"Dynamos 1998 final remembered, opponent hazy"}
+{"cardId":"TR-PROD-0033","previousDifficulty":"medium","hardness":5,"interest":5,"note":"Fabisch known to older fans"}
+{"cardId":"TR-PROD-0034","previousDifficulty":"medium","hardness":7,"interest":6,"note":"Nickname recall hard; verify Mwendamberi"}
+{"cardId":"TR-PROD-0035","previousDifficulty":"easy","hardness":3,"interest":4,"note":"Zambia 2012 well known"}
+{"cardId":"TR-PROD-0036","previousDifficulty":"easy","hardness":4,"interest":3,"note":"Bafana 1996 known"}
+{"cardId":"TR-PROD-0037","previousDifficulty":"easy","hardness":3,"interest":3,"note":"Recent, widely followed"}
+{"cardId":"TR-PROD-0038","previousDifficulty":"easy","hardness":4,"interest":3,"note":"Senegal 2022 fairly known"}
+{"cardId":"TR-PROD-0039","previousDifficulty":"medium","hardness":4,"interest":3,"note":"Egypt dominance known"}
+{"cardId":"TR-PROD-0040","previousDifficulty":"medium","hardness":6,"interest":2,"note":"Egypt guessable, others plausible"}
+{"cardId":"TR-PROD-0041","previousDifficulty":"medium","hardness":4,"interest":3,"note":"Mahrez Algeria clue helps"}
+{"cardId":"TR-PROD-0042","previousDifficulty":"medium","hardness":5,"interest":3,"note":"Cameroon 2000/2002 older memory"}
+{"cardId":"TR-PROD-0043","previousDifficulty":"medium","hardness":8,"interest":3,"note":"Scorer details niche"}
+{"cardId":"TR-PROD-0044","previousDifficulty":"medium","hardness":6,"interest":3,"note":"Aboubakar guessable among names"}
+{"cardId":"TR-PROD-0045","previousDifficulty":"medium","hardness":5,"interest":3,"note":"Haller story famous"}
+{"cardId":"TR-PROD-0046","previousDifficulty":"hard","hardness":8,"interest":2,"note":"1994 scorer very niche"}
+{"cardId":"TR-PROD-0047","previousDifficulty":"hard","hardness":8,"interest":3,"note":"Penalty detail; Gervinho/Kolo Toure missed, check"}
+{"cardId":"TR-REV-0008","previousDifficulty":"hard","hardness":2,"interest":2,"note":"Kariba Zambezi common knowledge"}
+{"cardId":"TR-PROD-0049","previousDifficulty":"easy","hardness":3,"interest":3,"note":"Morocco host recent news"}
+{"cardId":"TR-REV-0009","previousDifficulty":"hard","hardness":3,"interest":4,"note":"Nyangani taught in geography"}
+{"cardId":"TR-REV-0851","previousDifficulty":"medium","hardness":6,"interest":4,"note":"Cabo Verde qualification recent news"}
+{"cardId":"TR-REV-0010","previousDifficulty":"hard","hardness":2,"interest":2,"note":"Limpopo well known"}
+{"cardId":"TR-REV-0011","previousDifficulty":"expert","hardness":8,"interest":2,"note":"Chilojo cliffs niche"}
+{"cardId":"TR-PROD-0054","previousDifficulty":"medium","hardness":5,"interest":6,"note":"Jah Prayzah collab known to fans"}
+{"cardId":"TR-PROD-0055","previousDifficulty":"medium","hardness":6,"interest":6,"note":"Nigerian star guessable; collab uncertain"}
+{"cardId":"TR-PROD-0056","previousDifficulty":"medium","hardness":8,"interest":3,"note":"Album-song mapping niche"}
+{"cardId":"TR-REV-2057","previousDifficulty":"medium","hardness":6,"interest":5,"note":"Master H award plausible guess"}
+{"cardId":"TR-PROD-0058","previousDifficulty":"medium","hardness":3,"interest":6,"note":"Winky D Disappear famous"}
+{"cardId":"TR-PROD-0059","previousDifficulty":"easy","hardness":6,"interest":5,"note":"Gemma Griffiths known to some"}
+{"cardId":"TR-PROD-0060","previousDifficulty":"medium","hardness":6,"interest":5,"note":"Holy Ten popular rapper"}
+{"cardId":"TR-REV-0861","previousDifficulty":"medium","hardness":6,"interest":4,"note":"Award detail, Fake Love guessable"}
+{"cardId":"TR-REV-2062","previousDifficulty":"medium","hardness":5,"interest":4,"note":"Jah Prayzah plausible, new album"}
+{"cardId":"TR-REV-0012","previousDifficulty":"expert","hardness":5,"interest":3,"note":"Mavuradonha known by name; others elsewhere"}
+{"cardId":"TR-REV-0013","previousDifficulty":"hard","hardness":3,"interest":3,"note":"Caves, limestone commonly known"}
+{"cardId":"TR-PROD-0065","previousDifficulty":"medium","hardness":5,"interest":3,"note":"Holy Ten album, Proud Father"}
+{"cardId":"TR-PROD-0066","previousDifficulty":"medium","hardness":7,"interest":3,"note":"Feature details niche"}
+{"cardId":"TR-REV-0014","previousDifficulty":"medium","hardness":1,"interest":5,"note":"Mahewu everyday drink"}
+{"cardId":"TR-PROD-0068","previousDifficulty":"easy","hardness":5,"interest":4,"note":"Killer T hit"}
+{"cardId":"TR-PROD-0069","previousDifficulty":"easy","hardness":6,"interest":3,"note":"Song-artist mapping, Killer T plausible"}
+{"cardId":"TR-REV-0870","previousDifficulty":"medium","hardness":7,"interest":3,"note":"Award song niche"}
+{"cardId":"TR-REV-2071","previousDifficulty":"expert","hardness":8,"interest":3,"note":"Oriyano niche"}
+{"cardId":"TR-PROD-0072","previousDifficulty":"easy","hardness":4,"interest":4,"note":"Gospel Zadzisa church favourite"}
+{"cardId":"TR-REV-0015","previousDifficulty":"hard","hardness":1,"interest":3,"note":"Mufushwa is dried, obvious"}
+{"cardId":"TR-PROD-0074","previousDifficulty":"medium","hardness":7,"interest":3,"note":"Gospel feature niche"}
+{"cardId":"TR-REV-2075","previousDifficulty":"expert","hardness":7,"interest":3,"note":"Award detail, gospel names all plausible"}
+{"cardId":"TR-PROD-0076","previousDifficulty":"easy","hardness":7,"interest":3,"note":"Shashl song niche"}
+{"cardId":"TR-PROD-0077","previousDifficulty":"medium","hardness":8,"interest":2,"note":"Album title niche"}
+{"cardId":"TR-REV-2078","previousDifficulty":"medium","hardness":7,"interest":3,"note":"Song-artist recall niche"}
+{"cardId":"TR-REV-0016","previousDifficulty":"hard","hardness":2,"interest":3,"note":"Groundnut obviously adds nutrition"}
+{"cardId":"TR-PROD-0080","previousDifficulty":"medium","hardness":1,"interest":6,"note":"Neria and Tuku iconic"}
+{"cardId":"TR-REV-0017","previousDifficulty":"hard","hardness":6,"interest":4,"note":"Chipendani less known than mbira"}
+{"cardId":"TR-PROD-0082","previousDifficulty":"hard","hardness":4,"interest":6,"note":"Wagon Wheels known to older folks"}
+{"cardId":"TR-PROD-0083","previousDifficulty":"medium","hardness":5,"interest":4,"note":"Enzo Ishall hits"}
+{"cardId":"TR-PROD-0084","previousDifficulty":"medium","hardness":6,"interest":3,"note":"Riddim detail"}
+{"cardId":"TR-REV-0018","previousDifficulty":"medium","hardness":2,"interest":3,"note":"Hosho obvious"}
+{"cardId":"TR-PROD-0086","previousDifficulty":"easy","hardness":7,"interest":3,"note":"Album-year recall niche"}
+{"cardId":"TR-REV-0019","previousDifficulty":"hard","hardness":2,"interest":2,"note":"Moisture and mould common sense"}
+{"cardId":"TR-PROD-0088","previousDifficulty":"hard","hardness":7,"interest":3,"note":"Ghanaian feature niche"}
+{"cardId":"TR-REV-0889","previousDifficulty":"medium","hardness":8,"interest":3,"note":"Recent award, four plausible"}
+{"cardId":"TR-PROD-0090","previousDifficulty":"easy","hardness":8,"interest":2,"note":"Obscure collab"}
+{"cardId":"TR-REV-0891","previousDifficulty":"medium","hardness":5,"interest":4,"note":"Freeman Vakomana Vedrip known"}
+{"cardId":"TR-REV-2092","previousDifficulty":"medium","hardness":7,"interest":3,"note":"Song-artist recall niche"}
+{"cardId":"TR-PROD-0093","previousDifficulty":"easy","hardness":5,"interest":3,"note":"Mapfumo guessable; Hokoyo year doubtful"}
+{"cardId":"TR-PROD-0094","previousDifficulty":"medium","hardness":6,"interest":3,"note":"Mabasa Mapfumo, older album"}
+{"cardId":"TR-REV-0020","previousDifficulty":"medium","hardness":2,"interest":3,"note":"Winnowing known from farming"}
+{"cardId":"TR-PROD-0096","previousDifficulty":"easy","hardness":4,"interest":4,"note":"Dembo classic"}
+{"cardId":"TR-PROD-0097","previousDifficulty":"medium","hardness":2,"interest":4,"note":"Macheso band famous"}
+{"cardId":"TR-PROD-0098","previousDifficulty":"medium","hardness":3,"interest":4,"note":"Tongai Moyo Utakataka known"}
+{"cardId":"TR-REV-2099","previousDifficulty":"medium","hardness":5,"interest":4,"note":"Future album, unverified, Winky D plausible"}
+{"cardId":"TR-PROD-0100","previousDifficulty":"medium","hardness":4,"interest":4,"note":"Barura Express known to sungura fans"}
+{"cardId":"TR-PROD-0101","previousDifficulty":"easy","hardness":3,"interest":6,"note":"Macheso is a household sungura name"}
+{"cardId":"TR-REV-0021","previousDifficulty":"hard","hardness":2,"interest":6,"note":"Mapfumo and Chimurenga famous"}
+{"cardId":"TR-PROD-0103","previousDifficulty":"easy","hardness":8,"interest":4,"note":"Niche gospel album, similar-sounding artists"}
+{"cardId":"TR-PROD-0104","previousDifficulty":"medium","hardness":8,"interest":3,"note":"Specific recent track, hard to recall"}
+{"cardId":"TR-PROD-0105","previousDifficulty":"easy","hardness":6,"interest":5,"note":"Harare song, some guessing from title"}
+{"cardId":"TR-PROD-0106","previousDifficulty":"medium","hardness":7,"interest":4,"note":"Specific 2019 song, close options"}
+{"cardId":"TR-REV-0022","previousDifficulty":"hard","hardness":6,"interest":7,"note":"Skokiaan pride fact, distractors all musicians"}
+{"cardId":"TR-PROD-0108","previousDifficulty":"easy","hardness":6,"interest":5,"note":"Dancehall fans know, others guess"}
+{"cardId":"TR-REV-2109","previousDifficulty":"expert","hardness":8,"interest":4,"note":"Recent pageant name; Top 30 claim worth checking"}
+{"cardId":"TR-PROD-0110","previousDifficulty":"medium","hardness":8,"interest":3,"note":"Niche gospel track"}
+{"cardId":"TR-REV-0023","previousDifficulty":"hard","hardness":4,"interest":5,"note":"Ammara Brown fairly known"}
+{"cardId":"TR-REV-0024","previousDifficulty":"medium","hardness":2,"interest":6,"note":"Tuku and Black Spirits well known"}
+{"cardId":"TR-REV-0025","previousDifficulty":"medium","hardness":1,"interest":4,"note":"Everyday Shona, relatable joke"}
+{"cardId":"TR-REV-0026","previousDifficulty":"hard","hardness":2,"interest":3,"note":"Basic Shona"}
+{"cardId":"TR-REV-0027","previousDifficulty":"hard","hardness":3,"interest":3,"note":"Common Ndebele word"}
+{"cardId":"TR-REV-0028","previousDifficulty":"medium","hardness":4,"interest":3,"note":"Shona apology phrase, other options clearly different"}
+{"cardId":"TR-REV-0029","previousDifficulty":"hard","hardness":3,"interest":3,"note":"Ndebele basic phrase"}
+{"cardId":"TR-PROD-0118","previousDifficulty":"easy","hardness":1,"interest":3,"note":"Sunday school basic"}
+{"cardId":"TR-REV-0030","previousDifficulty":"hard","hardness":4,"interest":3,"note":"Ndebele vocab, sounds guessable"}
+{"cardId":"TR-PROD-0120","previousDifficulty":"easy","hardness":1,"interest":3,"note":"Famous Bible story"}
+{"cardId":"TR-PROD-0121","previousDifficulty":"easy","hardness":2,"interest":3,"note":"Well known Bible"}
+{"cardId":"TR-PROD-0122","previousDifficulty":"easy","hardness":1,"interest":3,"note":"Everyone knows"}
+{"cardId":"TR-PROD-0123","previousDifficulty":"easy","hardness":2,"interest":3,"note":"Carmel story familiar to churchgoers"}
+{"cardId":"TR-PROD-0124","previousDifficulty":"easy","hardness":1,"interest":3,"note":"Famous Bible story"}
+{"cardId":"TR-PROD-0125","previousDifficulty":"easy","hardness":1,"interest":3,"note":"Famous Bible story"}
+{"cardId":"TR-REV-0031","previousDifficulty":"hard","hardness":4,"interest":6,"note":"Well-known Shona proverb, proverb debate"}
+{"cardId":"TR-PROD-0127","previousDifficulty":"easy","hardness":1,"interest":3,"note":"Famous parable"}
+{"cardId":"TR-PROD-0128","previousDifficulty":"easy","hardness":2,"interest":4,"note":"Sunday school song"}
+{"cardId":"TR-REV-0032","previousDifficulty":"hard","hardness":1,"interest":2,"note":"Basic greetings"}
+{"cardId":"TR-PROD-0130","previousDifficulty":"easy","hardness":1,"interest":3,"note":"Famous miracle"}
+{"cardId":"TR-PROD-0131","previousDifficulty":"easy","hardness":2,"interest":3,"note":"Well known conversion"}
+{"cardId":"TR-PROD-0132","previousDifficulty":"easy","hardness":2,"interest":3,"note":"Churchgoers know Pentecost"}
+{"cardId":"TR-PROD-0133","previousDifficulty":"easy","hardness":3,"interest":3,"note":"Others clearly not sons of Noah"}
+{"cardId":"TR-PROD-0134","previousDifficulty":"easy","hardness":2,"interest":3,"note":"Christmas story"}
+{"cardId":"TR-PROD-0135","previousDifficulty":"medium","hardness":5,"interest":3,"note":"Detail guessable at best"}
+{"cardId":"TR-PROD-0136","previousDifficulty":"medium","hardness":5,"interest":3,"note":"Eleven brothers reasoning helps"}
+{"cardId":"TR-PROD-0137","previousDifficulty":"medium","hardness":2,"interest":3,"note":"Well known story"}
+{"cardId":"TR-PROD-0138","previousDifficulty":"medium","hardness":3,"interest":3,"note":"Seven years familiar"}
+{"cardId":"TR-PROD-0139","previousDifficulty":"medium","hardness":4,"interest":3,"note":"Some recall Jethro"}
+{"cardId":"TR-PROD-0140","previousDifficulty":"medium","hardness":6,"interest":3,"note":"Sabbath reasoning helps"}
+{"cardId":"TR-PROD-0141","previousDifficulty":"medium","hardness":4,"interest":3,"note":"Seven recurs, familiar"}
+{"cardId":"TR-PROD-0142","previousDifficulty":"medium","hardness":2,"interest":3,"note":"Gideon 300 well known"}
+{"cardId":"TR-PROD-0143","previousDifficulty":"medium","hardness":2,"interest":3,"note":"Hair and razor obvious"}
+{"cardId":"TR-PROD-0144","previousDifficulty":"medium","hardness":4,"interest":3,"note":"Orpah name familiar to churchgoers"}
+{"cardId":"TR-PROD-0145","previousDifficulty":"medium","hardness":4,"interest":3,"note":"Five stones commonly known"}
+{"cardId":"TR-PROD-0146","previousDifficulty":"medium","hardness":4,"interest":3,"note":"Carmel familiar to churchgoers"}
+{"cardId":"TR-PROD-0147","previousDifficulty":"medium","hardness":3,"interest":3,"note":"Nebuchadnezzar well known"}
+{"cardId":"TR-PROD-0148","previousDifficulty":"medium","hardness":6,"interest":3,"note":"Detail number, guessy"}
+{"cardId":"TR-PROD-0149","previousDifficulty":"medium","hardness":1,"interest":3,"note":"Nativity story"}
+{"cardId":"TR-PROD-0150","previousDifficulty":"medium","hardness":2,"interest":3,"note":"Well known detail"}
+{"cardId":"TR-PROD-0151","previousDifficulty":"medium","hardness":4,"interest":3,"note":"Half familiar to some"}
+{"cardId":"TR-PROD-0152","previousDifficulty":"medium","hardness":5,"interest":3,"note":"Detail, guessable"}
+{"cardId":"TR-PROD-0153","previousDifficulty":"medium","hardness":4,"interest":3,"note":"Four days well known to churchgoers"}
+{"cardId":"TR-PROD-0154","previousDifficulty":"medium","hardness":5,"interest":3,"note":"Peter distractor tempting"}
+{"cardId":"TR-PROD-0155","previousDifficulty":"hard","hardness":4,"interest":4,"note":"Gopher wood odd phrase memorable"}
+{"cardId":"TR-PROD-0156","previousDifficulty":"hard","hardness":6,"interest":3,"note":"Judah also plausible"}
+{"cardId":"TR-PROD-0157","previousDifficulty":"hard","hardness":8,"interest":3,"note":"Obscure name"}
+{"cardId":"TR-PROD-0158","previousDifficulty":"hard","hardness":8,"interest":3,"note":"Obscure alternate name"}
+{"cardId":"TR-PROD-0159","previousDifficulty":"hard","hardness":6,"interest":3,"note":"Boaz distractor, others sons"}
+{"cardId":"TR-PROD-0160","previousDifficulty":"hard","hardness":8,"interest":3,"note":"Obscure Bible detail"}
+{"cardId":"TR-PROD-0161","previousDifficulty":"hard","hardness":6,"interest":4,"note":"Odd street name, known by some"}
+{"cardId":"TR-PROD-0162","previousDifficulty":"hard","hardness":7,"interest":3,"note":"Obscure time detail"}
+{"cardId":"TR-REV-0033","previousDifficulty":"medium","hardness":2,"interest":3,"note":"Basic Shona"}
+{"cardId":"TR-PROD-0164","previousDifficulty":"medium","hardness":3,"interest":5,"note":"Venus hotter than Mercury surprise"}
+{"cardId":"TR-REV-0034","previousDifficulty":"hard","hardness":6,"interest":7,"note":"Zimbabwe pride, but name recall needed"}
+{"cardId":"TR-PROD-0166","previousDifficulty":"easy","hardness":2,"interest":3,"note":"School basic"}
+{"cardId":"TR-PROD-0167","previousDifficulty":"easy","hardness":1,"interest":2,"note":"Rings obvious"}
+{"cardId":"TR-REV-0035","previousDifficulty":"expert","hardness":6,"interest":5,"note":"Houghton 1992 century, old cricket knowledge"}
+{"cardId":"TR-REV-0036","previousDifficulty":"hard","hardness":6,"interest":6,"note":"Local athletics pride, Makusha known"}
+{"cardId":"TR-PROD-0170","previousDifficulty":"easy","hardness":1,"interest":2,"note":"Obvious"}
+{"cardId":"TR-PROD-0171","previousDifficulty":"easy","hardness":4,"interest":3,"note":"Gallbladder distractor tempting"}
+{"cardId":"TR-REV-0037","previousDifficulty":"hard","hardness":5,"interest":7,"note":"Recent news; final claim may be wrong"}
+{"cardId":"TR-PROD-0173","previousDifficulty":"easy","hardness":4,"interest":2,"note":"Geography term, known"}
+{"cardId":"TR-PROD-0174","previousDifficulty":"easy","hardness":2,"interest":2,"note":"School basic"}
+{"cardId":"TR-PROD-0175","previousDifficulty":"easy","hardness":4,"interest":2,"note":"Biology textbook fact"}
+{"cardId":"TR-REV-0038","previousDifficulty":"hard","hardness":2,"interest":8,"note":"Famous Olonga protest, strong debate"}
+{"cardId":"TR-PROD-0177","previousDifficulty":"easy","hardness":3,"interest":2,"note":"Chemistry basic"}
+{"cardId":"TR-REV-0978","previousDifficulty":"easy","hardness":5,"interest":3,"note":"Fairly niche AI news"}
+{"cardId":"TR-REV-0039","previousDifficulty":"hard","hardness":2,"interest":7,"note":"Makepekepe nickname beloved"}
+{"cardId":"TR-REV-0980","previousDifficulty":"easy","hardness":3,"interest":4,"note":"Recent news, guessable"}
+{"cardId":"TR-PROD-0181","previousDifficulty":"medium","hardness":8,"interest":2,"note":"Specific number, dry"}
+{"cardId":"TR-PROD-0182","previousDifficulty":"medium","hardness":5,"interest":2,"note":"Textbook fact"}
+{"cardId":"TR-PROD-0183","previousDifficulty":"medium","hardness":6,"interest":3,"note":"Olympus name guessable"}
+{"cardId":"TR-PROD-0184","previousDifficulty":"medium","hardness":3,"interest":2,"note":"Storm guessable"}
+{"cardId":"TR-PROD-0185","previousDifficulty":"medium","hardness":7,"interest":2,"note":"Niche moon knowledge"}
+{"cardId":"TR-PROD-0186","previousDifficulty":"medium","hardness":5,"interest":2,"note":"Fusion vs fission confusion"}
+{"cardId":"TR-PROD-0187","previousDifficulty":"medium","hardness":5,"interest":2,"note":"Biology detail"}
+{"cardId":"TR-PROD-0188","previousDifficulty":"medium","hardness":3,"interest":2,"note":"School biology"}
+{"cardId":"TR-PROD-0189","previousDifficulty":"medium","hardness":5,"interest":2,"note":"Dry anatomy"}
+{"cardId":"TR-PROD-0190","previousDifficulty":"medium","hardness":4,"interest":2,"note":"Biology term, others clearly wrong"}
+{"cardId":"TR-REV-2191","previousDifficulty":"expert","hardness":7,"interest":4,"note":"Recent WHO news, malaria distractor"}
+{"cardId":"TR-PROD-0192","previousDifficulty":"medium","hardness":2,"interest":2,"note":"Obvious"}
+{"cardId":"TR-REV-2193","previousDifficulty":"expert","hardness":7,"interest":3,"note":"Niche African health news"}
+{"cardId":"TR-PROD-0194","previousDifficulty":"medium","hardness":4,"interest":2,"note":"Biology, 23 distractor"}
+{"cardId":"TR-REV-0995","previousDifficulty":"medium","hardness":6,"interest":3,"note":"Spacecraft name niche"}
+{"cardId":"TR-REV-0996","previousDifficulty":"medium","hardness":2,"interest":5,"note":"Starlink well known locally"}
+{"cardId":"TR-REV-2197","previousDifficulty":"hard","hardness":1,"interest":6,"note":"Daily currency, everyone knows"}
+{"cardId":"TR-PROD-0198","previousDifficulty":"medium","hardness":3,"interest":2,"note":"Chemistry symbol"}
+{"cardId":"TR-PROD-0199","previousDifficulty":"medium","hardness":4,"interest":2,"note":"Argon distractor"}
+{"cardId":"TR-PROD-0200","previousDifficulty":"medium","hardness":4,"interest":2,"note":"Atomic number recall"}
+{"cardId":"TR-PROD-0201","previousDifficulty":"hard","hardness":6,"interest":3,"note":"Textbook astronomy term; distractors plausible"}
+{"cardId":"TR-PROD-0202","previousDifficulty":"hard","hardness":9,"interest":3,"note":"Niche planetary fact; guess among moons"}
+{"cardId":"TR-REV-2203","previousDifficulty":"hard","hardness":2,"interest":4,"note":"Moon obvious, eclipse known"}
+{"cardId":"TR-REV-2204","previousDifficulty":"hard","hardness":3,"interest":4,"note":"Name says solar; fairly obvious"}
+{"cardId":"TR-REV-1005","previousDifficulty":"hard","hardness":9,"interest":3,"note":"Obscure lander name; guess"}
+{"cardId":"TR-REV-2206","previousDifficulty":"expert","hardness":4,"interest":3,"note":"China likely guess for space news"}
+{"cardId":"TR-REV-2207","previousDifficulty":"medium","hardness":4,"interest":8,"note":"Local pride; Zim prefix gives it away"}
+{"cardId":"TR-REV-2208","previousDifficulty":"expert","hardness":7,"interest":4,"note":"Kenyan runners known; which one unclear"}
+{"cardId":"TR-REV-2209","previousDifficulty":"expert","hardness":6,"interest":2,"note":"Obscure observatory; Chile plausible guess"}
+{"cardId":"TR-REV-2210","previousDifficulty":"medium","hardness":6,"interest":3,"note":"Name echoes question; Lens distracts"}
+{"cardId":"TR-REV-2211","previousDifficulty":"hard","hardness":3,"interest":5,"note":"Name contains Ethiopian"}
+{"cardId":"TR-REV-2212","previousDifficulty":"expert","hardness":8,"interest":3,"note":"Obscure; Nigeria/Ghana distract"}
+{"cardId":"TR-PROD-0213","previousDifficulty":"medium","hardness":2,"interest":6,"note":"Famous final, Messi; everyone knows"}
+{"cardId":"TR-PROD-0214","previousDifficulty":"easy","hardness":3,"interest":4,"note":"Recent World Cup well known"}
+{"cardId":"TR-PROD-0215","previousDifficulty":"easy","hardness":3,"interest":6,"note":"Held in South Africa; remembered widely"}
+{"cardId":"TR-PROD-0216","previousDifficulty":"easy","hardness":4,"interest":5,"note":"England 1966 famous; West Germany distracts"}
+{"cardId":"TR-REV-1017","previousDifficulty":"easy","hardness":3,"interest":7,"note":"Recent big event, fresh news"}
+{"cardId":"TR-PROD-0218","previousDifficulty":"easy","hardness":5,"interest":5,"note":"Messi tempting; Mbappe's eight goals known"}
+{"cardId":"TR-PROD-0219","previousDifficulty":"medium","hardness":2,"interest":4,"note":"Zidane Real Madrid well known"}
+{"cardId":"TR-PROD-0220","previousDifficulty":"easy","hardness":3,"interest":5,"note":"Recent, 5-0 memorable"}
+{"cardId":"TR-PROD-0221","previousDifficulty":"easy","hardness":4,"interest":6,"note":"Istanbul comeback famous with EPL fans"}
+{"cardId":"TR-PROD-0222","previousDifficulty":"easy","hardness":2,"interest":4,"note":"Guardiola obvious"}
+{"cardId":"TR-PROD-0223","previousDifficulty":"easy","hardness":2,"interest":7,"note":"7-1 legendary, banter"}
+{"cardId":"TR-PROD-0224","previousDifficulty":"easy","hardness":1,"interest":4,"note":"Messi captain trivial"}
+{"cardId":"TR-PROD-0225","previousDifficulty":"medium","hardness":4,"interest":4,"note":"Uruguay first; Argentina distracts"}
+{"cardId":"TR-REV-1026","previousDifficulty":"medium","hardness":4,"interest":4,"note":"India plausible, cricket followed"}
+{"cardId":"TR-REV-1027","previousDifficulty":"medium","hardness":2,"interest":4,"note":"Widely known hosts"}
+{"cardId":"TR-REV-1028","previousDifficulty":"medium","hardness":3,"interest":4,"note":"48 teams discussed in news"}
+{"cardId":"TR-PROD-0229","previousDifficulty":"medium","hardness":4,"interest":6,"note":"Maradona 1986; hand of God"}
+{"cardId":"TR-PROD-0230","previousDifficulty":"medium","hardness":6,"interest":4,"note":"Porto 2004 less known"}
+{"cardId":"TR-PROD-0231","previousDifficulty":"medium","hardness":5,"interest":4,"note":"Inter treble; Chelsea distracts"}
+{"cardId":"TR-PROD-0232","previousDifficulty":"medium","hardness":4,"interest":4,"note":"Ancelotti known to EPL fans"}
+{"cardId":"TR-PROD-0233","previousDifficulty":"medium","hardness":5,"interest":5,"note":"Bale bicycle kick; Ronaldo tempting"}
+{"cardId":"TR-REV-1034","previousDifficulty":"medium","hardness":5,"interest":5,"note":"Mbappe or Haaland; fresh news"}
+{"cardId":"TR-REV-1035","previousDifficulty":"medium","hardness":6,"interest":5,"note":"Recent final; Arsenal fans recall"}
+{"cardId":"TR-REV-2236","previousDifficulty":"medium","hardness":6,"interest":5,"note":"Verstappen tempting; Norris less known"}
+{"cardId":"TR-REV-1037","previousDifficulty":"hard","hardness":7,"interest":3,"note":"Rodri vs Yamal; award obscure"}
+{"cardId":"TR-REV-1038","previousDifficulty":"hard","hardness":8,"interest":3,"note":"Goalkeeper names niche"}
+{"cardId":"TR-REV-0040","previousDifficulty":"hard","hardness":1,"interest":7,"note":"DeMbare everyday local football"}
+{"cardId":"TR-REV-1040","previousDifficulty":"hard","hardness":8,"interest":3,"note":"Yamal tempting, Cubarsi unexpected"}
+{"cardId":"TR-REV-0041","previousDifficulty":"expert","hardness":3,"interest":9,"note":"Ndlovu legend; Grobbelaar distractor easy"}
+{"cardId":"TR-REV-1042","previousDifficulty":"hard","hardness":8,"interest":3,"note":"Scorer obscure; guess among Spaniards"}
+{"cardId":"TR-PROD-0243","previousDifficulty":"easy","hardness":5,"interest":4,"note":"Nigeria 2013 moderately known"}
+{"cardId":"TR-PROD-0244","previousDifficulty":"easy","hardness":4,"interest":4,"note":"Eto'o best-known Cameroonian"}
+{"cardId":"TR-PROD-0245","previousDifficulty":"easy","hardness":4,"interest":4,"note":"Mane fits; Salah distracts"}
+{"cardId":"TR-PROD-0246","previousDifficulty":"easy","hardness":7,"interest":3,"note":"Williams recalled by few"}
+{"cardId":"TR-REV-1047","previousDifficulty":"easy","hardness":6,"interest":5,"note":"Dakar plausible; Morocco/SA distract"}
+{"cardId":"TR-REV-0042","previousDifficulty":"hard","hardness":6,"interest":3,"note":"Algeria/Tunisia lack Atlantic; geography guess"}
+{"cardId":"TR-PROD-0249","previousDifficulty":"easy","hardness":6,"interest":4,"note":"Ivory Coast 2015 vs Ghana"}
+{"cardId":"TR-REV-0043","previousDifficulty":"medium","hardness":4,"interest":5,"note":"Regional lake; Malawi neighbour known"}
+{"cardId":"TR-PROD-0251","previousDifficulty":"medium","hardness":8,"interest":3,"note":"Nsue obscure; stars distract"}
+{"cardId":"TR-PROD-0252","previousDifficulty":"medium","hardness":8,"interest":3,"note":"Osimhen tempting; Troost-Ekong surprising"}
+{"cardId":"TR-REV-2253","previousDifficulty":"expert","hardness":7,"interest":6,"note":"Nigerian stars; locals follow music"}
+{"cardId":"TR-REV-1054","previousDifficulty":"medium","hardness":8,"interest":4,"note":"Number guess; 10 unintuitive"}
+{"cardId":"TR-REV-1055","previousDifficulty":"medium","hardness":4,"interest":4,"note":"Morocco famous 2022 run"}
+{"cardId":"TR-REV-0044","previousDifficulty":"hard","hardness":2,"interest":5,"note":"Lesotho regional knowledge"}
+{"cardId":"TR-REV-2257","previousDifficulty":"medium","hardness":4,"interest":4,"note":"Zimbabwe/Kenya silly distractors"}
+{"cardId":"TR-PROD-0258","previousDifficulty":"hard","hardness":6,"interest":4,"note":"Keshi vs Okocha; dated fact"}
+{"cardId":"TR-REV-2259","previousDifficulty":"expert","hardness":6,"interest":3,"note":"Rwanda guess; Kenya/Ethiopia distract"}
+{"cardId":"TR-REV-0045","previousDifficulty":"expert","hardness":4,"interest":3,"note":"Name clue Guinea-Bissau"}
+{"cardId":"TR-REV-0046","previousDifficulty":"hard","hardness":5,"interest":3,"note":"Rwanda Burundi neighbours; distractors weak"}
+{"cardId":"TR-REV-2262","previousDifficulty":"expert","hardness":6,"interest":4,"note":"North African country guess"}
+{"cardId":"TR-REV-2263","previousDifficulty":"expert","hardness":4,"interest":6,"note":"Botswana hosts; plausible, Zim sprint interest"}
+{"cardId":"TR-REV-1064","previousDifficulty":"hard","hardness":8,"interest":4,"note":"Opponent obscure; guess"}
+{"cardId":"TR-REV-2265","previousDifficulty":"expert","hardness":7,"interest":3,"note":"Cycling niche; Ethiopia tempting"}
+{"cardId":"TR-REV-0048","previousDifficulty":"hard","hardness":3,"interest":5,"note":"Morocco 2022 famous"}
+{"cardId":"TR-PROD-0267","previousDifficulty":"easy","hardness":3,"interest":4,"note":"Vic Falls known; province Matabeleland North"}
+{"cardId":"TR-REV-0049","previousDifficulty":"hard","hardness":5,"interest":5,"note":"Senegal 2002 upset; Cameroon distracts"}
+{"cardId":"TR-REV-0050","previousDifficulty":"expert","hardness":8,"interest":3,"note":"Player names obscure"}
+{"cardId":"TR-PROD-0270","previousDifficulty":"medium","hardness":2,"interest":6,"note":"Harare locals know Chivero"}
+{"cardId":"TR-PROD-0271","previousDifficulty":"medium","hardness":4,"interest":6,"note":"Bulawayo railway city; NRZ pride"}
+{"cardId":"TR-PROD-0272","previousDifficulty":"easy","hardness":5,"interest":4,"note":"Bulawayo museum; Harare distracts"}
+{"cardId":"TR-PROD-0273","previousDifficulty":"medium","hardness":2,"interest":5,"note":"Great Zimbabwe Masvingo school fact"}
+{"cardId":"TR-PROD-0274","previousDifficulty":"medium","hardness":2,"interest":5,"note":"Hwange Wankie well known"}
+{"cardId":"TR-REV-0051","previousDifficulty":"hard","hardness":3,"interest":6,"note":"Weah famous; Liberian president"}
+{"cardId":"TR-PROD-0276","previousDifficulty":"medium","hardness":4,"interest":6,"note":"Matobo World's View; Rhodes grave"}
+{"cardId":"TR-REV-0052","previousDifficulty":"hard","hardness":3,"interest":8,"note":"Famous 2010 goal, Zim watched"}
+{"cardId":"TR-PROD-0278","previousDifficulty":"easy","hardness":6,"interest":4,"note":"Gonarezhou province less known"}
+{"cardId":"TR-PROD-0279","previousDifficulty":"easy","hardness":2,"interest":3,"note":"Nyanga Eastern Highlands school fact"}
+{"cardId":"TR-PROD-0280","previousDifficulty":"medium","hardness":5,"interest":4,"note":"Kadoma province; Midlands distracts"}
+{"cardId":"TR-PROD-0281","previousDifficulty":"medium","hardness":8,"interest":3,"note":"Imire obscure; guess"}
+{"cardId":"TR-PROD-0282","previousDifficulty":"medium","hardness":4,"interest":5,"note":"Gweru persona knows Antelope Park"}
+{"cardId":"TR-PROD-0283","previousDifficulty":"medium","hardness":4,"interest":4,"note":"Kyle near Masvingo; Chivero distracts"}
+{"cardId":"TR-PROD-0284","previousDifficulty":"medium","hardness":8,"interest":3,"note":"Chizarira obscure park province"}
+{"cardId":"TR-PROD-0285","previousDifficulty":"medium","hardness":6,"interest":3,"note":"Kariba area; province uncertain"}
+{"cardId":"TR-PROD-0286","previousDifficulty":"medium","hardness":3,"interest":3,"note":"Vumba in Eastern Highlands"}
+{"cardId":"TR-REV-0053","previousDifficulty":"hard","hardness":4,"interest":5,"note":"Nigeria 1996 Atlanta famous"}
+{"cardId":"TR-REV-0054","previousDifficulty":"hard","hardness":6,"interest":4,"note":"Cameroon 2000; Nigeria distracts"}
+{"cardId":"TR-PROD-0289","previousDifficulty":"medium","hardness":5,"interest":4,"note":"Chinhoyi hints Mashonaland West"}
+{"cardId":"TR-PROD-0290","previousDifficulty":"medium","hardness":2,"interest":5,"note":"Smoke that thunders; distractors weak"}
+{"cardId":"TR-PROD-0291","previousDifficulty":"medium","hardness":3,"interest":4,"note":"Granite kopjes obvious"}
+{"cardId":"TR-REV-0055","previousDifficulty":"hard","hardness":2,"interest":5,"note":"Kipchoge famous"}
+{"cardId":"TR-PROD-0293","previousDifficulty":"hard","hardness":8,"interest":3,"note":"Basalt not obvious; granite tempting"}
+{"cardId":"TR-REV-2294","previousDifficulty":"medium","hardness":3,"interest":5,"note":"South Africa obvious"}
+{"cardId":"TR-REV-2295","previousDifficulty":"expert","hardness":6,"interest":4,"note":"Brazil guess; Winter Olympics niche"}
+{"cardId":"TR-REV-0056","previousDifficulty":"expert","hardness":5,"interest":4,"note":"Bekele vs Gebrselassie"}
+{"cardId":"TR-REV-0057","previousDifficulty":"hard","hardness":6,"interest":4,"note":"Van Niekerk known regionally"}
+{"cardId":"TR-REV-0058","previousDifficulty":"medium","hardness":4,"interest":6,"note":"Botswana neighbour, Tebogo recent news"}
+{"cardId":"TR-PROD-0299","previousDifficulty":"hard","hardness":8,"interest":4,"note":"Numeric guess; close options"}
+{"cardId":"TR-REV-0059","previousDifficulty":"hard","hardness":2,"interest":6,"note":"Kolisi well known"}
+{"cardId":"TR-REV-0060","previousDifficulty":"expert","hardness":6,"interest":4,"note":"Rudisha known to sports fans, Kenyan distractors obscure"}
+{"cardId":"TR-PROD-0302","previousDifficulty":"medium","hardness":3,"interest":3,"note":"Basic school history, Mugabe obvious"}
+{"cardId":"TR-PROD-0303","previousDifficulty":"easy","hardness":2,"interest":4,"note":"Nkomo famous ZAPU leader"}
+{"cardId":"TR-PROD-0304","previousDifficulty":"easy","hardness":5,"interest":5,"note":"Mzilikazi vs Lobengula and Shaka confusable"}
+{"cardId":"TR-PROD-0305","previousDifficulty":"medium","hardness":4,"interest":4,"note":"Lobengula known, Mzilikazi distractor"}
+{"cardId":"TR-PROD-0306","previousDifficulty":"medium","hardness":2,"interest":3,"note":"Ian Smith UDI everyone knows"}
+{"cardId":"TR-PROD-0307","previousDifficulty":"easy","hardness":3,"interest":4,"note":"Chimurenga well known, year helps"}
+{"cardId":"TR-PROD-0308","previousDifficulty":"easy","hardness":1,"interest":2,"note":"Britain obvious"}
+{"cardId":"TR-REV-0061","previousDifficulty":"hard","hardness":3,"interest":5,"note":"Fela famous, tidy distractors"}
+{"cardId":"TR-REV-0062","previousDifficulty":"medium","hardness":2,"interest":5,"note":"Mama Africa Makeba well known"}
+{"cardId":"TR-REV-0063","previousDifficulty":"hard","hardness":3,"interest":6,"note":"Jerusalema was huge, Master KG known"}
+{"cardId":"TR-REV-0064","previousDifficulty":"expert","hardness":7,"interest":4,"note":"Golden Voice Keita niche, Youssou plausible"}
+{"cardId":"TR-REV-0065","previousDifficulty":"hard","hardness":4,"interest":6,"note":"Weekend Special classic, Fassie known"}
+{"cardId":"TR-PROD-0314","previousDifficulty":"medium","hardness":3,"interest":4,"note":"Unity Accord, sensible answer stands out"}
+{"cardId":"TR-PROD-0315","previousDifficulty":"medium","hardness":4,"interest":3,"note":"BSAC taught in history, others foreign"}
+{"cardId":"TR-REV-0066","previousDifficulty":"hard","hardness":5,"interest":5,"note":"Greece 2004 surprise, memorable upset"}
+{"cardId":"TR-PROD-0317","previousDifficulty":"medium","hardness":5,"interest":3,"note":"Close act names, textbook"}
+{"cardId":"TR-PROD-0318","previousDifficulty":"medium","hardness":3,"interest":3,"note":"Zambia obvious from history"}
+{"cardId":"TR-PROD-0319","previousDifficulty":"medium","hardness":4,"interest":3,"note":"Mozambique 1975 taught in school"}
+{"cardId":"TR-REV-0067","previousDifficulty":"expert","hardness":3,"interest":5,"note":"Iniesta 2010 known by football fans"}
+{"cardId":"TR-REV-0068","previousDifficulty":"hard","hardness":2,"interest":6,"note":"Invincibles Arsenal EPL fans know"}
+{"cardId":"TR-REV-0069","previousDifficulty":"medium","hardness":2,"interest":5,"note":"Ronaldo to Real Madrid famous"}
+{"cardId":"TR-REV-0070","previousDifficulty":"hard","hardness":4,"interest":4,"note":"Germany 2014 well known, Argentina loser"}
+{"cardId":"TR-PROD-0324","previousDifficulty":"medium","hardness":6,"interest":6,"note":"16 languages, surprising, debate"}
+{"cardId":"TR-REV-0071","previousDifficulty":"medium","hardness":4,"interest":5,"note":"Drogba famous, Cech distractor tricky"}
+{"cardId":"TR-REV-0072","previousDifficulty":"hard","hardness":5,"interest":4,"note":"Nadal Federer final, some know"}
+{"cardId":"TR-PROD-0327","previousDifficulty":"medium","hardness":3,"interest":3,"note":"Exec presidency 1987, silly distractors"}
+{"cardId":"TR-REV-0073","previousDifficulty":"expert","hardness":6,"interest":3,"note":"Graf Golden Slam, Serena distractor"}
+{"cardId":"TR-PROD-0329","previousDifficulty":"hard","hardness":6,"interest":3,"note":"Year recall, 1890 known by some"}
+{"cardId":"TR-REV-0074","previousDifficulty":"hard","hardness":8,"interest":3,"note":"US draft trivia, Hornets obscure"}
+{"cardId":"TR-REV-0075","previousDifficulty":"medium","hardness":5,"interest":4,"note":"Toronto only non-US option obvious"}
+{"cardId":"TR-REV-0076","previousDifficulty":"hard","hardness":5,"interest":4,"note":"Hamilton famous, Massa close"}
+{"cardId":"TR-REV-0077","previousDifficulty":"expert","hardness":6,"interest":3,"note":"McLaren Senna Prost niche"}
+{"cardId":"TR-REV-0078","previousDifficulty":"hard","hardness":4,"interest":4,"note":"England cricket, boundary rule controversy"}
+{"cardId":"TR-REV-0079","previousDifficulty":"expert","hardness":6,"interest":3,"note":"Tendulkar famous, Sehwag distractor"}
+{"cardId":"TR-REV-0080","previousDifficulty":"hard","hardness":3,"interest":4,"note":"Phelps known, Spitz distractor"}
+{"cardId":"TR-REV-0081","previousDifficulty":"expert","hardness":7,"interest":3,"note":"Jamaican sprinters confusable, niche"}
+{"cardId":"TR-REV-0082","previousDifficulty":"hard","hardness":4,"interest":3,"note":"All Blacks 2015 plausible"}
+{"cardId":"TR-REV-0083","previousDifficulty":"hard","hardness":4,"interest":3,"note":"Chris Evans, Hemsworth distractor"}
+{"cardId":"TR-PROD-0340","previousDifficulty":"easy","hardness":2,"interest":7,"note":"Madora everyday, fun"}
+{"cardId":"TR-PROD-0341","previousDifficulty":"easy","hardness":2,"interest":7,"note":"Mazondo familiar, funny"}
+{"cardId":"TR-PROD-0342","previousDifficulty":"easy","hardness":2,"interest":5,"note":"Matemba everyday"}
+{"cardId":"TR-PROD-0343","previousDifficulty":"easy","hardness":2,"interest":5,"note":"Muboora everyday relish"}
+{"cardId":"TR-PROD-0344","previousDifficulty":"easy","hardness":3,"interest":5,"note":"Chimukuyu familiar to most"}
+{"cardId":"TR-REV-0084","previousDifficulty":"medium","hardness":4,"interest":3,"note":"Nolan films known"}
+{"cardId":"TR-REV-0085","previousDifficulty":"hard","hardness":2,"interest":4,"note":"Wakanda famous"}
+{"cardId":"TR-PROD-0347","previousDifficulty":"medium","hardness":2,"interest":5,"note":"Mbira iconic Zimbabwe"}
+{"cardId":"TR-REV-0086","previousDifficulty":"expert","hardness":3,"interest":4,"note":"Groundhog Day well known"}
+{"cardId":"TR-REV-0087","previousDifficulty":"hard","hardness":2,"interest":4,"note":"Keanu easy"}
+{"cardId":"TR-REV-0088","previousDifficulty":"hard","hardness":2,"interest":4,"note":"Adele easy"}
+{"cardId":"TR-PROD-0351","previousDifficulty":"easy","hardness":3,"interest":6,"note":"Dovi groundnut known, argument over spelling"}
+{"cardId":"TR-REV-0089","previousDifficulty":"hard","hardness":4,"interest":4,"note":"Get Lucky Daft Punk known"}
+{"cardId":"TR-REV-0090","previousDifficulty":"expert","hardness":5,"interest":3,"note":"Stevie Wonder, Marvin distractor"}
+{"cardId":"TR-PROD-0354","previousDifficulty":"easy","hardness":3,"interest":6,"note":"Ishwa termites, nostalgic rainy-season treat"}
+{"cardId":"TR-PROD-0355","previousDifficulty":"easy","hardness":5,"interest":5,"note":"Mutakura less precise, options help"}
+{"cardId":"TR-REV-0091","previousDifficulty":"hard","hardness":3,"interest":4,"note":"Adele Skyfall known, Bassey distractor"}
+{"cardId":"TR-PROD-0357","previousDifficulty":"easy","hardness":3,"interest":5,"note":"Isitshwala known, Ndebele flavour"}
+{"cardId":"TR-REV-0092","previousDifficulty":"hard","hardness":6,"interest":3,"note":"Pulitzer DAMN niche, Kendrick guessable"}
+{"cardId":"TR-PROD-0359","previousDifficulty":"easy","hardness":3,"interest":4,"note":"Nyemba cowpeas known"}
+{"cardId":"TR-REV-0093","previousDifficulty":"hard","hardness":3,"interest":4,"note":"Beyonce, Rihanna distractor"}
+{"cardId":"TR-PROD-0361","previousDifficulty":"easy","hardness":6,"interest":6,"note":"Jerusarema vs Mbende naming debate"}
+{"cardId":"TR-REV-0094","previousDifficulty":"hard","hardness":6,"interest":5,"note":"Many think Sinead wrote, surprise"}
+{"cardId":"TR-PROD-0363","previousDifficulty":"easy","hardness":5,"interest":5,"note":"Mabumbe cowpeas, distractor beef plausible"}
+{"cardId":"TR-PROD-0364","previousDifficulty":"easy","hardness":2,"interest":4,"note":"Mapfunde sorghum farming knowledge"}
+{"cardId":"TR-PROD-0365","previousDifficulty":"easy","hardness":2,"interest":5,"note":"Mupfura marula, familiar"}
+{"cardId":"TR-REV-0095","previousDifficulty":"hard","hardness":1,"interest":3,"note":"Queen obvious"}
+{"cardId":"TR-PROD-0367","previousDifficulty":"medium","hardness":3,"interest":4,"note":"Rukweza finger millet known"}
+{"cardId":"TR-PROD-0368","previousDifficulty":"medium","hardness":4,"interest":4,"note":"Mhunga vs rukweza close"}
+{"cardId":"TR-PROD-0369","previousDifficulty":"medium","hardness":5,"interest":5,"note":"Nyevhe less known, black jack close"}
+{"cardId":"TR-PROD-0370","previousDifficulty":"medium","hardness":4,"interest":5,"note":"Tsine black jack, English name tricky"}
+{"cardId":"TR-PROD-0371","previousDifficulty":"medium","hardness":6,"interest":5,"note":"Ulude Ndebele, Shona speakers struggle"}
+{"cardId":"TR-PROD-0372","previousDifficulty":"medium","hardness":6,"interest":4,"note":"Rupiza less known"}
+{"cardId":"TR-PROD-0373","previousDifficulty":"medium","hardness":6,"interest":4,"note":"Mumhare obscure, options guessable"}
+{"cardId":"TR-PROD-0374","previousDifficulty":"medium","hardness":5,"interest":4,"note":"Mukundanzara obscure, legume answer sensible"}
+{"cardId":"TR-PROD-0375","previousDifficulty":"medium","hardness":5,"interest":4,"note":"Umhwabha Ndebele, meat plausible"}
+{"cardId":"TR-PROD-0376","previousDifficulty":"medium","hardness":3,"interest":3,"note":"ZINARA road tolls, known"}
+{"cardId":"TR-PROD-0377","previousDifficulty":"medium","hardness":7,"interest":6,"note":"Malawi shares mbira UNESCO, surprising"}
+{"cardId":"TR-REV-0096","previousDifficulty":"medium","hardness":3,"interest":3,"note":"Pink Floyd known"}
+{"cardId":"TR-PROD-0379","previousDifficulty":"medium","hardness":3,"interest":4,"note":"Rapoko known as sadza grain"}
+{"cardId":"TR-PROD-0380","previousDifficulty":"medium","hardness":2,"interest":5,"note":"Matemba nedovi popular meal"}
+{"cardId":"TR-PROD-0381","previousDifficulty":"medium","hardness":6,"interest":5,"note":"Zezuru Mbende, Manyika tempting"}
+{"cardId":"TR-REV-0097","previousDifficulty":"hard","hardness":2,"interest":3,"note":"Ed Sheeran easy"}
+{"cardId":"TR-PROD-0383","previousDifficulty":"medium","hardness":1,"interest":3,"note":"EcoCash everyone knows"}
+{"cardId":"TR-PROD-0384","previousDifficulty":"medium","hardness":1,"interest":2,"note":"Metal, obvious"}
+{"cardId":"TR-PROD-0385","previousDifficulty":"medium","hardness":2,"interest":3,"note":"RBZ well known"}
+{"cardId":"TR-REV-0098","previousDifficulty":"hard","hardness":6,"interest":3,"note":"Dua Lipa album, pop niche"}
+{"cardId":"TR-REV-0099","previousDifficulty":"expert","hardness":5,"interest":4,"note":"Quincy Jones, Nile distractor"}
+{"cardId":"TR-PROD-0388","previousDifficulty":"medium","hardness":2,"interest":4,"note":"Madora clearly not grain"}
+{"cardId":"TR-REV-0100","previousDifficulty":"hard","hardness":4,"interest":4,"note":"Blinding Lights, Weeknd known"}
+{"cardId":"TR-REV-0101","previousDifficulty":"expert","hardness":6,"interest":4,"note":"Gloria Gaynor, distractors plausible"}
+{"cardId":"TR-REV-0102","previousDifficulty":"hard","hardness":3,"interest":4,"note":"Nirvana known"}
+{"cardId":"TR-PROD-0392","previousDifficulty":"hard","hardness":7,"interest":3,"note":"Woodblock clappers obscure, silly distractors help"}
+{"cardId":"TR-PROD-0393","previousDifficulty":"hard","hardness":2,"interest":3,"note":"Calabash obvious"}
+{"cardId":"TR-REV-2394","previousDifficulty":"hard","hardness":6,"interest":4,"note":"Grammy 2025, Taylor tempting"}
+{"cardId":"TR-REV-0104","previousDifficulty":"hard","hardness":3,"interest":4,"note":"Eminem known"}
+{"cardId":"TR-REV-0105","previousDifficulty":"expert","hardness":6,"interest":3,"note":"Wu-Tang, niche hip-hop"}
+{"cardId":"TR-REV-0106","previousDifficulty":"hard","hardness":7,"interest":3,"note":"SOUR Gen-Z pop, niche"}
+{"cardId":"TR-REV-2398","previousDifficulty":"hard","hardness":5,"interest":5,"note":"Kendrick Drake beef, some know"}
+{"cardId":"TR-REV-0108","previousDifficulty":"hard","hardness":4,"interest":4,"note":"Uptown Funk Bruno known"}
+{"cardId":"TR-REV-0109","previousDifficulty":"medium","hardness":6,"interest":3,"note":"Lauryn Hill, Wyclef distractor"}
+{"cardId":"TR-PROD-0401","previousDifficulty":"medium","hardness":2,"interest":5,"note":"Coventry swimming, national pride"}
+{"cardId":"TR-PROD-0402","previousDifficulty":"medium","hardness":3,"interest":7,"note":"Golden Gladiators 1980, well known nostalgia"}
+{"cardId":"TR-REV-0110","previousDifficulty":"hard","hardness":2,"interest":3,"note":"Swift famous, easy"}
+{"cardId":"TR-REV-0111","previousDifficulty":"expert","hardness":3,"interest":4,"note":"Jolene widely known, Dolly obvious"}
+{"cardId":"TR-PROD-0405","previousDifficulty":"easy","hardness":3,"interest":4,"note":"Only AFCON plausible for Warriors"}
+{"cardId":"TR-REV-0112","previousDifficulty":"hard","hardness":4,"interest":3,"note":"Billie Eilish recognisable but modern pop"}
+{"cardId":"TR-REV-0113","previousDifficulty":"hard","hardness":4,"interest":3,"note":"Sting and Police known to older folk"}
+{"cardId":"TR-REV-0114","previousDifficulty":"hard","hardness":2,"interest":3,"note":"Eminem famous"}
+{"cardId":"TR-PROD-0409","previousDifficulty":"easy","hardness":3,"interest":5,"note":"Flower brothers known to cricket fans"}
+{"cardId":"TR-PROD-0410","previousDifficulty":"easy","hardness":4,"interest":6,"note":"Sunday Chidzambwa local football name"}
+{"cardId":"TR-PROD-0411","previousDifficulty":"easy","hardness":2,"interest":4,"note":"Rio 2016 easy; wording awkward"}
+{"cardId":"TR-PROD-0412","previousDifficulty":"medium","hardness":5,"interest":5,"note":"Backstroke less known but guessable"}
+{"cardId":"TR-REV-0115","previousDifficulty":"medium","hardness":3,"interest":3,"note":"Prince Purple Rain well known"}
+{"cardId":"TR-PROD-0414","previousDifficulty":"medium","hardness":7,"interest":5,"note":"Exact medal count hard to recall"}
+{"cardId":"TR-PROD-0415","previousDifficulty":"medium","hardness":4,"interest":3,"note":"Tunisia plausible, some know it"}
+{"cardId":"TR-REV-1216","previousDifficulty":"medium","hardness":5,"interest":7,"note":"Recent Sables news, Namibia likely guess"}
+{"cardId":"TR-REV-1217","previousDifficulty":"medium","hardness":9,"interest":5,"note":"Obscure; female name vs men's 200m"}
+{"cardId":"TR-REV-0116","previousDifficulty":"hard","hardness":3,"interest":3,"note":"Rihanna hits known"}
+{"cardId":"TR-REV-1219","previousDifficulty":"medium","hardness":6,"interest":8,"note":"Big upset, Zimbabweans would remember"}
+{"cardId":"TR-REV-1220","previousDifficulty":"medium","hardness":6,"interest":6,"note":"Super Eight vs semis, recent news"}
+{"cardId":"TR-REV-1221","previousDifficulty":"medium","hardness":3,"interest":5,"note":"Raza famous captain"}
+{"cardId":"TR-PROD-0422","previousDifficulty":"medium","hardness":8,"interest":4,"note":"Obscure; Evan Stewart claim doubtful"}
+{"cardId":"TR-REV-0117","previousDifficulty":"expert","hardness":3,"interest":3,"note":"Beatles obvious"}
+{"cardId":"TR-REV-0118","previousDifficulty":"hard","hardness":2,"interest":6,"note":"Waka Waka 2010 famous in Africa"}
+{"cardId":"TR-PROD-0425","previousDifficulty":"medium","hardness":6,"interest":4,"note":"Year recall; 1992 vs 1980 guess"}
+{"cardId":"TR-REV-0119","previousDifficulty":"expert","hardness":6,"interest":3,"note":"Buckley distractor misleads"}
+{"cardId":"TR-REV-0120","previousDifficulty":"hard","hardness":4,"interest":2,"note":"BTS known by name"}
+{"cardId":"TR-PROD-0428","previousDifficulty":"medium","hardness":5,"interest":7,"note":"Shaya legend; Chunga close distractor"}
+{"cardId":"TR-REV-1229","previousDifficulty":"hard","hardness":2,"interest":9,"note":"Huge national pride, widely reported"}
+{"cardId":"TR-REV-0121","previousDifficulty":"medium","hardness":4,"interest":3,"note":"Shakira Colombian, album less known"}
+{"cardId":"TR-REV-0122","previousDifficulty":"hard","hardness":4,"interest":3,"note":"Despacito known, Fonsi less so"}
+{"cardId":"TR-REV-0123","previousDifficulty":"hard","hardness":4,"interest":3,"note":"Amy Winehouse famous"}
+{"cardId":"TR-REV-0124","previousDifficulty":"hard","hardness":5,"interest":3,"note":"John Legend moderately known"}
+{"cardId":"TR-REV-0125","previousDifficulty":"expert","hardness":7,"interest":2,"note":"Outkast niche for this group"}
+{"cardId":"TR-REV-0126","previousDifficulty":"hard","hardness":4,"interest":3,"note":"Bieber Canadian clue helps"}
+{"cardId":"TR-REV-0127","previousDifficulty":"expert","hardness":6,"interest":3,"note":"Original Fast Car singer less known"}
+{"cardId":"TR-REV-1237","previousDifficulty":"hard","hardness":7,"interest":6,"note":"Specific batter, cricket fans may guess"}
+{"cardId":"TR-REV-0128","previousDifficulty":"medium","hardness":5,"interest":2,"note":"Vague, bureaucratic wording"}
+{"cardId":"TR-REV-0129","previousDifficulty":"hard","hardness":7,"interest":2,"note":"r/place niche"}
+{"cardId":"TR-REV-0130","previousDifficulty":"medium","hardness":4,"interest":3,"note":"TikTok known, merger trivia dry"}
+{"cardId":"TR-REV-0131","previousDifficulty":"hard","hardness":3,"interest":2,"note":"Obvious word, dry"}
+{"cardId":"TR-PROD-0442","previousDifficulty":"medium","hardness":5,"interest":4,"note":"Calm Down known, artist maybe"}
+{"cardId":"TR-PROD-0443","previousDifficulty":"easy","hardness":5,"interest":4,"note":"Essence popular, Tems guessable"}
+{"cardId":"TR-PROD-0444","previousDifficulty":"easy","hardness":6,"interest":4,"note":"Close female distractors"}
+{"cardId":"TR-PROD-0445","previousDifficulty":"medium","hardness":5,"interest":5,"note":"Musa Keys known, Davido guess"}
+{"cardId":"TR-REV-0132","previousDifficulty":"hard","hardness":8,"interest":2,"note":"YouTuber niche"}
+{"cardId":"TR-REV-0133","previousDifficulty":"medium","hardness":8,"interest":2,"note":"Tech YouTuber niche"}
+{"cardId":"TR-PROD-0448","previousDifficulty":"easy","hardness":4,"interest":4,"note":"Bongo Flava Tanzania common knowledge"}
+{"cardId":"TR-PROD-0449","previousDifficulty":"easy","hardness":3,"interest":5,"note":"Diamond Platnumz well known"}
+{"cardId":"TR-PROD-0450","previousDifficulty":"easy","hardness":4,"interest":3,"note":"Sarkodie Ghana guessable"}
+{"cardId":"TR-PROD-0451","previousDifficulty":"medium","hardness":2,"interest":5,"note":"Amapiano popular in Zimbabwe"}
+{"cardId":"TR-PROD-0452","previousDifficulty":"easy","hardness":4,"interest":3,"note":"Ladysmith famous, Graceland older"}
+{"cardId":"TR-PROD-0453","previousDifficulty":"easy","hardness":5,"interest":4,"note":"Tems plausible among female options"}
+{"cardId":"TR-PROD-0454","previousDifficulty":"easy","hardness":6,"interest":3,"note":"Barefoot Diva; Makeba distractor"}
+{"cardId":"TR-PROD-0455","previousDifficulty":"easy","hardness":5,"interest":3,"note":"Youssou Senegal known to some"}
+{"cardId":"TR-PROD-0456","previousDifficulty":"easy","hardness":5,"interest":3,"note":"Kidjo Benin, moderate"}
+{"cardId":"TR-PROD-0457","previousDifficulty":"easy","hardness":4,"interest":3,"note":"Selena Gomez remix known"}
+{"cardId":"TR-PROD-0458","previousDifficulty":"easy","hardness":3,"interest":4,"note":"Burna Boy well known"}
+{"cardId":"TR-PROD-0459","previousDifficulty":"easy","hardness":4,"interest":4,"note":"Ojuelegba famous Wizkid song"}
+{"cardId":"TR-PROD-0460","previousDifficulty":"easy","hardness":6,"interest":3,"note":"Bobo less known"}
+{"cardId":"TR-PROD-0461","previousDifficulty":"easy","hardness":5,"interest":3,"note":"Burna Boy Grammy album"}
+{"cardId":"TR-REV-0134","previousDifficulty":"hard","hardness":6,"interest":2,"note":"Twitch guessable, emote niche"}
+{"cardId":"TR-PROD-0463","previousDifficulty":"medium","hardness":8,"interest":2,"note":"Obscure collab"}
+{"cardId":"TR-PROD-0464","previousDifficulty":"medium","hardness":8,"interest":2,"note":"Album title recall, obscure"}
+{"cardId":"TR-PROD-0465","previousDifficulty":"medium","hardness":6,"interest":2,"note":"Album name recall"}
+{"cardId":"TR-PROD-0466","previousDifficulty":"medium","hardness":6,"interest":2,"note":"Older song, Youssou known"}
+{"cardId":"TR-REV-0135","previousDifficulty":"medium","hardness":5,"interest":2,"note":"Vine known to some"}
+{"cardId":"TR-REV-1268","previousDifficulty":"medium","hardness":6,"interest":3,"note":"Grammy recency, Kendrick guessable"}
+{"cardId":"TR-REV-1269","previousDifficulty":"medium","hardness":7,"interest":2,"note":"Song title recall hard"}
+{"cardId":"TR-REV-2470","previousDifficulty":"hard","hardness":5,"interest":4,"note":"Davido likely guess"}
+{"cardId":"TR-PROD-0471","previousDifficulty":"medium","hardness":6,"interest":2,"note":"Mali guessable, niche artist"}
+{"cardId":"TR-REV-2472","previousDifficulty":"expert","hardness":6,"interest":7,"note":"Tshwala Bam viral in Zimbabwe"}
+{"cardId":"TR-PROD-0473","previousDifficulty":"medium","hardness":8,"interest":3,"note":"RedOne obscure, mildly surprising"}
+{"cardId":"TR-REV-1274","previousDifficulty":"medium","hardness":5,"interest":4,"note":"Tyla famous, others obscure"}
+{"cardId":"TR-REV-2475","previousDifficulty":"hard","hardness":4,"interest":3,"note":"Lagos guessable"}
+{"cardId":"TR-REV-0136","previousDifficulty":"hard","hardness":5,"interest":3,"note":"Meme name known by some"}
+{"cardId":"TR-REV-1277","previousDifficulty":"medium","hardness":5,"interest":3,"note":"Bad Bunny name recall"}
+{"cardId":"TR-PROD-0478","previousDifficulty":"medium","hardness":6,"interest":3,"note":"Soke less known"}
+{"cardId":"TR-PROD-0479","previousDifficulty":"medium","hardness":7,"interest":2,"note":"Grammy album title niche"}
+{"cardId":"TR-PROD-0480","previousDifficulty":"medium","hardness":6,"interest":4,"note":"Woju known in Zim, artist unsure"}
+{"cardId":"TR-PROD-0481","previousDifficulty":"medium","hardness":6,"interest":2,"note":"Afro house guessable, others exotic"}
+{"cardId":"TR-PROD-0482","previousDifficulty":"hard","hardness":8,"interest":2,"note":"Album recall obscure"}
+{"cardId":"TR-REV-0137","previousDifficulty":"medium","hardness":4,"interest":3,"note":"Shiba Inu fairly known"}
+{"cardId":"TR-REV-2484","previousDifficulty":"hard","hardness":6,"interest":4,"note":"Netflix show, Queen Sono distractor"}
+{"cardId":"TR-REV-0138","previousDifficulty":"hard","hardness":7,"interest":1,"note":"Tech YouTuber niche"}
+{"cardId":"TR-REV-0139","previousDifficulty":"expert","hardness":4,"interest":3,"note":"Skibidi clue in question"}
+{"cardId":"TR-REV-2487","previousDifficulty":"hard","hardness":7,"interest":3,"note":"Recent British series, niche"}
+{"cardId":"TR-REV-2488","previousDifficulty":"hard","hardness":4,"interest":3,"note":"Lion King guessable"}
+{"cardId":"TR-REV-2489","previousDifficulty":"hard","hardness":2,"interest":3,"note":"Maui obvious"}
+{"cardId":"TR-REV-0140","previousDifficulty":"hard","hardness":3,"interest":2,"note":"Common sense answer, dry"}
+{"cardId":"TR-REV-0141","previousDifficulty":"expert","hardness":5,"interest":4,"note":"Sabinus known from skits"}
+{"cardId":"TR-REV-0142","previousDifficulty":"hard","hardness":7,"interest":3,"note":"Kiffness creator name obscure"}
+{"cardId":"TR-REV-0143","previousDifficulty":"expert","hardness":6,"interest":5,"note":"Local media; detail unverified"}
+{"cardId":"TR-REV-0144","previousDifficulty":"hard","hardness":4,"interest":8,"note":"Bhutisi local comedy favourite"}
+{"cardId":"TR-REV-0145","previousDifficulty":"expert","hardness":6,"interest":4,"note":"Local creator; claim unverified"}
+{"cardId":"TR-PROD-0496","previousDifficulty":"easy","hardness":2,"interest":4,"note":"Up balloons famous"}
+{"cardId":"TR-PROD-0497","previousDifficulty":"easy","hardness":2,"interest":4,"note":"Monsters Inc obvious"}
+{"cardId":"TR-PROD-0498","previousDifficulty":"easy","hardness":3,"interest":4,"note":"Inside Out well known"}
+{"cardId":"TR-PROD-0499","previousDifficulty":"medium","hardness":3,"interest":4,"note":"Star Wars classic"}
+{"cardId":"TR-PROD-0500","previousDifficulty":"easy","hardness":3,"interest":4,"note":"Star Wars Leia"}
+{"cardId":"TR-PROD-0501","previousDifficulty":"easy","hardness":3,"interest":4,"note":"Star Wars famous, Falcon well known"}
+{"cardId":"TR-PROD-0502","previousDifficulty":"easy","hardness":5,"interest":4,"note":"Addams hand; Wednesday show popular"}
+{"cardId":"TR-PROD-0503","previousDifficulty":"easy","hardness":6,"interest":3,"note":"Actor name needs Netflix knowledge"}
+{"cardId":"TR-PROD-0504","previousDifficulty":"easy","hardness":3,"interest":4,"note":"Stranger Things widely known"}
+{"cardId":"TR-PROD-0505","previousDifficulty":"easy","hardness":2,"interest":5,"note":"Squid Game very famous"}
+{"cardId":"TR-PROD-0506","previousDifficulty":"easy","hardness":4,"interest":4,"note":"Money Heist popular, Professor guessable"}
+{"cardId":"TR-PROD-0507","previousDifficulty":"easy","hardness":6,"interest":3,"note":"Barbie distractor; Oscars not followed"}
+{"cardId":"TR-PROD-0508","previousDifficulty":"easy","hardness":8,"interest":2,"note":"Obscure Oscar winner"}
+{"cardId":"TR-PROD-0509","previousDifficulty":"easy","hardness":4,"interest":4,"note":"Parasite famous, Train to Busan distracts"}
+{"cardId":"TR-REV-2510","previousDifficulty":"hard","hardness":8,"interest":3,"note":"New actor, Cavill distractor"}
+{"cardId":"TR-REV-0147","previousDifficulty":"medium","hardness":2,"interest":2,"note":"Retweet obviously Twitter"}
+{"cardId":"TR-REV-0148","previousDifficulty":"hard","hardness":4,"interest":3,"note":"Slang guessable from wording"}
+{"cardId":"TR-REV-0149","previousDifficulty":"hard","hardness":7,"interest":4,"note":"Venus fact niche, Mercury tempting"}
+{"cardId":"TR-REV-0150","previousDifficulty":"hard","hardness":6,"interest":3,"note":"Vein versus artery confusion"}
+{"cardId":"TR-REV-0151","previousDifficulty":"hard","hardness":3,"interest":4,"note":"Everyday experience, conduction obvious"}
+{"cardId":"TR-PROD-0516","previousDifficulty":"medium","hardness":6,"interest":3,"note":"Frozen kingdom name niche"}
+{"cardId":"TR-PROD-0517","previousDifficulty":"medium","hardness":8,"interest":2,"note":"Voice actor trivia"}
+{"cardId":"TR-PROD-0518","previousDifficulty":"medium","hardness":8,"interest":2,"note":"Voice actor trivia"}
+{"cardId":"TR-PROD-0519","previousDifficulty":"medium","hardness":8,"interest":3,"note":"Toy Story minor character"}
+{"cardId":"TR-REV-0152","previousDifficulty":"hard","hardness":5,"interest":3,"note":"School physics, Refraction guessable"}
+{"cardId":"TR-REV-1321","previousDifficulty":"medium","hardness":7,"interest":4,"note":"Popular film but recent Oscars"}
+{"cardId":"TR-PROD-0522","previousDifficulty":"medium","hardness":8,"interest":3,"note":"Inside Out detail"}
+{"cardId":"TR-PROD-0523","previousDifficulty":"medium","hardness":6,"interest":3,"note":"Up dog; Dug somewhat known"}
+{"cardId":"TR-PROD-0524","previousDifficulty":"medium","hardness":3,"interest":3,"note":"Yoda famous"}
+{"cardId":"TR-PROD-0525","previousDifficulty":"medium","hardness":3,"interest":3,"note":"Death Star well known"}
+{"cardId":"TR-PROD-0526","previousDifficulty":"medium","hardness":5,"interest":3,"note":"Name unusual, Hogwarts distractor"}
+{"cardId":"TR-REV-1327","previousDifficulty":"medium","hardness":8,"interest":3,"note":"Recent Oscars winner"}
+{"cardId":"TR-PROD-0528","previousDifficulty":"medium","hardness":8,"interest":2,"note":"Actor name niche"}
+{"cardId":"TR-PROD-0529","previousDifficulty":"medium","hardness":8,"interest":2,"note":"Korean names all similar"}
+{"cardId":"TR-PROD-0530","previousDifficulty":"medium","hardness":5,"interest":3,"note":"Mint guessable among options"}
+{"cardId":"TR-PROD-0531","previousDifficulty":"medium","hardness":6,"interest":2,"note":"Oscar acting winner trivia"}
+{"cardId":"TR-PROD-0532","previousDifficulty":"medium","hardness":7,"interest":2,"note":"Oscar actress trivia"}
+{"cardId":"TR-PROD-0533","previousDifficulty":"medium","hardness":5,"interest":3,"note":"Michelle Yeoh somewhat known"}
+{"cardId":"TR-REV-1334","previousDifficulty":"medium","hardness":6,"interest":6,"note":"Michael Jackson biopic, nephew casting fun"}
+{"cardId":"TR-REV-0153","previousDifficulty":"hard","hardness":4,"interest":3,"note":"School biology term"}
+{"cardId":"TR-PROD-0536","previousDifficulty":"medium","hardness":9,"interest":2,"note":"Obscure winner, strong distractors"}
+{"cardId":"TR-PROD-0537","previousDifficulty":"hard","hardness":4,"interest":3,"note":"Toy Story first, guessable"}
+{"cardId":"TR-PROD-0538","previousDifficulty":"hard","hardness":9,"interest":2,"note":"Obscure Japanese film"}
+{"cardId":"TR-PROD-0539","previousDifficulty":"hard","hardness":5,"interest":2,"note":"Nolan most famous name"}
+{"cardId":"TR-PROD-0540","previousDifficulty":"hard","hardness":7,"interest":2,"note":"Korean director names obscure"}
+{"cardId":"TR-PROD-0541","previousDifficulty":"hard","hardness":9,"interest":2,"note":"Supporting actor obscure"}
+{"cardId":"TR-PROD-0542","previousDifficulty":"hard","hardness":7,"interest":3,"note":"Billie Eilish known, song title tricky"}
+{"cardId":"TR-REV-0154","previousDifficulty":"hard","hardness":3,"interest":6,"note":"Everyday cooking relevance"}
+{"cardId":"TR-REV-0155","previousDifficulty":"hard","hardness":5,"interest":4,"note":"Surprising relativity fact"}
+{"cardId":"TR-REV-1345","previousDifficulty":"hard","hardness":8,"interest":2,"note":"Director name obscure"}
+{"cardId":"TR-PROD-0546","previousDifficulty":"easy","hardness":6,"interest":8,"note":"Local comedian, lively debate"}
+{"cardId":"TR-PROD-0547","previousDifficulty":"easy","hardness":5,"interest":8,"note":"Local comedian, name recall"}
+{"cardId":"TR-PROD-0548","previousDifficulty":"easy","hardness":3,"interest":8,"note":"Local favourite skits"}
+{"cardId":"TR-PROD-0549","previousDifficulty":"easy","hardness":6,"interest":4,"note":"Famous but TikTok-based"}
+{"cardId":"TR-PROD-0550","previousDifficulty":"easy","hardness":6,"interest":4,"note":"Nigerian comedy known on WhatsApp"}
+{"cardId":"TR-PROD-0551","previousDifficulty":"easy","hardness":2,"interest":4,"note":"Everyone uses WhatsApp Status"}
+{"cardId":"TR-PROD-0552","previousDifficulty":"easy","hardness":3,"interest":3,"note":"Shorts guessable"}
+{"cardId":"TR-REV-2553","previousDifficulty":"hard","hardness":4,"interest":3,"note":"Headset guessable by elimination"}
+{"cardId":"TR-PROD-0554","previousDifficulty":"easy","hardness":1,"interest":2,"note":"Trivially easy"}
+{"cardId":"TR-REV-0157","previousDifficulty":"hard","hardness":4,"interest":3,"note":"Answer clearly plausible"}
+{"cardId":"TR-REV-2556","previousDifficulty":"hard","hardness":4,"interest":3,"note":"Ray-Ban best known brand"}
+{"cardId":"TR-REV-0159","previousDifficulty":"hard","hardness":2,"interest":2,"note":"Router common knowledge"}
+{"cardId":"TR-REV-2558","previousDifficulty":"expert","hardness":9,"interest":2,"note":"Gaming awards obscure"}
+{"cardId":"TR-REV-0161","previousDifficulty":"hard","hardness":3,"interest":2,"note":"Bank OTP familiar, dry"}
+{"cardId":"TR-PROD-0560","previousDifficulty":"easy","hardness":1,"interest":1,"note":"Trivial definition"}
+{"cardId":"TR-PROD-0561","previousDifficulty":"easy","hardness":2,"interest":1,"note":"Trivial definition"}
+{"cardId":"TR-REV-2562","previousDifficulty":"hard","hardness":8,"interest":3,"note":"New film detail, guess"}
+{"cardId":"TR-PROD-0563","previousDifficulty":"easy","hardness":3,"interest":3,"note":"WhatsApp users know"}
+{"cardId":"TR-PROD-0564","previousDifficulty":"medium","hardness":3,"interest":8,"note":"Gonyeti is a household name"}
+{"cardId":"TR-PROD-0565","previousDifficulty":"medium","hardness":6,"interest":7,"note":"Options are the same performers"}
+{"cardId":"TR-REV-0163","previousDifficulty":"hard","hardness":4,"interest":2,"note":"Dry tech fact"}
+{"cardId":"TR-REV-1367","previousDifficulty":"medium","hardness":5,"interest":4,"note":"Khaby known; UNICEF detail"}
+{"cardId":"TR-PROD-0568","previousDifficulty":"medium","hardness":6,"interest":3,"note":"Duet vs Stitch confusion"}
+{"cardId":"TR-PROD-0569","previousDifficulty":"medium","hardness":6,"interest":3,"note":"Duet vs Stitch confusion"}
+{"cardId":"TR-PROD-0570","previousDifficulty":"medium","hardness":2,"interest":3,"note":"WhatsApp encryption banner familiar"}
+{"cardId":"TR-PROD-0571","previousDifficulty":"medium","hardness":2,"interest":3,"note":"Obvious from wording"}
+{"cardId":"TR-REV-1372","previousDifficulty":"medium","hardness":4,"interest":9,"note":"Speed in Harare, big local buzz"}
+{"cardId":"TR-PROD-0573","previousDifficulty":"medium","hardness":5,"interest":3,"note":"Newer feature, guessable"}
+{"cardId":"TR-REV-1374","previousDifficulty":"medium","hardness":3,"interest":3,"note":"MrBeast famous"}
+{"cardId":"TR-PROD-0575","previousDifficulty":"medium","hardness":1,"interest":1,"note":"Trivially easy"}
+{"cardId":"TR-PROD-0576","previousDifficulty":"medium","hardness":3,"interest":5,"note":"Meme familiar from WhatsApp"}
+{"cardId":"TR-PROD-0577","previousDifficulty":"medium","hardness":4,"interest":4,"note":"Common meme, name guessable"}
+{"cardId":"TR-PROD-0578","previousDifficulty":"medium","hardness":3,"interest":2,"note":"Dry definition"}
+{"cardId":"TR-PROD-0579","previousDifficulty":"medium","hardness":3,"interest":2,"note":"Dry definition"}
+{"cardId":"TR-PROD-0580","previousDifficulty":"medium","hardness":3,"interest":3,"note":"FOMO guessable"}
+{"cardId":"TR-PROD-0581","previousDifficulty":"medium","hardness":3,"interest":2,"note":"Common abbreviation"}
+{"cardId":"TR-REV-1382","previousDifficulty":"medium","hardness":5,"interest":4,"note":"DeepSeek in news, others tempting"}
+{"cardId":"TR-PROD-0583","previousDifficulty":"medium","hardness":2,"interest":2,"note":"Obvious definition"}
+{"cardId":"TR-PROD-0584","previousDifficulty":"medium","hardness":2,"interest":1,"note":"Dry definition"}
+{"cardId":"TR-PROD-0585","previousDifficulty":"medium","hardness":4,"interest":2,"note":"Acronym expansion, rote"}
+{"cardId":"TR-PROD-0586","previousDifficulty":"hard","hardness":6,"interest":4,"note":"Italy needs knowing Khaby bio"}
+{"cardId":"TR-REV-2587","previousDifficulty":"hard","hardness":5,"interest":6,"note":"Jollof arguments; miscategorised as Zimbabwean"}
+{"cardId":"TR-REV-2588","previousDifficulty":"hard","hardness":5,"interest":5,"note":"Chess guessable, inspiring story"}
+{"cardId":"TR-PROD-0589","previousDifficulty":"hard","hardness":8,"interest":3,"note":"Obscure meme origin"}
+{"cardId":"TR-REV-0165","previousDifficulty":"hard","hardness":6,"interest":2,"note":"Passkey unfamiliar term"}
+{"cardId":"TR-REV-0166","previousDifficulty":"hard","hardness":5,"interest":2,"note":"Technical, public/private guess"}
+{"cardId":"TR-PROD-0592","previousDifficulty":"hard","hardness":4,"interest":2,"note":"Rote acronym"}
+{"cardId":"TR-PROD-0593","previousDifficulty":"hard","hardness":3,"interest":2,"note":"Long answer obviously real"}
+{"cardId":"TR-PROD-0594","previousDifficulty":"hard","hardness":2,"interest":3,"note":"Scam awareness familiar"}
+{"cardId":"TR-PROD-0595","previousDifficulty":"hard","hardness":5,"interest":3,"note":"Term unfamiliar to many"}
+{"cardId":"TR-REV-0167","previousDifficulty":"hard","hardness":3,"interest":2,"note":"Hz meaning guessable"}
+{"cardId":"TR-PROD-0597","previousDifficulty":"easy","hardness":3,"interest":6,"note":"Local slang, fun"}
+{"cardId":"TR-PROD-0598","previousDifficulty":"easy","hardness":4,"interest":7,"note":"Harare slang, banter"}
+{"cardId":"TR-PROD-0599","previousDifficulty":"easy","hardness":3,"interest":6,"note":"Local slang, familiar"}
+{"cardId":"TR-REV-2600","previousDifficulty":"hard","hardness":7,"interest":3,"note":"Future film plot guess"}
+{"cardId":"TR-REV-0169","previousDifficulty":"hard","hardness":4,"interest":2,"note":"Dry tech; distractors silly"}
+{"cardId":"TR-REV-0170","previousDifficulty":"medium","hardness":3,"interest":6,"note":"AI talk common now; hallucination known-ish"}
+{"cardId":"TR-PROD-0603","previousDifficulty":"easy","hardness":4,"interest":6,"note":"Sawubona familiar to Ndebele and many others"}
+{"cardId":"TR-PROD-0604","previousDifficulty":"easy","hardness":3,"interest":5,"note":"Ngiyabonga widely known"}
+{"cardId":"TR-REV-0171","previousDifficulty":"hard","hardness":5,"interest":3,"note":"NFC guessable by elimination"}
+{"cardId":"TR-REV-2606","previousDifficulty":"hard","hardness":8,"interest":3,"note":"Gaming news; Silent Hill distractor"}
+{"cardId":"TR-PROD-0607","previousDifficulty":"easy","hardness":2,"interest":7,"note":"Bluz familiar; Bulawayo obvious"}
+{"cardId":"TR-PROD-0608","previousDifficulty":"medium","hardness":5,"interest":8,"note":"Ma1 slang; fun local"}
+{"cardId":"TR-PROD-0609","previousDifficulty":"medium","hardness":3,"interest":8,"note":"Mbinga common slang; funny"}
+{"cardId":"TR-PROD-0610","previousDifficulty":"medium","hardness":7,"interest":6,"note":"Hwapepe obscure; distractors help little"}
+{"cardId":"TR-PROD-0611","previousDifficulty":"medium","hardness":4,"interest":7,"note":"Fadaya known street slang"}
+{"cardId":"TR-REV-0173","previousDifficulty":"hard","hardness":4,"interest":2,"note":"PNG vs JPEG; technical"}
+{"cardId":"TR-REV-2613","previousDifficulty":"hard","hardness":6,"interest":4,"note":"Jack Black known; Minecraft movie niche"}
+{"cardId":"TR-PROD-0614","previousDifficulty":"medium","hardness":4,"interest":8,"note":"Fiyo for Highfield; Harare folk know"}
+{"cardId":"TR-PROD-0615","previousDifficulty":"medium","hardness":5,"interest":7,"note":"Mfombi resembles Mufakose; guessable"}
+{"cardId":"TR-PROD-0616","previousDifficulty":"medium","hardness":4,"interest":5,"note":"Hamba kahle fairly known"}
+{"cardId":"TR-PROD-0617","previousDifficulty":"medium","hardness":4,"interest":5,"note":"Sala kahle paired with hamba kahle"}
+{"cardId":"TR-PROD-0618","previousDifficulty":"medium","hardness":6,"interest":6,"note":"Chidhina brick phone; Shona hint"}
+{"cardId":"TR-PROD-0619","previousDifficulty":"medium","hardness":3,"interest":6,"note":"Kambum obviously Kambuzuma"}
+{"cardId":"TR-REV-0175","previousDifficulty":"hard","hardness":4,"interest":3,"note":"Absurd distractors; physics explanation"}
+{"cardId":"TR-REV-2621","previousDifficulty":"expert","hardness":6,"interest":4,"note":"Netflix hit; others generic series"}
+{"cardId":"TR-REV-0177","previousDifficulty":"hard","hardness":5,"interest":4,"note":"DStv dish knowledge helps"}
+{"cardId":"TR-REV-2623","previousDifficulty":"hard","hardness":2,"interest":5,"note":"Blue alien and Hawaiian girl clue"}
+{"cardId":"TR-REV-0179","previousDifficulty":"hard","hardness":4,"interest":2,"note":"Open-source term guessable"}
+{"cardId":"TR-REV-2625","previousDifficulty":"hard","hardness":4,"interest":4,"note":"Gemini guessable; Google clue"}
+{"cardId":"TR-REV-0181","previousDifficulty":"hard","hardness":6,"interest":2,"note":"Service worker jargon; distractors silly"}
+{"cardId":"TR-REV-2627","previousDifficulty":"hard","hardness":7,"interest":4,"note":"Avatar 3 subtitle; Way of Water distracts"}
+{"cardId":"TR-REV-0183","previousDifficulty":"hard","hardness":8,"interest":2,"note":"Mebibyte jargon; Gigabyte tempting"}
+{"cardId":"TR-REV-2629","previousDifficulty":"hard","hardness":4,"interest":4,"note":"Judy Hopps clue; Zootopia known"}
+{"cardId":"TR-REV-0185","previousDifficulty":"hard","hardness":4,"interest":2,"note":"HTML well known"}
+{"cardId":"TR-REV-2631","previousDifficulty":"hard","hardness":6,"interest":4,"note":"NBA 2025; Celtics tempting"}
+{"cardId":"TR-REV-0187","previousDifficulty":"hard","hardness":2,"interest":3,"note":"Solar and sunlight obvious"}
+{"cardId":"TR-REV-2633","previousDifficulty":"hard","hardness":6,"interest":3,"note":"Gauff the only famous option"}
+{"cardId":"TR-PROD-0634","previousDifficulty":"easy","hardness":2,"interest":4,"note":"PAYE on every payslip"}
+{"cardId":"TR-REV-0189","previousDifficulty":"hard","hardness":4,"interest":2,"note":"CPU is the processor"}
+{"cardId":"TR-REV-2636","previousDifficulty":"hard","hardness":3,"interest":6,"note":"Malaria vaccines relevant to Africa"}
+{"cardId":"TR-REV-1437","previousDifficulty":"easy","hardness":3,"interest":4,"note":"Switch is Nintendo, well known"}
+{"cardId":"TR-REV-0191","previousDifficulty":"hard","hardness":4,"interest":5,"note":"GTA widely known"}
+{"cardId":"TR-REV-0192","previousDifficulty":"medium","hardness":7,"interest":3,"note":"Zelda lore; Skyrim a lure"}
+{"cardId":"TR-REV-0193","previousDifficulty":"hard","hardness":6,"interest":3,"note":"Kratos known by gamers only"}
+{"cardId":"TR-PROD-0641","previousDifficulty":"easy","hardness":2,"interest":4,"note":"NSSA deducted from payslips"}
+{"cardId":"TR-REV-0194","previousDifficulty":"expert","hardness":5,"interest":3,"note":"Mojang niche but Minecraft known"}
+{"cardId":"TR-REV-0195","previousDifficulty":"hard","hardness":8,"interest":2,"note":"Erangel niche gaming"}
+{"cardId":"TR-REV-0196","previousDifficulty":"expert","hardness":8,"interest":2,"note":"Aperture Science niche"}
+{"cardId":"TR-REV-0197","previousDifficulty":"hard","hardness":5,"interest":4,"note":"Mortal Kombat widely known"}
+{"cardId":"TR-REV-0198","previousDifficulty":"expert","hardness":9,"interest":2,"note":"Dark Souls developer niche"}
+{"cardId":"TR-REV-0199","previousDifficulty":"hard","hardness":6,"interest":3,"note":"Master Chief; Halo known-ish"}
+{"cardId":"TR-REV-0200","previousDifficulty":"expert","hardness":8,"interest":2,"note":"BioShock niche"}
+{"cardId":"TR-REV-0201","previousDifficulty":"hard","hardness":3,"interest":4,"note":"Lara Croft famous"}
+{"cardId":"TR-PROD-0650","previousDifficulty":"medium","hardness":3,"interest":2,"note":"Accreditation guessable; dry"}
+{"cardId":"TR-PROD-0651","previousDifficulty":"medium","hardness":3,"interest":4,"note":"ZIMRA taxes; known"}
+{"cardId":"TR-PROD-0652","previousDifficulty":"medium","hardness":3,"interest":3,"note":"NSSA known; dry"}
+{"cardId":"TR-PROD-0653","previousDifficulty":"medium","hardness":1,"interest":3,"note":"Other options clearly dishonest"}
+{"cardId":"TR-REV-1454","previousDifficulty":"medium","hardness":8,"interest":3,"note":"Leonida niche; release date doubtful"}
+{"cardId":"TR-PROD-0655","previousDifficulty":"medium","hardness":2,"interest":2,"note":"Silly distractors"}
+{"cardId":"TR-PROD-0656","previousDifficulty":"medium","hardness":2,"interest":3,"note":"Employer and employee obvious"}
+{"cardId":"TR-PROD-0657","previousDifficulty":"medium","hardness":1,"interest":2,"note":"Contract obvious"}
+{"cardId":"TR-PROD-0658","previousDifficulty":"medium","hardness":1,"interest":2,"note":"Obvious answer"}
+{"cardId":"TR-REV-0202","previousDifficulty":"expert","hardness":8,"interest":2,"note":"Japan Red and Green trick"}
+{"cardId":"TR-REV-0203","previousDifficulty":"hard","hardness":4,"interest":3,"note":"Assassin's Creed in the name"}
+{"cardId":"TR-REV-0204","previousDifficulty":"expert","hardness":6,"interest":3,"note":"Cyberpunk known by name"}
+{"cardId":"TR-REV-0205","previousDifficulty":"hard","hardness":3,"interest":4,"note":"Sonic famous"}
+{"cardId":"TR-REV-0206","previousDifficulty":"expert","hardness":7,"interest":3,"note":"Solid Snake gamers only"}
+{"cardId":"TR-REV-0207","previousDifficulty":"hard","hardness":5,"interest":3,"note":"Luffy known by some"}
+{"cardId":"TR-REV-0208","previousDifficulty":"expert","hardness":7,"interest":2,"note":"Naruto niche for persona"}
+{"cardId":"TR-REV-0209","previousDifficulty":"hard","hardness":6,"interest":3,"note":"Attack on Titan; Titans clue"}
+{"cardId":"TR-REV-0210","previousDifficulty":"medium","hardness":6,"interest":3,"note":"Vegeta vs Goku; DBZ popular"}
+{"cardId":"TR-REV-0211","previousDifficulty":"hard","hardness":2,"interest":4,"note":"Quidditch Harry Potter famous"}
+{"cardId":"TR-REV-0212","previousDifficulty":"expert","hardness":4,"interest":3,"note":"Mordor known from LOTR"}
+{"cardId":"TR-REV-0213","previousDifficulty":"hard","hardness":5,"interest":2,"note":"Battle royale term guessable"}
+{"cardId":"TR-PROD-0671","previousDifficulty":"easy","hardness":1,"interest":2,"note":"Cairo Egypt basic"}
+{"cardId":"TR-REV-0214","previousDifficulty":"expert","hardness":6,"interest":2,"note":"Gaming jargon; distractors odd"}
+{"cardId":"TR-REV-0215","previousDifficulty":"hard","hardness":6,"interest":4,"note":"FIFA fans; EA Sports FC rename tricky"}
+{"cardId":"TR-REV-0216","previousDifficulty":"expert","hardness":8,"interest":2,"note":"MOBA niche"}
+{"cardId":"TR-REV-0217","previousDifficulty":"hard","hardness":4,"interest":4,"note":"Cars and ball clue"}
+{"cardId":"TR-REV-0218","previousDifficulty":"expert","hardness":9,"interest":2,"note":"Tamriel niche"}
+{"cardId":"TR-REV-1477","previousDifficulty":"hard","hardness":9,"interest":2,"note":"Game Awards niche; recent"}
+{"cardId":"TR-REV-0220","previousDifficulty":"medium","hardness":5,"interest":4,"note":"Among Us widely heard of"}
+{"cardId":"TR-REV-0221","previousDifficulty":"hard","hardness":3,"interest":6,"note":"Solomon wisdom, church knowledge"}
+{"cardId":"TR-REV-0222","previousDifficulty":"hard","hardness":4,"interest":6,"note":"Dry bones Ezekiel, sung in church"}
+{"cardId":"TR-PROD-0681","previousDifficulty":"easy","hardness":2,"interest":2,"note":"Pacific basic"}
+{"cardId":"TR-PROD-0682","previousDifficulty":"easy","hardness":3,"interest":2,"note":"Atlantic basic"}
+{"cardId":"TR-REV-0223","previousDifficulty":"hard","hardness":3,"interest":6,"note":"Paul and Silas famous Bible story"}
+{"cardId":"TR-PROD-0684","previousDifficulty":"easy","hardness":1,"interest":3,"note":"Pyramids Egypt"}
+{"cardId":"TR-PROD-0685","previousDifficulty":"easy","hardness":2,"interest":3,"note":"Taj Mahal India"}
+{"cardId":"TR-PROD-0686","previousDifficulty":"easy","hardness":5,"interest":4,"note":"Petra Jordan less known"}
+{"cardId":"TR-REV-0224","previousDifficulty":"expert","hardness":7,"interest":4,"note":"Huldah obscure; Josiah vs Hezekiah"}
+{"cardId":"TR-PROD-0688","previousDifficulty":"easy","hardness":2,"interest":3,"note":"Colosseum Rome"}
+{"cardId":"TR-PROD-0689","previousDifficulty":"easy","hardness":3,"interest":2,"note":"Ottawa Canada"}
+{"cardId":"TR-PROD-0690","previousDifficulty":"medium","hardness":5,"interest":5,"note":"Pretoria vs Cape Town; regional"}
+{"cardId":"TR-REV-0225","previousDifficulty":"hard","hardness":4,"interest":5,"note":"Armour of God, church staple"}
+{"cardId":"TR-REV-0226","previousDifficulty":"expert","hardness":5,"interest":5,"note":"Hosea and Gomer known to churchgoers"}
+{"cardId":"TR-REV-0227","previousDifficulty":"hard","hardness":2,"interest":5,"note":"Jonah story famous"}
+{"cardId":"TR-PROD-0694","previousDifficulty":"medium","hardness":6,"interest":5,"note":"Dar es Salaam tempting"}
+{"cardId":"TR-PROD-0695","previousDifficulty":"medium","hardness":3,"interest":3,"note":"Accra Ghana"}
+{"cardId":"TR-REV-0228","previousDifficulty":"expert","hardness":5,"interest":4,"note":"Purim for Esther; moderately known"}
+{"cardId":"TR-REV-0229","previousDifficulty":"medium","hardness":4,"interest":3,"note":"Budapest likely guessed"}
+{"cardId":"TR-PROD-0698","previousDifficulty":"medium","hardness":4,"interest":3,"note":"Sydney lure; Canberra known"}
+{"cardId":"TR-PROD-0699","previousDifficulty":"medium","hardness":5,"interest":3,"note":"Rio and Sao Paulo lure"}
+{"cardId":"TR-PROD-0700","previousDifficulty":"medium","hardness":5,"interest":3,"note":"Auckland lure"}
+{"cardId":"TR-PROD-0701","previousDifficulty":"medium","hardness":2,"interest":2,"note":"Famous capital"}
+{"cardId":"TR-PROD-0702","previousDifficulty":"medium","hardness":2,"interest":3,"note":"Well-known capital"}
+{"cardId":"TR-PROD-0703","previousDifficulty":"medium","hardness":3,"interest":3,"note":"Korea vs Japan easy enough"}
+{"cardId":"TR-PROD-0704","previousDifficulty":"medium","hardness":4,"interest":3,"note":"Mediterranean fairly guessable"}
+{"cardId":"TR-PROD-0705","previousDifficulty":"medium","hardness":3,"interest":3,"note":"Panama Canal well known"}
+{"cardId":"TR-PROD-0706","previousDifficulty":"medium","hardness":6,"interest":2,"note":"Urals less known"}
+{"cardId":"TR-PROD-0707","previousDifficulty":"medium","hardness":3,"interest":2,"note":"School geography"}
+{"cardId":"TR-PROD-0708","previousDifficulty":"medium","hardness":4,"interest":3,"note":"Gibraltar known by name"}
+{"cardId":"TR-PROD-0709","previousDifficulty":"medium","hardness":3,"interest":4,"note":"Machu Picchu famous"}
+{"cardId":"TR-PROD-0710","previousDifficulty":"medium","hardness":4,"interest":3,"note":"Angkor Wat known"}
+{"cardId":"TR-PROD-0711","previousDifficulty":"medium","hardness":2,"interest":5,"note":"Timbuktu common phrase"}
+{"cardId":"TR-PROD-0712","previousDifficulty":"medium","hardness":4,"interest":3,"note":"Ethiopia obvious guess"}
+{"cardId":"TR-PROD-0713","previousDifficulty":"medium","hardness":1,"interest":2,"note":"Trivially easy"}
+{"cardId":"TR-REV-0230","previousDifficulty":"hard","hardness":2,"interest":2,"note":"Spain obvious"}
+{"cardId":"TR-REV-0231","previousDifficulty":"expert","hardness":5,"interest":2,"note":"Bosporus unfamiliar"}
+{"cardId":"TR-REV-0232","previousDifficulty":"hard","hardness":3,"interest":2,"note":"Japan obvious"}
+{"cardId":"TR-REV-0233","previousDifficulty":"expert","hardness":4,"interest":2,"note":"Alaska link needed"}
+{"cardId":"TR-REV-0234","previousDifficulty":"hard","hardness":3,"interest":2,"note":"Istanbul known"}
+{"cardId":"TR-PROD-0719","previousDifficulty":"hard","hardness":4,"interest":2,"note":"Ulaanbaatar known by Mongolia"}
+{"cardId":"TR-PROD-0720","previousDifficulty":"hard","hardness":7,"interest":2,"note":"Central Asian capitals obscure"}
+{"cardId":"TR-PROD-0721","previousDifficulty":"hard","hardness":6,"interest":2,"note":"Georgia confusable with US"}
+{"cardId":"TR-PROD-0722","previousDifficulty":"hard","hardness":7,"interest":2,"note":"Slovenia vs Slovakia close"}
+{"cardId":"TR-PROD-0723","previousDifficulty":"hard","hardness":8,"interest":2,"note":"Technical term"}
+{"cardId":"TR-PROD-0724","previousDifficulty":"hard","hardness":7,"interest":2,"note":"Niche latitude"}
+{"cardId":"TR-PROD-0725","previousDifficulty":"hard","hardness":7,"interest":2,"note":"Caspian boundary obscure"}
+{"cardId":"TR-PROD-0726","previousDifficulty":"easy","hardness":1,"interest":3,"note":"Everyone knows Mandela"}
+{"cardId":"TR-PROD-0727","previousDifficulty":"easy","hardness":4,"interest":4,"note":"AU HQ Addis"}
+{"cardId":"TR-PROD-0728","previousDifficulty":"easy","hardness":3,"interest":6,"note":"Neighbouring Mozambique history"}
+{"cardId":"TR-PROD-0729","previousDifficulty":"easy","hardness":2,"interest":4,"note":"Nkrumah famous"}
+{"cardId":"TR-PROD-0730","previousDifficulty":"easy","hardness":3,"interest":4,"note":"Nyerere known"}
+{"cardId":"TR-PROD-0731","previousDifficulty":"easy","hardness":3,"interest":4,"note":"Kenyatta known"}
+{"cardId":"TR-PROD-0732","previousDifficulty":"easy","hardness":3,"interest":4,"note":"Recent news"}
+{"cardId":"TR-PROD-0733","previousDifficulty":"easy","hardness":3,"interest":4,"note":"Namibia independence taught"}
+{"cardId":"TR-PROD-0734","previousDifficulty":"medium","hardness":6,"interest":5,"note":"Gold pilgrimage story"}
+{"cardId":"TR-REV-0235","previousDifficulty":"expert","hardness":7,"interest":3,"note":"Two coasts obscure"}
+{"cardId":"TR-REV-0236","previousDifficulty":"hard","hardness":5,"interest":3,"note":"Dubrovnik moderately known"}
+{"cardId":"TR-PROD-0737","previousDifficulty":"easy","hardness":2,"interest":3,"note":"Apartheid obvious"}
+{"cardId":"TR-PROD-0738","previousDifficulty":"medium","hardness":5,"interest":3,"note":"Mansa Musa links Mali"}
+{"cardId":"TR-PROD-0739","previousDifficulty":"easy","hardness":6,"interest":3,"note":"Colonial name obscure"}
+{"cardId":"TR-PROD-0740","previousDifficulty":"easy","hardness":4,"interest":4,"note":"Lumumba known"}
+{"cardId":"TR-PROD-0741","previousDifficulty":"easy","hardness":3,"interest":4,"note":"OAU taught"}
+{"cardId":"TR-PROD-0742","previousDifficulty":"easy","hardness":3,"interest":4,"note":"Mandela book known"}
+{"cardId":"TR-PROD-0743","previousDifficulty":"easy","hardness":3,"interest":4,"note":"Obvious from name"}
+{"cardId":"TR-REV-0237","previousDifficulty":"expert","hardness":5,"interest":2,"note":"Atacama Chile guessable"}
+{"cardId":"TR-PROD-0745","previousDifficulty":"medium","hardness":7,"interest":4,"note":"Ethiopia distractor misleads"}
+{"cardId":"TR-REV-0238","previousDifficulty":"hard","hardness":4,"interest":2,"note":"Belgium guessable"}
+{"cardId":"TR-REV-0239","previousDifficulty":"expert","hardness":6,"interest":2,"note":"Samarkand niche"}
+{"cardId":"TR-REV-0240","previousDifficulty":"hard","hardness":4,"interest":3,"note":"Sri Lanka guessable"}
+{"cardId":"TR-REV-0241","previousDifficulty":"medium","hardness":2,"interest":3,"note":"Simple sums"}
+{"cardId":"TR-PROD-0750","previousDifficulty":"medium","hardness":4,"interest":5,"note":"De Klerk known"}
+{"cardId":"TR-REV-0242","previousDifficulty":"hard","hardness":6,"interest":3,"note":"Margin on price trips people"}
+{"cardId":"TR-REV-0243","previousDifficulty":"expert","hardness":4,"interest":2,"note":"Basic accounting"}
+{"cardId":"TR-REV-0244","previousDifficulty":"hard","hardness":5,"interest":2,"note":"Accounting term"}
+{"cardId":"TR-REV-0245","previousDifficulty":"expert","hardness":3,"interest":3,"note":"Simple division"}
+{"cardId":"TR-PROD-0755","previousDifficulty":"medium","hardness":8,"interest":2,"note":"Obscure colonial name"}
+{"cardId":"TR-PROD-0756","previousDifficulty":"medium","hardness":7,"interest":3,"note":"Somalia history niche"}
+{"cardId":"TR-PROD-0757","previousDifficulty":"medium","hardness":7,"interest":3,"note":"Sundiata less known"}
+{"cardId":"TR-PROD-0758","previousDifficulty":"medium","hardness":2,"interest":2,"note":"Timbuktu obvious"}
+{"cardId":"TR-REV-0246","previousDifficulty":"hard","hardness":4,"interest":2,"note":"Accounting term"}
+{"cardId":"TR-REV-0247","previousDifficulty":"expert","hardness":4,"interest":2,"note":"FIFO known to many"}
+{"cardId":"TR-PROD-0761","previousDifficulty":"medium","hardness":5,"interest":4,"note":"Tanganyika vs neighbours"}
+{"cardId":"TR-REV-0248","previousDifficulty":"hard","hardness":1,"interest":4,"note":"Inflation everyday reality"}
+{"cardId":"TR-PROD-0763","previousDifficulty":"medium","hardness":2,"interest":2,"note":"Gold obvious"}
+{"cardId":"TR-PROD-0764","previousDifficulty":"hard","hardness":5,"interest":3,"note":"Ibn Battuta known"}
+{"cardId":"TR-PROD-0765","previousDifficulty":"hard","hardness":3,"interest":2,"note":"Cairo obvious"}
+{"cardId":"TR-PROD-0766","previousDifficulty":"hard","hardness":7,"interest":2,"note":"Sahel empires obscure"}
+{"cardId":"TR-PROD-0767","previousDifficulty":"hard","hardness":6,"interest":3,"note":"Aksum taught somewhat"}
+{"cardId":"TR-REV-0249","previousDifficulty":"expert","hardness":4,"interest":2,"note":"Economics term"}
+{"cardId":"TR-REV-0250","previousDifficulty":"hard","hardness":4,"interest":2,"note":"Business term"}
+{"cardId":"TR-REV-0251","previousDifficulty":"expert","hardness":3,"interest":4,"note":"Cash flow relatable"}
+{"cardId":"TR-REV-0252","previousDifficulty":"medium","hardness":4,"interest":4,"note":"Counting puzzle"}
+{"cardId":"TR-REV-0253","previousDifficulty":"hard","hardness":2,"interest":3,"note":"Easy clock"}
+{"cardId":"TR-REV-0254","previousDifficulty":"expert","hardness":5,"interest":4,"note":"Venn puzzle"}
+{"cardId":"TR-REV-0255","previousDifficulty":"hard","hardness":4,"interest":3,"note":"Syllogism"}
+{"cardId":"TR-REV-0256","previousDifficulty":"expert","hardness":4,"interest":3,"note":"Powers of two"}
+{"cardId":"TR-REV-0257","previousDifficulty":"hard","hardness":3,"interest":4,"note":"Pattern spotted easily"}
+{"cardId":"TR-REV-0258","previousDifficulty":"expert","hardness":8,"interest":5,"note":"Counterintuitive probability, debate"}
+{"cardId":"TR-REV-0259","previousDifficulty":"hard","hardness":5,"interest":4,"note":"Counting trick"}
+{"cardId":"TR-REV-0260","previousDifficulty":"expert","hardness":5,"interest":4,"note":"Counting puzzle"}
+{"cardId":"TR-REV-0261","previousDifficulty":"hard","hardness":4,"interest":5,"note":"Discount trap, shopping"}
+{"cardId":"TR-REV-0262","previousDifficulty":"expert","hardness":6,"interest":3,"note":"Latin term"}
+{"cardId":"TR-REV-0263","previousDifficulty":"hard","hardness":4,"interest":3,"note":"Dice known"}
+{"cardId":"TR-PROD-0783","previousDifficulty":"easy","hardness":2,"interest":2,"note":"Simple word"}
+{"cardId":"TR-PROD-0784","previousDifficulty":"easy","hardness":2,"interest":2,"note":"Simple word"}
+{"cardId":"TR-REV-0264","previousDifficulty":"expert","hardness":6,"interest":6,"note":"Monty Hall debate"}
+{"cardId":"TR-REV-0265","previousDifficulty":"hard","hardness":5,"interest":3,"note":"Psych term"}
+{"cardId":"TR-REV-0266","previousDifficulty":"expert","hardness":6,"interest":3,"note":"Probability calc"}
+{"cardId":"TR-REV-0267","previousDifficulty":"hard","hardness":4,"interest":3,"note":"Speed calc"}
+{"cardId":"TR-REV-0268","previousDifficulty":"expert","hardness":5,"interest":2,"note":"Logic term"}
+{"cardId":"TR-PROD-0790","previousDifficulty":"medium","hardness":3,"interest":2,"note":"Simple word"}
+{"cardId":"TR-PROD-0791","previousDifficulty":"medium","hardness":5,"interest":2,"note":"Unfamiliar word"}
+{"cardId":"TR-PROD-0792","previousDifficulty":"medium","hardness":2,"interest":1,"note":"Obvious"}
+{"cardId":"TR-PROD-0793","previousDifficulty":"medium","hardness":3,"interest":2,"note":"Guessable"}
+{"cardId":"TR-PROD-0794","previousDifficulty":"medium","hardness":3,"interest":2,"note":"Obvious"}
+{"cardId":"TR-PROD-0795","previousDifficulty":"medium","hardness":2,"interest":2,"note":"Obvious"}
+{"cardId":"TR-PROD-0796","previousDifficulty":"medium","hardness":4,"interest":4,"note":"RSVP trivia"}
+{"cardId":"TR-PROD-0797","previousDifficulty":"medium","hardness":2,"interest":1,"note":"Obvious"}
+{"cardId":"TR-REV-0269","previousDifficulty":"hard","hardness":3,"interest":2,"note":"Basic logic"}
+{"cardId":"TR-PROD-0799","previousDifficulty":"hard","hardness":4,"interest":2,"note":"Known term"}
+{"cardId":"TR-PROD-0800","previousDifficulty":"hard","hardness":4,"interest":3,"note":"Guessable term"}

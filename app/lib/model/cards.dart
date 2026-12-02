@@ -12,6 +12,16 @@ enum Difficulty {
 
   static Difficulty parse(String s) => Difficulty.values.byName(s);
 
+  /// The band a Trivia hardness rating (1–10) falls in. Bands drive the
+  /// setup filter and the per-team difficulty mix.
+  static Difficulty fromHardness(int h) => h <= 3
+      ? easy
+      : h <= 5
+      ? medium
+      : h <= 7
+      ? hard
+      : expert;
+
   String get label => '${name[0].toUpperCase()}${name.substring(1)}';
 }
 
@@ -45,7 +55,7 @@ class TriviaCard {
     this.answer,
     this.distractors,
     this.explanation,
-    this.difficulty,
+    this.hardness,
     this.category,
   );
   final String id;
@@ -53,8 +63,13 @@ class TriviaCard {
   final String answer;
   final List<String> distractors;
   final String explanation;
-  final Difficulty difficulty;
+
+  /// 1 (nearly everyone gets it) to 10 (a guess), rated for an average
+  /// Zimbabwean adult with the four options in front of them.
+  final int hardness;
   final String category;
+
+  Difficulty get difficulty => Difficulty.fromHardness(hardness);
 
   /// Option 0 is always the correct answer; display order is shuffled per question.
   List<String> get options => [answer, ...distractors];
@@ -142,7 +157,7 @@ class ContentLibrary {
             r['a'],
             (r['x'] as List).cast<String>(),
             r['e'],
-            Difficulty.parse(r['d']),
+            r['h'] as int,
             r['c'],
           ),
       ],

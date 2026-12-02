@@ -84,7 +84,7 @@ class TriviaPlayScreen extends StatelessWidget {
                         const SizedBox(width: 6),
                         Flexible(
                           child: Pill(
-                            text: q.difficulty.label,
+                            text: 'Hardness ${q.hardness}/10',
                             bg: pal.soft,
                             fg: pal.accent,
                             height: 32,

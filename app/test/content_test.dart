@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:game_night/model/cards.dart';
 
 import 'helpers.dart';
 
@@ -97,6 +98,29 @@ void main() {
     }
     for (final c in lib.charades.values) {
       expect(c.prompt, isNotEmpty);
+    }
+  });
+
+  test('Trivia hardness is 1–10 and every band has questions', () {
+    expect(
+      [for (var h = 1; h <= 10; h++) Difficulty.fromHardness(h).name],
+      [
+        ...List.filled(3, 'easy'),
+        ...List.filled(2, 'medium'),
+        ...List.filled(2, 'hard'),
+        ...List.filled(3, 'expert'),
+      ],
+    );
+    final cards = realLibrary().trivia.values;
+    for (final c in cards) {
+      expect(c.hardness, inInclusiveRange(1, 10), reason: c.id);
+    }
+    for (final d in Difficulty.values) {
+      expect(
+        cards.where((c) => c.difficulty == d).length,
+        greaterThanOrEqualTo(50),
+        reason: '$d needs enough questions for a full game',
+      );
     }
   });
 }
