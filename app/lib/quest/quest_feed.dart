@@ -75,7 +75,12 @@ class QuestFeed extends ChangeNotifier {
 
   void _refresh({bool notify = true}) {
     final next = jsonEncode(
-      questSnapshot(session: controller.session, lobbyGame: _lobbyGame),
+      questSnapshot(
+        session: controller.session,
+        lobbyGame: _lobbyGame,
+        library: controller.library,
+        remainingMs: controller.remainingMs(),
+      ),
     );
     if (next == _state) return;
     _state = next;

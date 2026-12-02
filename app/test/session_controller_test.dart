@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -233,51 +234,18 @@ void main() {
       },
     );
 
-    test(
-      'skip card: once per turn, only before ticking, clock keeps running, card not reused',
-      () {
-        final h = Harness()..start(GameKind.sprint);
-        final c = h.controller..startTurn();
-        final first = h.s.turn!.cardId;
-        h.clock.advance(const Duration(seconds: 5));
-        expect(c.canSkipSprintCard, isTrue);
-        c.skipSprintCard();
-        expect(h.s.turn!.cardId, isNot(first));
-        expect(c.remainingMs(), 25000, reason: 'no time refunded');
-        expect(c.canSkipSprintCard, isFalse, reason: 'one skip per turn');
-        final second = h.s.turn!.cardId;
-        c.skipSprintCard();
-        expect(h.s.turn!.cardId, second);
-        expect(h.store.loadDeck(GameKind.sprint), contains(first));
-        expect(
-          h.store.loadDeck(GameKind.sprint).toSet().length,
-          h.store.loadDeck(GameKind.sprint).length,
-        );
-        expect(h.s.used, contains(first));
-      },
-    );
-
-    test(
-      'skip card is not allowed after a term is ticked (no banking easy terms)',
-      () {
-        final h = Harness()..start(GameKind.sprint);
-        final c = h.controller..startTurn();
-        c.toggleTerm(0);
-        expect(c.canSkipSprintCard, isFalse);
-        final card = h.s.turn!.cardId;
-        c.skipSprintCard();
-        expect(h.s.turn!.cardId, card);
-        c.finishTurn();
-        expect(h.s.scores[0], 1);
-      },
-    );
-
-    test('skip count survives a refresh', () {
+    test('a game saved by an older version with a skip count still loads', () {
       final h = Harness()..start(GameKind.sprint);
       h.controller
         ..startTurn()
-        ..skipSprintCard();
-      expect(h.reload().canSkipSprintCard, isFalse);
+        ..toggleTerm(1);
+      final j = jsonDecode(h.store.raw!) as Map<String, dynamic>;
+      (j['turn'] as Map<String, dynamic>)['sk'] =
+          1; // old "cards skipped" field
+      h.store.raw = jsonEncode(j);
+      final restored = h.reload();
+      expect(restored.session!.turn!.marked, {1});
+      expect(restored.turnScore, 1);
     });
 
     test('preassembled cards are used as-is (2 easy, 2 medium, 1 hard)', () {
@@ -743,7 +711,8 @@ void main() {
       final r = h.reload();
       expect(r.session!.turn!.optionOrder, h.s.turn!.optionOrder);
       expect(r.session!.turn!.selected, 2);
-      expect(r.remainingMs(), 15000);
+      // 5 s gone from the question timer, none added by the refresh.
+      expect(r.remainingMs(), h.s.config.effectiveSeconds * 1000 - 5000);
     });
 
     test(

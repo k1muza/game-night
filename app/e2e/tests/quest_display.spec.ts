@@ -109,6 +109,47 @@ test.describe('browser display (HTTP long-poll)', () => {
     await expect(page.locator('#chips .chip .sc').first()).toHaveText('5');
   });
 
+  test('shows the live Trivia question beside the map, and the answer only once revealed', async ({ page }) => {
+    const options = ['Consent', 'Authority', 'License', 'Liberty'];
+    const question = { number: 2, of: 5, category: 'Words', difficulty: 'Easy',
+      question: 'What is freely given permission to take part in an activity called?', options };
+    const trivia = (t: Record<string, unknown>) => game({ map: 'trivia', game: 'Trivia Challenge', trivia: { ...question, ...t } });
+    const opts = page.locator('#quiz .qz-opt');
+
+    publish({ rev: 1, state: trivia({ selected: null, revealed: false, remainingMs: 18000, totalMs: 20000, paused: false }) });
+    await page.goto(url);
+    await expect(page.locator('#quiz')).toBeVisible();
+    await expect(page.locator('body')).toHaveClass(/quiz/);
+    await expect(page.locator('#quiz .qz-q')).toHaveText(question.question);
+    await expect(page.locator('#quiz .qz-num')).toHaveText('Question 2 of 5');
+    await expect(page.locator('#quiz .qz-team')).toHaveText('Lions answering');
+    await expect(opts.locator('.qz-text')).toHaveText(options);
+    await expect(opts.locator('.qz-mark b')).toHaveText(['A', 'B', 'C', 'D']);
+    await expect(page.locator('#quiz .qz-secs')).toHaveText(/^1[78]s$/);
+    await expect(page.locator('#quiz .qz-opt.correct')).toHaveCount(0);
+    // The map sits to the left of the panel, not under it.
+    const map = (await page.locator('#stage').boundingBox())!, panel = (await page.locator('#quiz').boundingBox())!;
+    expect(map.x + map.width).toBeLessThanOrEqual(panel.x);
+
+    publish({ rev: 2, state: trivia({ selected: 2, revealed: false, remainingMs: 9000, totalMs: 20000, paused: false }) });
+    await expect(opts.nth(2)).toHaveClass(/selected/);
+    await expect(page.locator('#quiz .qz-result')).toBeEmpty();
+
+    publish({ rev: 3, state: trivia({ selected: null, revealed: true, correct: 0, picked: 2, outcome: 'wrong',
+      explanation: 'Consent means agreeing freely.' }) });
+    await expect(opts.nth(0)).toHaveClass(/correct/);
+    await expect(opts.nth(2)).toHaveClass(/wrong/);
+    await expect(opts.nth(1)).toHaveClass(/other/);
+    await expect(page.locator('#quiz .qz-result')).toHaveText('Not quite');
+    await expect(page.locator('#quiz .qz-explain')).toHaveText('Consent means agreeing freely.');
+    await expect(page.locator('#quiz .qz-clock')).toBeHidden();
+
+    // The turn ends: the question goes and the map takes the whole screen again.
+    publish({ rev: 4, state: game({ map: 'trivia', game: 'Trivia Challenge', phase: 'turnResults', lastTurn: { team: 't0', points: 1 } }) });
+    await expect(page.locator('#quiz')).toBeHidden();
+    await expect(page.locator('body')).not.toHaveClass(/quiz/);
+  });
+
   test('shows reconnecting while the phone is unreachable, then catches up', async ({ page }) => {
     publish({ rev: 1, state: game() });
     await page.goto(url);
@@ -125,6 +166,14 @@ test.describe('browser display (HTTP long-poll)', () => {
     failing = false;
     await expect(page.locator('#conn')).toBeHidden({ timeout: 10_000 });
     await expect(status(page)).toHaveText('Now playing: Eagles');
+  });
+
+  test('never puts a video on the TV page (it made TVs flicker)', async ({ page }) => {
+    publish({ rev: 1, state: game() });
+    await page.goto(url);
+    await expect(status(page)).toHaveText('Now playing: Lions');
+    await page.waitForTimeout(500);
+    await expect(page.locator('video')).toHaveCount(0);
   });
 
   test('shows the ended screen when the host turns the display off', async ({ page }) => {

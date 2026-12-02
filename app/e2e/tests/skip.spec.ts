@@ -1,15 +1,17 @@
 import { expect, test } from '@playwright/test';
 import { boot, btn, startGame, startTurn } from './helpers';
 test.use({ viewport: { width: 390, height: 844 } });
-test('Sprint: skip card once per turn, before ticking', async ({ page }) => {
+test('Sprint: no Skip card; Done ends the turn and scores the ticked terms', async ({ page }) => {
   await boot(page);
   await startGame(page, /30-Second Sprint/);
   await startTurn(page);
-  const firstTerm = await page.getByRole('switch').first().getAttribute('aria-label');
-  await page.screenshot({ path: 'shots/390x844/06b-sprint-skip.png' });
-  await btn(page, /^Skip this card/).click();
-  await expect(page.getByRole('switch').first()).not.toHaveAttribute('aria-label', firstTerm!);
-  await expect(btn(page, /^Skip this card/)).toHaveCount(0);
+  await expect(btn(page, /Skip/)).toHaveCount(0);
+  await page.getByRole('switch').first().click();
+  await page.screenshot({ path: 'shots/390x844/06b-sprint-done.png' });
+  await btn(page, /^Done/).click();
+  await expect(btn(page, /^Done/)).toHaveCount(0);
+  await expect(page.getByText('1 / 5 terms').first()).toBeVisible({ timeout: 10_000 });
+  await expect(page.getByText('Team A take the lead!').first()).toBeVisible();
 });
 
 test('full screen: toggle on Home, restored by Start after the browser exits it', async ({ page }) => {

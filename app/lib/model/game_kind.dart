@@ -20,7 +20,12 @@ enum GameKind {
     tagline: 'Four options. One answer. Argue fast.',
     defaultSeconds: 30,
     timerOptions: [20, 30, 40],
-    difficulties: [Difficulty.easy, Difficulty.medium, Difficulty.hard, Difficulty.expert],
+    difficulties: [
+      Difficulty.easy,
+      Difficulty.medium,
+      Difficulty.hard,
+      Difficulty.expert,
+    ],
   ),
   forbidden(
     title: 'Tabuu',
@@ -52,5 +57,4 @@ enum GameKind {
 
   /// Trivia's timer runs per question; other games run per turn.
   bool get perQuestionTimer => this == GameKind.trivia;
-
 }

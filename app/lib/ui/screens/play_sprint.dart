@@ -96,38 +96,34 @@ class SprintPlayScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 14),
                   _Progress(got: t.marked.length, warn: warn),
+                  const SizedBox(height: 6),
+                  Text(
+                    warn
+                        ? 'Last 5 seconds!'
+                        : 'Tap a term when your team says it · tap again to undo',
+                    textAlign: TextAlign.center,
+                    style: Gn.uiStyle(
+                      13,
+                      color: warn ? Gn.warning : Gn.text3,
+                      weight: FontWeight.w700,
+                    ),
+                  ),
                   const SizedBox(height: 8),
-                  // Skip sits below the progress strip, away from the term rows, and
-                  // disappears once used or once a term is ticked.
-                  SizedBox(
+                  // Done ends the turn now and scores the ticked terms. It sits
+                  // below the progress strip, away from the term rows.
+                  GnButton(
+                    label: 'Done',
+                    semanticLabel:
+                        'Done. End this turn now and score '
+                        '${t.marked.length} of 5.',
+                    icon: Icons.check_rounded,
+                    outline: true,
+                    foreground: Gn.text1,
                     height: 44,
-                    child: c.canSkipSprintCard
-                        ? GnButton(
-                            label: 'Skip this card (once per turn)',
-                            semanticLabel:
-                                'Skip this card for a new one. Once per turn.',
-                            icon: Icons.keyboard_double_arrow_right_rounded,
-                            outline: true,
-                            foreground: Gn.text2,
-                            height: 39,
-                            fontSize: 17,
-                            onPressed: () => c.skipSprintCard(
-                              expectedCardInstanceId: t.cardInstanceId,
-                            ),
-                          )
-                        : Center(
-                            child: Text(
-                              warn
-                                  ? 'Last 5 seconds!'
-                                  : 'Tap a term when your team says it · tap again to undo',
-                              textAlign: TextAlign.center,
-                              style: Gn.uiStyle(
-                                13,
-                                color: warn ? Gn.warning : Gn.text3,
-                                weight: FontWeight.w700,
-                              ),
-                            ),
-                          ),
+                    fontSize: 18,
+                    onPressed: !t.paused && t.deadlineMs != null && rem > 0
+                        ? () => c.finishTurn(expectedTurnId: t.turnId)
+                        : null,
                   ),
                 ],
               ),

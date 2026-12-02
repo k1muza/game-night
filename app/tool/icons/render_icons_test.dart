@@ -9,7 +9,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:game_night/theme/tokens.dart';
 import 'package:game_night/ui/widgets/glyphs.dart';
 
-Future<void> _render(String path, int size, {required bool maskable, bool sparkOnly = false}) async {
+Future<void> _render(
+  String path,
+  int size, {
+  required bool maskable,
+  bool sparkOnly = false,
+}) async {
   final recorder = ui.PictureRecorder();
   final canvas = Canvas(recorder);
   final s = size.toDouble();
@@ -17,11 +22,26 @@ Future<void> _render(String path, int size, {required bool maskable, bool sparkO
   if (maskable) {
     canvas.drawRect(Rect.fromLTWH(0, 0, s, s), bg);
   } else {
-    canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(0, 0, s, s), Radius.circular(s * 0.22)), bg);
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromLTWH(0, 0, s, s),
+        Radius.circular(s * 0.22),
+      ),
+      bg,
+    );
   }
   if (sparkOnly) {
-    canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(0, 0, s, s), Radius.circular(s * 0.22)), Paint()..color = Gn.spark);
-    canvas.drawPath(sparkPath(Rect.fromLTWH(s * 0.18, s * 0.18, s * 0.64, s * 0.64)), Paint()..color = Gn.ink);
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromLTWH(0, 0, s, s),
+        Radius.circular(s * 0.22),
+      ),
+      Paint()..color = Gn.spark,
+    );
+    canvas.drawPath(
+      sparkPath(Rect.fromLTWH(s * 0.18, s * 0.18, s * 0.64, s * 0.64)),
+      Paint()..color = Gn.ink,
+    );
   } else {
     // Maskable icons keep the mark inside the 80% safe zone.
     final inset = maskable ? s * 0.2 : s * 0.1;

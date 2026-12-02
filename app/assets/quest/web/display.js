@@ -59,15 +59,43 @@
     }
   };
 
+  // ------------------------------------------------------------ keep awake
+  // TVs start their screensaver or ambient mode when nothing seems to play.
+  // Where the browser allows it (secure contexts only, e.g. the HTTPS Cast
+  // receiver), hold a Screen Wake Lock while a game is shown.
+  //
+  // Deliberately NOT done: a hidden looping video as a fallback for the
+  // plain-HTTP page. Tried; on TVs the video's hardware layer under the map
+  // made the whole screen flicker.
+  var awake = { lock: null, on: false };
+  function stayAwake(on) {
+    awake.on = on;
+    if (on && navigator.wakeLock && window.isSecureContext && !awake.lock) {
+      navigator.wakeLock.request('screen').then(function (l) {
+        awake.lock = l;
+        l.addEventListener('release', function () { awake.lock = null; });
+      }, function () { /* not allowed here */ });
+    } else if (!on && awake.lock) {
+      awake.lock.release(); awake.lock = null;
+    }
+  }
+  function nudge() { if (awake.on) stayAwake(true); }
+  // A wake lock is dropped whenever the page is hidden; take it again.
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') nudge();
+  });
+
   var handlers = {
     state: function (s) {
       ended = false;
       latest = s;
+      stayAwake(true);
       render();
     },
     ended: function (text) {
       ended = true;
       latest = null;
+      stayAwake(false);
       $('conn').classList.add('hidden');
       showIdle(text);
     },
@@ -79,6 +107,7 @@
 
   // ------------------------------------------------------------ rendering
   function showIdle(text) {
+    hideQuiz();
     stage.classList.add('hidden');
     $('idle').classList.remove('hidden');
     $('idle').querySelector('.idle-text').textContent = text;
@@ -94,8 +123,9 @@
     if (loadingMap) return; // render() runs again when the map is ready
     $('idle').classList.add('hidden');
     stage.classList.remove('hidden');
+    if (s.status === 'lobby') { hideQuiz(); renderLobby(s); }
+    else { renderQuiz(s); renderGame(s); }
     resize();
-    if (s.status === 'lobby') renderLobby(s); else renderGame(s);
   }
 
   function get(url, ok, bad) {
@@ -238,6 +268,86 @@
     });
   }
 
+  // ------------------------------------------------------------ trivia
+  // While a Trivia question is live, the map moves left and the question and
+  // its four options show beside it, lettered and shaped as on the phone.
+  // The app sends which option is correct only after the answer is locked in
+  // (or time runs out), so the TV can never give it away.
+  var quizShapes = ['triangle', 'diamond', 'circle', 'square'];
+  var quizClock = { timer: null, until: 0, total: 0, paused: false, left: 0 };
+
+  function hideQuiz() {
+    document.body.classList.remove('quiz');
+    $('quiz').classList.add('hidden');
+    clearInterval(quizClock.timer); quizClock.timer = null;
+  }
+
+  function renderQuiz(s) {
+    var q = s.trivia;
+    if (!q || s.finished) { hideQuiz(); return; }
+    var box = $('quiz');
+    document.body.classList.add('quiz');
+    box.classList.remove('hidden');
+    box.classList.toggle('revealed', !!q.revealed);
+    box.querySelector('.qz-num').textContent = 'Question ' + q.number + ' of ' + q.of;
+    box.querySelector('.qz-meta').textContent = [q.category, q.difficulty].filter(Boolean).join(' · ');
+
+    var team = teamById(s, s.activeTeam), tm = box.querySelector('.qz-team');
+    tm.innerHTML = '';
+    if (team) {
+      var dot = document.createElement('i'); dot.style.background = team.color; tm.appendChild(dot);
+      tm.appendChild(document.createTextNode(team.name + (q.revealed ? '' : ' answering')));
+    }
+    box.querySelector('.qz-q').textContent = q.question;
+
+    var list = box.querySelector('.qz-opts');
+    list.innerHTML = '';
+    q.options.forEach(function (text, i) {
+      var li = document.createElement('li');
+      var state = q.revealed ? (i === q.correct ? 'correct' : i === q.picked ? 'wrong' : 'other')
+        : (i === q.selected ? 'selected' : '');
+      li.className = 'qz-opt' + (state ? ' ' + state : '');
+      var mark = document.createElement('span'); mark.className = 'qz-mark';
+      mark.appendChild(shapeSvg({ shape: quizShapes[i], color: '#fbf4e2' }));
+      var letter = document.createElement('b'); letter.textContent = 'ABCD'.charAt(i); mark.appendChild(letter);
+      li.appendChild(mark);
+      var tx = document.createElement('span'); tx.className = 'qz-text'; tx.textContent = text; li.appendChild(tx);
+      var tag = { selected: 'Selected', correct: 'Answer', wrong: 'Their pick' }[state];
+      if (tag) { var tg = document.createElement('span'); tg.className = 'qz-tag'; tg.textContent = tag; li.appendChild(tg); }
+      list.appendChild(li);
+    });
+
+    var res = box.querySelector('.qz-result');
+    res.className = 'qz-result' + (q.revealed ? ' ' + q.outcome : '');
+    res.textContent = !q.revealed ? '' : q.outcome === 'correct' ? 'Correct! +1' :
+      q.outcome === 'timeout' ? 'Time’s up' : 'Not quite';
+    box.querySelector('.qz-explain').textContent = q.revealed ? (q.explanation || '') : '';
+
+    // The clock: the phone sends what was left when the state was sent; the
+    // TV counts down from there until the next update re-syncs it.
+    clearInterval(quizClock.timer); quizClock.timer = null;
+    box.querySelector('.qz-clock').classList.toggle('hidden', !!q.revealed || !q.totalMs);
+    if (!q.revealed && q.totalMs) {
+      quizClock.total = q.totalMs;
+      quizClock.paused = !!q.paused;
+      quizClock.left = q.remainingMs || 0;
+      quizClock.until = Date.now() + quizClock.left;
+      tickQuiz();
+      if (!q.paused) quizClock.timer = setInterval(tickQuiz, 250);
+    }
+  }
+
+  function tickQuiz() {
+    var c = quizClock;
+    var left = c.paused ? c.left : Math.max(0, c.until - Date.now());
+    var box = $('quiz');
+    box.querySelector('.qz-bar b').style.width = (100 * left / c.total).toFixed(1) + '%';
+    var secs = box.querySelector('.qz-secs');
+    secs.textContent = c.paused ? 'Paused' : Math.ceil(left / 1000) + 's';
+    box.querySelector('.qz-clock').classList.toggle('low', !c.paused && left <= 5000);
+    if (!left && c.timer) { clearInterval(c.timer); c.timer = null; }
+  }
+
   // ------------------------------------------------------------ victory
   function showWin(s) {
     var winners = s.winners.map(function (id) { return teamById(s, id); }).filter(Boolean);
@@ -312,9 +422,16 @@
   }
 
   // ------------------------------------------------------------ layout
+  // --fw/--fh: the 16:9 frame that fits the screen. --u: 1% of its width,
+  // the unit every HUD size is in (display.css shrinks it for the smaller
+  // map shown beside a Trivia question).
   function resize() {
-    var w = stage.clientWidth || window.innerWidth;
-    document.documentElement.style.setProperty('--u', (w / 100) + 'px');
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var fw = Math.min(vw, vh * 16 / 9) || stage.clientWidth;
+    var root = document.documentElement.style;
+    root.setProperty('--fw', fw + 'px');
+    root.setProperty('--fh', (fw * 9 / 16) + 'px');
+    root.setProperty('--u', (fw / 100) + 'px');
   }
   window.addEventListener('resize', resize);
   resize();

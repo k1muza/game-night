@@ -13,7 +13,12 @@ import 'dart:io';
 
 Future<void> run(String exe, List<String> args) async {
   stdout.writeln('> $exe ${args.join(' ')}');
-  final p = await Process.start(exe, args, runInShell: true, mode: ProcessStartMode.inheritStdio);
+  final p = await Process.start(
+    exe,
+    args,
+    runInShell: true,
+    mode: ProcessStartMode.inheritStdio,
+  );
   final code = await p.exitCode;
   if (code != 0) exit(code);
 }
@@ -29,7 +34,14 @@ int fnv(List<int> bytes, int h) {
 
 Future<void> main(List<String> args) async {
   await run('dart', ['run', 'tool/build_content.dart']);
-  await run('flutter', ['build', 'web', '--release', '--no-web-resources-cdn', '--no-wasm-dry-run', ...args]);
+  await run('flutter', [
+    'build',
+    'web',
+    '--release',
+    '--no-web-resources-cdn',
+    '--no-wasm-dry-run',
+    ...args,
+  ]);
 
   final root = Directory('build/web');
   final files = <String>[];
@@ -38,7 +50,8 @@ Future<void> main(List<String> args) async {
     ..sort((a, b) => a.path.compareTo(b.path));
   for (final f in entries) {
     final rel = f.path.substring(root.path.length + 1).replaceAll('\\', '/');
-    final skip = rel == 'sw.js' ||
+    final skip =
+        rel == 'sw.js' ||
         rel == 'flutter_service_worker.js' ||
         rel.endsWith('.map') ||
         rel.endsWith('.symbols') ||
@@ -57,10 +70,22 @@ Future<void> main(List<String> args) async {
   }
   final version = hash.toRadixString(16).padLeft(8, '0');
   final template = File('web_sw/sw.template.js').readAsStringSync();
-  File('build/web/sw.js').writeAsStringSync(template
-      .replaceAll('__VERSION__', version)
-      .replaceAll('__PRECACHE__', const JsonEncoder.withIndent('  ').convert(['./', ...files])));
-  final bytes = entries.where((f) => files.contains(f.path.substring(root.path.length + 1).replaceAll('\\', '/')))
+  File('build/web/sw.js').writeAsStringSync(
+    template
+        .replaceAll('__VERSION__', version)
+        .replaceAll(
+          '__PRECACHE__',
+          const JsonEncoder.withIndent('  ').convert(['./', ...files]),
+        ),
+  );
+  final bytes = entries
+      .where(
+        (f) => files.contains(
+          f.path.substring(root.path.length + 1).replaceAll('\\', '/'),
+        ),
+      )
       .fold<int>(0, (a, f) => a + f.lengthSync());
-  stdout.writeln('sw.js: ${files.length} files precached (${(bytes / 1048576).toStringAsFixed(1)} MB), version $version');
+  stdout.writeln(
+    'sw.js: ${files.length} files precached (${(bytes / 1048576).toStringAsFixed(1)} MB), version $version',
+  );
 }

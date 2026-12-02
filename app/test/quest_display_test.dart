@@ -114,6 +114,58 @@ void main() {
       expect(snap['activeTeam'], isNull);
     });
 
+    test(
+      'Trivia: the live question is shown, the answer only once revealed',
+      () {
+        final h = Harness()..start(GameKind.trivia);
+        final c = h.controller;
+        Map<String, Object?>? trivia() =>
+            questSnapshot(
+                  session: h.s,
+                  library: c.library,
+                  remainingMs: c.remainingMs(),
+                )['trivia']
+                as Map<String, Object?>?;
+
+        expect(trivia(), isNull, reason: 'no question before the turn starts');
+        c.startTurn();
+        final t = h.s.turn!;
+        final q = c.library.trivia[t.cardId]!;
+        var snap = trivia()!;
+        expect(snap['question'], q.question);
+        expect(snap['number'], 1);
+        expect(snap['of'], t.slots.length);
+        expect(snap['options'], [for (final o in t.optionOrder) q.options[o]]);
+        expect(snap['revealed'], isFalse);
+        expect(snap['selected'], isNull);
+        expect(snap['totalMs'], h.s.config.effectiveSeconds * 1000);
+        expect(snap.keys, isNot(contains('correct')));
+        expect(snap.keys, isNot(contains('explanation')));
+        expect(
+          questSnapshot(session: h.s)['trivia'],
+          isNull,
+          reason: 'no question without the library',
+        );
+
+        final wrong = t.optionOrder.indexWhere((o) => o != 0);
+        c.selectOption(wrong);
+        expect(trivia()!['selected'], wrong);
+        expect(trivia()!.keys, isNot(contains('correct')));
+
+        c.lockAnswer();
+        snap = trivia()!;
+        expect(snap['revealed'], isTrue);
+        expect(snap['correct'], t.optionOrder.indexOf(0));
+        expect(snap['picked'], wrong);
+        expect(snap['outcome'], 'wrong');
+        expect(snap['explanation'], q.explanation);
+        expect(snap.keys, isNot(contains('remainingMs')));
+
+        c.finishTurn();
+        expect(trivia(), isNull, reason: 'the question leaves with the turn');
+      },
+    );
+
     group('markers move as points are won, not at the end of the turn', () {
       List<int> scores(Harness h) => [
         for (final t in questSnapshot(session: h.s)['teams'] as List)
@@ -179,26 +231,29 @@ void main() {
         expect(scores(h), [1, 0]);
       });
 
-      test('referee review: the pending result shows, corrections included', () {
-        final h = Harness()..start(GameKind.sprint, mode: PlayMode.referee);
-        final c = h.controller..setRefereeConnectionReady(true);
-        c.startTurn();
-        // In referee mode the referee phone rules on each term.
-        final card = h.s.turn!.cardInstanceId!;
-        c.setSprintTerm(0, card, correct: true);
-        c.setSprintTerm(1, card, correct: true);
-        expect(scores(h), [2, 0]);
-        c.setSprintTerm(1, card, correct: false);
-        expect(scores(h), [1, 0]);
-        c.setSprintTerm(1, card, correct: true);
-        c.finishTurn();
-        expect(h.s.phase, Phase.turnReview);
-        expect(scores(h), [2, 0]);
-        c.reviewSprintTerm(1, Outcome.disqualified);
-        expect(scores(h), [1, 0]);
-        c.confirmReview();
-        expect(scores(h), [1, 0]);
-      });
+      test(
+        'referee review: the pending result shows, corrections included',
+        () {
+          final h = Harness()..start(GameKind.sprint, mode: PlayMode.referee);
+          final c = h.controller..setRefereeConnectionReady(true);
+          c.startTurn();
+          // In referee mode the referee phone rules on each term.
+          final card = h.s.turn!.cardInstanceId!;
+          c.setSprintTerm(0, card, correct: true);
+          c.setSprintTerm(1, card, correct: true);
+          expect(scores(h), [2, 0]);
+          c.setSprintTerm(1, card, correct: false);
+          expect(scores(h), [1, 0]);
+          c.setSprintTerm(1, card, correct: true);
+          c.finishTurn();
+          expect(h.s.phase, Phase.turnReview);
+          expect(scores(h), [2, 0]);
+          c.reviewSprintTerm(1, Outcome.disqualified);
+          expect(scores(h), [1, 0]);
+          c.confirmReview();
+          expect(scores(h), [1, 0]);
+        },
+      );
     });
   });
 

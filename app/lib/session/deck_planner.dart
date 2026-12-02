@@ -38,6 +38,7 @@ class DeckPlanner {
         }
         return stratified(buckets, mixedWeights[game]!);
       }
+
       return [...balance(unseen), ...balance(displayed)];
     }
     return [...unseen, ...displayed];

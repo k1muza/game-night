@@ -43,7 +43,12 @@ abstract final class Gn {
   static const ui = 'Inter';
 
   // Radius
-  static const rXs = 8.0, rSm = 12.0, rMd = 16.0, rLg = 20.0, rXl = 24.0, r2xl = 32.0;
+  static const rXs = 8.0,
+      rSm = 12.0,
+      rMd = 16.0,
+      rLg = 20.0,
+      rXl = 24.0,
+      r2xl = 32.0;
 
   // Touch
   static const touchMin = 48.0;
@@ -59,22 +64,41 @@ abstract final class Gn {
   static const springCurve = Cubic(.34, 1.56, .64, 1);
   static const easeOut = Cubic(.2, .8, .2, 1);
 
-  static TextStyle displayStyle(double size, {Color color = text1, double height = 1.05, double spacing = -0.02}) =>
-      TextStyle(
-        fontFamily: display,
-        fontFamilyFallback: const [ui],
-        fontWeight: FontWeight.w800,
-        fontSize: size,
-        height: height,
-        letterSpacing: size * spacing,
-        color: color,
-      );
+  static TextStyle displayStyle(
+    double size, {
+    Color color = text1,
+    double height = 1.05,
+    double spacing = -0.02,
+  }) => TextStyle(
+    fontFamily: display,
+    fontFamilyFallback: const [ui],
+    fontWeight: FontWeight.w800,
+    fontSize: size,
+    height: height,
+    letterSpacing: size * spacing,
+    color: color,
+  );
 
-  static TextStyle uiStyle(double size, {Color color = text1, FontWeight weight = FontWeight.w600, double? height}) =>
-      TextStyle(fontFamily: ui, fontWeight: weight, fontSize: size, color: color, height: height);
+  static TextStyle uiStyle(
+    double size, {
+    Color color = text1,
+    FontWeight weight = FontWeight.w600,
+    double? height,
+  }) => TextStyle(
+    fontFamily: ui,
+    fontWeight: weight,
+    fontSize: size,
+    color: color,
+    height: height,
+  );
 
-  static TextStyle eyebrow(Color color) =>
-      TextStyle(fontFamily: ui, fontWeight: FontWeight.w700, fontSize: 13, letterSpacing: 1.6, color: color);
+  static TextStyle eyebrow(Color color) => TextStyle(
+    fontFamily: ui,
+    fontWeight: FontWeight.w700,
+    fontSize: 13,
+    letterSpacing: 1.6,
+    color: color,
+  );
 }
 
 class GamePalette {
@@ -87,11 +111,27 @@ class GamePalette {
 
 extension GameColors on GameKind {
   GamePalette get palette => switch (this) {
-        GameKind.sprint => const GamePalette(Color(0xFFFFD23F), Color(0xFFC99A00), Color(0xFF3A3215)),
-        GameKind.charades => const GamePalette(Color(0xFF3EE0A8), Color(0xFF17A777), Color(0xFF143A31)),
-        GameKind.trivia => const GamePalette(Color(0xFF5B94FF), Color(0xFF2E63D1), Color(0xFF17254A)),
-        GameKind.forbidden => const GamePalette(Color(0xFFFF7A52), Color(0xFFD9482A), Color(0xFF3D1E18)),
-      };
+    GameKind.sprint => const GamePalette(
+      Color(0xFFFFD23F),
+      Color(0xFFC99A00),
+      Color(0xFF3A3215),
+    ),
+    GameKind.charades => const GamePalette(
+      Color(0xFF3EE0A8),
+      Color(0xFF17A777),
+      Color(0xFF143A31),
+    ),
+    GameKind.trivia => const GamePalette(
+      Color(0xFF5B94FF),
+      Color(0xFF2E63D1),
+      Color(0xFF17254A),
+    ),
+    GameKind.forbidden => const GamePalette(
+      Color(0xFFFF7A52),
+      Color(0xFFD9482A),
+      Color(0xFF3D1E18),
+    ),
+  };
 }
 
 enum TeamShape { circle, triangle, square, diamond, hex, star }
@@ -126,7 +166,10 @@ ThemeData buildTheme() {
       onSurface: Gn.text1,
       error: Gn.violation,
     ),
-    textSelectionTheme: const TextSelectionThemeData(cursorColor: Gn.spark, selectionColor: Color(0x55FFD23F)),
+    textSelectionTheme: const TextSelectionThemeData(
+      cursorColor: Gn.spark,
+      selectionColor: Color(0x55FFD23F),
+    ),
     bottomSheetTheme: const BottomSheetThemeData(
       constraints: BoxConstraints(maxWidth: 720),
     ),

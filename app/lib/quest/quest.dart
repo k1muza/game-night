@@ -7,6 +7,7 @@ import 'dart:math';
 
 import 'package:flutter/services.dart';
 
+import '../model/cards.dart';
 import '../model/game_kind.dart';
 import '../session/session.dart';
 import '../theme/tokens.dart';
@@ -66,8 +67,10 @@ class QuestCatalog {
 String _hex(int argb) =>
     '#${(argb & 0xFFFFFF).toRadixString(16).padLeft(6, '0')}';
 
-/// What every quest display shows. Contains no card content, only what the
-/// whole room can already see: teams, scores, whose turn it is.
+/// What every quest display shows: only what the whole room can already see.
+/// Teams, scores, whose turn it is, and for Trivia the question on the table
+/// (see [_triviaSnapshot]). No other card content: Sprint terms, Charades
+/// prompts and Tabuu words stay on the phone.
 ///
 /// * `idle`: no game (the display shows a waiting screen).
 /// * `lobby`: the host is setting up [lobbyGame]; the map is shown empty.
@@ -77,7 +80,15 @@ String _hex(int argb) =>
 /// includes the points it has earned so far (a ticked Sprint term, a correct
 /// Charades or Trivia answer, a Tabuu violation), so markers move the moment
 /// a point is won and step back when it is undone.
-Map<String, Object?> questSnapshot({Session? session, GameKind? lobbyGame}) {
+///
+/// [library] supplies the Trivia question and [remainingMs] its clock;
+/// without a library no question is included.
+Map<String, Object?> questSnapshot({
+  Session? session,
+  GameKind? lobbyGame,
+  ContentLibrary? library,
+  int remainingMs = 0,
+}) {
   if (lobbyGame != null) {
     return {'status': 'lobby', 'map': lobbyGame.name, 'game': lobbyGame.title};
   }
@@ -88,6 +99,9 @@ Map<String, Object?> questSnapshot({Session? session, GameKind? lobbyGame}) {
   String id(int i) => 't$i';
   final last = s.history.isEmpty ? null : s.history.last;
   final (liveTeam, livePoints) = _unbanked(s);
+  final trivia = library == null
+      ? null
+      : _triviaSnapshot(s, library, remainingMs);
   return {
     'status': 'game',
     'session': '${s.createdAt}-${s.seed}',
@@ -102,6 +116,7 @@ Map<String, Object?> questSnapshot({Session? session, GameKind? lobbyGame}) {
     'activeTeam': finished ? null : id(s.teamIndex),
     if (s.phase == Phase.turnResults && last != null)
       'lastTurn': {'team': id(last.team), 'points': last.points},
+    'trivia': ?trivia,
     'finished': finished,
     'endedEarly': s.endedEarly,
     'winners': [
@@ -122,6 +137,46 @@ Map<String, Object?> questSnapshot({Session? session, GameKind? lobbyGame}) {
   };
 }
 
+/// The Trivia question being played, for the TV's quiz panel. Options are in
+/// the phone's display order, so A–D match on both screens. Which option is
+/// correct, what the team locked in and the explanation are included only
+/// once the phone reveals the answer.
+Map<String, Object?>? _triviaSnapshot(
+  Session s,
+  ContentLibrary library,
+  int remainingMs,
+) {
+  final t = s.turn;
+  final id = t?.cardId;
+  if (s.game != GameKind.trivia || s.phase != Phase.playing || id == null) {
+    return null;
+  }
+  final q = library.trivia[id];
+  if (q == null || t!.optionOrder.length != q.options.length) return null;
+  final ev = t.revealed && t.events.isNotEmpty ? t.events.last : null;
+  final picked = ev?.choice;
+  return {
+    'number': t.qIndex + 1,
+    'of': t.slots.length,
+    'category': q.category,
+    'difficulty': q.difficulty.label,
+    'question': q.question,
+    'options': [for (final o in t.optionOrder) q.options[o]],
+    'selected': ev == null ? t.selected : null,
+    'revealed': ev != null,
+    if (ev == null) ...{
+      'remainingMs': remainingMs,
+      'totalMs': s.config.effectiveSeconds * 1000,
+      'paused': t.paused,
+    } else ...{
+      'correct': t.optionOrder.indexOf(0),
+      'picked': picked == null ? null : t.optionOrder.indexOf(picked),
+      'outcome': ev.outcome.name,
+      'explanation': q.explanation,
+    },
+  };
+}
+
 /// Points earned in the current turn that are not in [Session.scores] yet:
 /// the running total while the turn is played, and a referee-mode result
 /// while it awaits the host's review (corrections included). Same rules as
@@ -131,9 +186,7 @@ Map<String, Object?> questSnapshot({Session? session, GameKind? lobbyGame}) {
   return switch (s.phase) {
     Phase.playing when t != null => (
       s.teamIndex,
-      s.game == GameKind.sprint && t.ended == null
-          ? t.marked.length
-          : t.points,
+      s.game == GameKind.sprint && t.ended == null ? t.marked.length : t.points,
     ),
     Phase.turnReview when s.history.isNotEmpty => (
       s.history.last.team,

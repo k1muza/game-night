@@ -825,6 +825,9 @@ void main() {
   });
 
   group('privacy', () {
+    // The one exception: the live Trivia question and its options are shown
+    // on the TV (the whole room plays along), but never which option is
+    // correct or the explanation before the phone reveals the answer.
     test('the TV state never contains card content', () async {
       final library = realLibrary();
       for (final game in GameKind.values) {
@@ -833,7 +836,7 @@ void main() {
         final c = h.controller;
         expect(c.startTurn(), isTrue);
         final secrets = <String>{};
-        void collect() {
+        void collect({required bool live}) {
           final id = h.s.turn?.cardId;
           if (id == null) return;
           switch (game) {
@@ -844,9 +847,7 @@ void main() {
             case GameKind.trivia:
               final t = library.trivia[id]!;
               secrets.addAll([
-                t.question,
-                t.answer,
-                ...t.distractors,
+                if (!live) ...[t.question, t.answer, ...t.distractors],
                 t.explanation,
               ]);
             case GameKind.forbidden:
@@ -855,15 +856,20 @@ void main() {
           }
         }
 
-        collect();
+        collect(live: true);
         expect(secrets, isNotEmpty, reason: '$game has a card in play');
-        final feed = QuestFeed(h.controller)..retain();
+        // Not retained: each read is a fresh snapshot, not a coalesced one.
+        final feed = QuestFeed(h.controller);
         final during = feed.state;
+        final duringSecrets = {...secrets};
         c.finishTurn();
-        collect();
+        collect(live: false);
         final after = feed.state;
-        for (final s in secrets.where((s) => s.length > 3)) {
-          for (final json in [during, after]) {
+        for (final (json, words) in [
+          (during, duringSecrets),
+          (after, secrets),
+        ]) {
+          for (final s in words.where((s) => s.length > 3)) {
             // Compare against decoded strings so JSON escaping can't hide a leak.
             expect(
               _strings(jsonDecode(json)),
@@ -872,6 +878,13 @@ void main() {
             );
           }
         }
+        final trivia = (jsonDecode(during) as Map)['trivia'] as Map?;
+        expect(trivia != null, game == GameKind.trivia);
+        if (trivia != null) {
+          expect(trivia.keys, isNot(contains('correct')));
+          expect(trivia.keys, isNot(contains('picked')));
+        }
+        expect((jsonDecode(after) as Map).containsKey('trivia'), isFalse);
         expect(
           (jsonDecode(during) as Map).keys.toSet(),
           containsAll(['status', 'map', 'teams', 'phase']),
@@ -965,6 +978,7 @@ const _allowedKeys = {
   'endedEarly',
   'winners',
   'teams',
+  'trivia',
 };
 
 Iterable<String> _strings(Object? v) sync* {

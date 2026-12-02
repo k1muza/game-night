@@ -180,7 +180,6 @@ class Turn {
     this.selected,
     this.revealed = false,
     this.ended,
-    this.skips = 0,
   }) : events = events ?? [],
        marked = marked ?? {},
        disqualified = disqualified ?? {},
@@ -202,9 +201,6 @@ class Turn {
   final Set<int> disqualified;
   String? turnId;
   String? cardInstanceId;
-
-  /// Sprint: cards skipped this turn (one allowed, before any term is ticked).
-  int skips;
 
   // Trivia
   final List<Difficulty> slots;
@@ -233,7 +229,6 @@ class Turn {
     'dq': disqualified.toList(),
     'id': turnId,
     'ci': cardInstanceId,
-    'sk': skips,
     'sl': slots.map((d) => d.name).toList(),
     'qi': qIndex,
     'oo': optionOrder,
@@ -251,7 +246,6 @@ class Turn {
     disqualified: {...((j['dq'] as List?) ?? const []).cast<int>()},
     turnId: j['id'],
     cardInstanceId: j['ci'],
-    skips: j['sk'] ?? 0,
     slots: [for (final s in j['sl'] as List) Difficulty.parse(s)],
     qIndex: j['qi'],
     optionOrder: (j['oo'] as List).cast<int>(),

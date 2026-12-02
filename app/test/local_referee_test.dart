@@ -80,54 +80,57 @@ void main() {
       },
     );
 
-    test('heartbeat remains connected during sustained referee updates', () async {
-      final host = Harness();
-      host.controller.newSession(
-        const GameConfig(game: GameKind.forbidden, mode: PlayMode.referee),
-        [Team('Team A', 0), Team('Team B', 1)],
-      );
-      final hostService = IoLocalRefereeService(
-        host.controller,
-        allowLoopbackForTesting: true,
-      );
-      final refereeController = SessionController(
-        library: host.controller.library,
-        store: MemorySessionStore(),
-      );
-      final refereeService = IoLocalRefereeService(
-        refereeController,
-        allowLoopbackForTesting: true,
-      );
-      addTearDown(hostService.stop);
-      addTearDown(refereeService.stop);
-
-      final pairing = await hostService.startHost();
-      await refereeService.connect(jsonEncode(pairing.toJson()));
-      await _waitUntil(() => hostService.isHostConnected);
-      host.controller.startTurn();
-      await _waitUntil(
-        () => refereeService.snapshot?['phase'] == Phase.playing.name,
-      );
-
-      // Generate sustained gameplay updates over several seconds alongside
-      // periodic heartbeats (every 1s) and authoritative snapshots.
-      for (var i = 0; i < 8; i++) {
-        await Future<void>.delayed(const Duration(milliseconds: 550));
-        final currentCard = refereeService.snapshot!['cardInstanceId'];
-        final context = _actionContext(refereeService);
-        refereeService.sendAction('buzz', context: context);
-        await _waitUntil(
-          () =>
-              refereeService.lastActionAccepted == true &&
-              refereeService.snapshot?['cardInstanceId'] != currentCard,
+    test(
+      'heartbeat remains connected during sustained referee updates',
+      () async {
+        final host = Harness();
+        host.controller.newSession(
+          const GameConfig(game: GameKind.forbidden, mode: PlayMode.referee),
+          [Team('Team A', 0), Team('Team B', 1)],
         );
+        final hostService = IoLocalRefereeService(
+          host.controller,
+          allowLoopbackForTesting: true,
+        );
+        final refereeController = SessionController(
+          library: host.controller.library,
+          store: MemorySessionStore(),
+        );
+        final refereeService = IoLocalRefereeService(
+          refereeController,
+          allowLoopbackForTesting: true,
+        );
+        addTearDown(hostService.stop);
+        addTearDown(refereeService.stop);
+
+        final pairing = await hostService.startHost();
+        await refereeService.connect(jsonEncode(pairing.toJson()));
+        await _waitUntil(() => hostService.isHostConnected);
+        host.controller.startTurn();
+        await _waitUntil(
+          () => refereeService.snapshot?['phase'] == Phase.playing.name,
+        );
+
+        // Generate sustained gameplay updates over several seconds alongside
+        // periodic heartbeats (every 1s) and authoritative snapshots.
+        for (var i = 0; i < 8; i++) {
+          await Future<void>.delayed(const Duration(milliseconds: 550));
+          final currentCard = refereeService.snapshot!['cardInstanceId'];
+          final context = _actionContext(refereeService);
+          refereeService.sendAction('buzz', context: context);
+          await _waitUntil(
+            () =>
+                refereeService.lastActionAccepted == true &&
+                refereeService.snapshot?['cardInstanceId'] != currentCard,
+          );
+          expect(refereeService.status, RefereeConnectionStatus.connected);
+          expect(hostService.isHostConnected, isTrue);
+        }
         expect(refereeService.status, RefereeConnectionStatus.connected);
         expect(hostService.isHostConnected, isTrue);
-      }
-      expect(refereeService.status, RefereeConnectionStatus.connected);
-      expect(hostService.isHostConnected, isTrue);
-      expect(host.s.turn!.events, hasLength(8));
-    });
+        expect(host.s.turn!.events, hasLength(8));
+      },
+    );
 
     test(
       'suppresses client reconnect while backgrounded and resumes on foreground',
@@ -769,7 +772,8 @@ void main() {
         expect(
           host.controller.confirmReview(),
           isFalse,
-          reason: 'pending correction blocks score settlement until acknowledged',
+          reason:
+              'pending correction blocks score settlement until acknowledged',
         );
         expect(host.s.scores, [0, 0]);
         expect(host.s.phase, Phase.turnReview);
@@ -825,7 +829,10 @@ void main() {
       final fake = _FakeRefereeService(
         host.controller,
         initialStatus: RefereeConnectionStatus.connected,
-        initialSnapshot: _tabuuPlayingSnapshot(paused: false, remainingMs: 45000),
+        initialSnapshot: _tabuuPlayingSnapshot(
+          paused: false,
+          remainingMs: 45000,
+        ),
       );
       await tester.pumpWidget(_wrapRefereeScreen(host.controller, fake));
       await tester.pump();

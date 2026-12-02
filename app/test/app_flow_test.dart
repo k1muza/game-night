@@ -221,6 +221,31 @@ void main() {
     expect(a.fx.awake, isTrue, reason: 'wake lock held during play');
   });
 
+  testWidgets('Sprint: Done ends the turn early and scores the ticked terms', (
+    t,
+  ) async {
+    final a = AppHarness();
+    a.h.start(GameKind.sprint);
+    await a.pump(t);
+    await tapText(t, 'Resume');
+    await a.startViaHandover(t);
+    expect(find.textContaining('Skip'), findsNothing);
+    final card = a.h.controller.library.sprint[a.h.s.turn!.cardId]!;
+    await t.tap(find.text(card.terms[0].text));
+    await t.tap(find.text(card.terms[3].text));
+    await t.pump();
+    await a.advance(t, const Duration(seconds: 4));
+    expect(a.h.controller.remainingMs(), greaterThan(20000));
+
+    await t.tap(find.text('Done'));
+    await t.pump();
+    expect(a.h.s.phase, Phase.turnResults);
+    expect(a.h.s.turn!.ended, EndReason.finished);
+    expect(a.h.s.scores, [2, 0]);
+    await a.advance(t, const Duration(seconds: 1));
+    expect(find.text('Done'), findsNothing, reason: 'left the play screen');
+  });
+
   testWidgets(
     'Sprint: timer expiry shows Time!, posts score once, then rotates team',
     (t) async {
