@@ -591,8 +591,9 @@ class _Hero extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final pal = game.palette;
+    // Min height, not fixed: with large system text the title + tagline
+    // need more than 128px, so the card grows instead of overflowing.
     return Container(
-      height: 128,
       decoration: BoxDecoration(
         color: pal.accent,
         borderRadius: BorderRadius.circular(Gn.r2xl - 4),
@@ -601,24 +602,34 @@ class _Hero extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       child: Stack(
         children: [
-          GameMotif(game),
-          Padding(
-            padding: const EdgeInsets.all(14),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                GlyphTile(game, size: 38),
-                const Spacer(),
-                Text(
-                  game.title,
-                  style: Gn.displayStyle(34, color: Gn.ink, height: 1.0),
+          Positioned.fill(child: GameMotif(game)),
+          ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 128),
+            child: IntrinsicHeight(
+              child: Padding(
+                padding: const EdgeInsets.all(14),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    GlyphTile(game, size: 38),
+                    const Spacer(),
+                    const SizedBox(height: 6),
+                    Text(
+                      game.title,
+                      style: Gn.displayStyle(34, color: Gn.ink, height: 1.0),
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      game.tagline,
+                      style: Gn.uiStyle(
+                        15,
+                        color: Gn.ink,
+                        weight: FontWeight.w700,
+                      ),
+                    ),
+                  ],
                 ),
-                const SizedBox(height: 6),
-                Text(
-                  game.tagline,
-                  style: Gn.uiStyle(15, color: Gn.ink, weight: FontWeight.w700),
-                ),
-              ],
+              ),
             ),
           ),
         ],
