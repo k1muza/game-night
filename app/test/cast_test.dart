@@ -198,6 +198,31 @@ void main() {
       expect(notified, 2);
       feed.dispose();
     });
+
+    test('a resent state carries the Trivia clock as it is now', () async {
+      // A long-poll that times out, or a Cast sync, resends the state with
+      // no change; the TV resets its countdown from it, so the time left must
+      // be read now, not taken from the last change.
+      final h = Harness()..start(GameKind.trivia);
+      final feed = QuestFeed(h.controller, coalesce: Duration.zero)..retain();
+      int left() => jsonDecode(feed.state)['trivia']['remainingMs'] as int;
+      h.controller.startTurn();
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+      final rev = feed.revision;
+      final full = h.s.config.effectiveSeconds * 1000;
+      expect(left(), full);
+
+      h.clock.advance(const Duration(seconds: 7));
+      expect(left(), full - 7000);
+      expect(feed.revision, rev, reason: 'the clock running is not a change');
+
+      h.controller.pause();
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+      expect(feed.revision, greaterThan(rev));
+      h.clock.advance(const Duration(seconds: 5));
+      expect(left(), full - 7000, reason: 'paused, the clock holds');
+      feed.dispose();
+    });
   });
 
   group('Google Cast session', () {

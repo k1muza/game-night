@@ -24,7 +24,7 @@ class QuestFeed extends ChangeNotifier {
   final Duration coalesce;
 
   GameKind? _lobbyGame;
-  String _state = '';
+  String _key = '';
   int _revision = 0;
   int _holds = 0;
   Timer? _pending;
@@ -38,9 +38,13 @@ class QuestFeed extends ChangeNotifier {
   }
 
   /// Current snapshot as JSON. Up to date whenever the feed is retained.
+  ///
+  /// Built on every read so a running Trivia clock is read now: a display
+  /// that is sent an unchanged state again (a long-poll timing out, a Cast
+  /// sync) must not jump back to the time left at the last change.
   String get state {
     if (_holds == 0) _refresh(notify: false);
-    return _state;
+    return jsonEncode(_snapshot(controller.remainingMs()));
   }
 
   int get revision {
@@ -73,17 +77,22 @@ class QuestFeed extends ChangeNotifier {
     });
   }
 
+  Map<String, Object?> _snapshot(int remainingMs) => questSnapshot(
+    session: controller.session,
+    lobbyGame: _lobbyGame,
+    library: controller.library,
+    remainingMs: remainingMs,
+  );
+
+  /// Moves [revision] on when the state changes. The time left changes every
+  /// millisecond, so it is left out of the comparison; the clock's settings
+  /// (its deadline, or the time held while paused) stand in for it.
   void _refresh({bool notify = true}) {
-    final next = jsonEncode(
-      questSnapshot(
-        session: controller.session,
-        lobbyGame: _lobbyGame,
-        library: controller.library,
-        remainingMs: controller.remainingMs(),
-      ),
-    );
-    if (next == _state) return;
-    _state = next;
+    final t = controller.session?.turn;
+    final next =
+        '${jsonEncode(_snapshot(0))}|${t?.deadlineMs}|${t?.pausedRemainingMs}';
+    if (next == _key) return;
+    _key = next;
     _revision++;
     if (notify) notifyListeners();
   }
