@@ -20,6 +20,8 @@
   var board = window.questBoard;
   var scoreboard = window.questScoreboard;
   scoreboard.mount($('sb'));
+  var rush = window.questRush;
+  rush.mount($('rush'));
   var pinnedView = (/[?&]view=(map|scores)(?:&|$)/.exec(location.search) || [])[1] || null;
   var view = 'map', sbCelebrated = null;
 
@@ -116,6 +118,7 @@
   // ------------------------------------------------------------ rendering
   function showIdle(text) {
     hideQuiz();
+    hideRush();
     stage.classList.add('hidden');
     $('idle').classList.remove('hidden');
     $('idle').querySelector('.idle-text').textContent = text;
@@ -135,9 +138,66 @@
     var switched = next !== view;
     view = next;
     stage.classList.toggle('scores', view === 'scores');
+    if (s.map === 'headrush' && arenaOn(s)) { hideQuiz(); renderArena(s, switched); resize(); return; }
+    hideRush();
     if (s.status === 'lobby') { hideQuiz(); renderLobby(s); }
     else { renderQuiz(s); renderGame(s, switched); }
     resize();
+  }
+
+  // ------------------------------------------------------------ Head Rush
+  // On the scoreboard view the arena is the whole show. On the map view it
+  // takes over for each turn and its results, then hands back to the map,
+  // where the team's pin walks the points it has just won.
+  var RESULTS_MS = 9000;
+  var arena = { on: false, session: null, turn: null, over: false, timer: null };
+
+  function arenaOn(s) {
+    if (view === 'scores') return true;
+    if (s.status !== 'game' || s.finished || !s.rush || s.rush.stage === 'ready') return false;
+    if (s.rush.stage !== 'results') return true;
+    var key = s.session + ':' + s.rush.turn;
+    if (arena.turn !== key) {
+      arena.turn = key; arena.over = false;
+      clearTimeout(arena.timer);
+      arena.timer = setTimeout(function () { arena.over = true; render(); }, RESULTS_MS);
+    }
+    return !arena.over;
+  }
+
+  function renderArena(s, switched) {
+    var entering = !arena.on;
+    arena.on = true;
+    document.body.classList.add('rush');
+    $('rush').classList.remove('hidden');
+    resize();
+    hideWin();
+    if (s.status === 'lobby') { rush.lobby(s); return; }
+    var fresh = s.session !== arena.session;
+    arena.session = s.session;
+    // The hidden map waits at the scores from before this turn.
+    if (s.session !== sessionId) {
+      sessionId = s.session; celebrated = null; sbCelebrated = null; lastScores = {};
+      var live = s.rush && s.rush.stage !== 'ready' ? s.rush.correct : 0;
+      board.init({ route: route, svg: svg, stopCount: s.stops });
+      board.applyState({ stopCount: s.stops, activeTeamId: null, teams: s.teams.map(function (t) {
+        return { id: t.id, name: t.name, color: t.color, shape: t.shape, letter: t.letter, score: t.score - (t.id === s.activeTeam ? live : 0) };
+      }) }, { instant: true });
+    }
+    rush.render(s, { fresh: fresh || switched || entering });
+    if (!s.finished) sbCelebrated = null;
+    else if (sbCelebrated !== s.session) {
+      sbCelebrated = s.session;
+      fireworks(fresh ? 4000 : 9000, { x: 0.5, y: 0.35 });
+    }
+  }
+
+  function hideRush() {
+    if (!arena.on) return;
+    arena.on = false;
+    rush.stop();
+    document.body.classList.remove('rush');
+    $('rush').classList.add('hidden');
   }
 
   function get(url, ok, bad) {

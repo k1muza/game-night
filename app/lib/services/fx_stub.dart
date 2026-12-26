@@ -15,9 +15,18 @@ class PlatformFx implements Fx {
   void play(Cue cue) {
     if (muted) return;
     final sound = switch (cue) {
-      Cue.correct || Cue.allFive || Cue.reveal => SystemSoundType.click,
-      Cue.wrong || Cue.pass || Cue.buzz => SystemSoundType.alert,
-      Cue.tick || Cue.start || Cue.timeUp => SystemSoundType.click,
+      Cue.correct ||
+      Cue.allFive ||
+      Cue.reveal ||
+      Cue.rushCorrect => SystemSoundType.click,
+      Cue.wrong ||
+      Cue.pass ||
+      Cue.buzz ||
+      Cue.rushSkip => SystemSoundType.alert,
+      Cue.tick ||
+      Cue.start ||
+      Cue.timeUp ||
+      Cue.rushTen => SystemSoundType.click,
     };
     SystemSound.play(sound);
   }
@@ -26,6 +35,9 @@ class PlatformFx implements Fx {
   void vibrate(List<int> pattern) {
     HapticFeedback.heavyImpact();
   }
+
+  @override
+  void pulse(int count) => HapticFeedback.heavyImpact();
 
   @override
   void keepAwake(bool on) {

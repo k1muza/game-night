@@ -90,6 +90,60 @@ class ForbiddenCard {
   final String category;
 }
 
+class HeadRushCard {
+  const HeadRushCard(this.id, this.term, this.category, this.difficulty);
+  final String id;
+
+  /// The term as authored, e.g. "Sadza" or "Steam (gaming platform)".
+  final String term;
+
+  /// Category slug from the dataset, e.g. "food-drinks".
+  final String category;
+  final Difficulty difficulty;
+
+  static final _note = RegExp(r'^(.+?)\s*\(([^()]+)\)$');
+
+  /// The words teammates read across the room, without the bracketed note.
+  String get headline => _note.firstMatch(term)?.group(1) ?? term;
+
+  /// The bracketed note that tells two meanings apart, shown small.
+  String? get note => _note.firstMatch(term)?.group(2);
+}
+
+/// A Head Rush category that can be switched on or off in setup.
+class HeadRushCategory {
+  const HeadRushCategory(this.slug, this.count);
+  final String slug;
+  final int count;
+
+  /// Short names for the setup chips. A category added to the dataset later
+  /// works without a change here: its name is made from the slug.
+  static const _labels = {
+    'animals': 'Animals',
+    'everyday-objects': 'Everyday things',
+    'actions': 'Actions',
+    'culture': 'Zim & Africa',
+    'personalities': 'Famous people',
+    'characters': 'Characters',
+    'internet-slang': 'Internet & slang',
+    'professions': 'Jobs',
+    'food-drinks': 'Food & drink',
+    'entertainment-sports': 'Shows & sport',
+    'places-geography': 'Places',
+    'places': 'Places',
+    'technology-brands': 'Tech & brands',
+  };
+
+  String get label {
+    final known = _labels[slug];
+    if (known != null) return known;
+    final words = slug.replaceAll('-', ' ').trim();
+    return words.isEmpty
+        ? 'Other'
+        : '${words[0].toUpperCase()}${words.substring(1)}';
+  }
+}
+
 /// Runtime card library built from the slim decks produced by
 /// `tool/build_content.dart`. Contains no editorial metadata.
 class ContentLibrary {
@@ -98,15 +152,18 @@ class ContentLibrary {
     required List<CharadesCard> charades,
     required List<TriviaCard> trivia,
     required List<ForbiddenCard> forbidden,
+    List<HeadRushCard> headrush = const [],
   }) : sprint = {for (final c in sprint) c.id: c},
        charades = {for (final c in charades) c.id: c},
        trivia = {for (final c in trivia) c.id: c},
-       forbidden = {for (final c in forbidden) c.id: c};
+       forbidden = {for (final c in forbidden) c.id: c},
+       headrush = {for (final c in headrush) c.id: c};
 
   final Map<String, SprintCard> sprint;
   final Map<String, CharadesCard> charades;
   final Map<String, TriviaCard> trivia;
   final Map<String, ForbiddenCard> forbidden;
+  final Map<String, HeadRushCard> headrush;
   Map<String, dynamic>? manifest;
 
   static Future<ContentLibrary> load(AssetBundle bundle) async {
@@ -116,12 +173,14 @@ class ContentLibrary {
       read('charades'),
       read('trivia'),
       read('forbidden'),
+      read('headrush'),
     ]);
     final library = ContentLibrary.fromJson(
       sprint: parts[0],
       charades: parts[1],
       trivia: parts[2],
       forbidden: parts[3],
+      headrush: parts[4],
     );
     library.manifest =
         jsonDecode(await bundle.loadString('assets/decks/meta.json'))
@@ -134,6 +193,7 @@ class ContentLibrary {
     required String charades,
     required String trivia,
     required String forbidden,
+    String headrush = '[]',
   }) {
     List<Map<String, dynamic>> rows(String s) =>
         (jsonDecode(s) as List).cast<Map<String, dynamic>>();
@@ -171,14 +231,33 @@ class ContentLibrary {
             r['c'],
           ),
       ],
+      headrush: [
+        for (final r in rows(headrush))
+          HeadRushCard(r['id'], r['p'], r['c'], Difficulty.parse(r['d'])),
+      ],
     );
   }
+
+  /// Head Rush categories present in the deck, biggest first.
+  late final List<HeadRushCategory> headrushCategories = () {
+    final counts = <String, int>{};
+    for (final c in headrush.values) {
+      counts.update(c.category, (n) => n + 1, ifAbsent: () => 1);
+    }
+    return [for (final e in counts.entries) HeadRushCategory(e.key, e.value)]
+      ..sort(
+        (a, b) => a.count != b.count
+            ? b.count - a.count
+            : a.slug.compareTo(b.slug),
+      );
+  }();
 
   List<String> ids(GameKind g) => switch (g) {
     GameKind.sprint => sprint.keys.toList(),
     GameKind.charades => charades.keys.toList(),
     GameKind.trivia => trivia.keys.toList(),
     GameKind.forbidden => forbidden.keys.toList(),
+    GameKind.headrush => headrush.keys.toList(),
   };
 
   int count(GameKind g) => switch (g) {
@@ -186,6 +265,7 @@ class ContentLibrary {
     GameKind.charades => charades.length,
     GameKind.trivia => trivia.length,
     GameKind.forbidden => forbidden.length,
+    GameKind.headrush => headrush.length,
   };
 
   /// Sprint cards are pre-balanced (2 easy / 2 medium / 1 hard), so they report medium.
@@ -194,6 +274,7 @@ class ContentLibrary {
     GameKind.charades => charades[id]!.difficulty,
     GameKind.trivia => trivia[id]!.difficulty,
     GameKind.forbidden => forbidden[id]!.difficulty,
+    GameKind.headrush => headrush[id]!.difficulty,
   };
 
   String categoryOf(GameKind g, String id) => switch (g) {
@@ -201,6 +282,7 @@ class ContentLibrary {
     GameKind.charades => charades[id]!.category,
     GameKind.trivia => trivia[id]!.category,
     GameKind.forbidden => forbidden[id]!.category,
+    GameKind.headrush => headrush[id]!.category,
   };
 
   /// Short text used in turn summaries.
@@ -209,5 +291,6 @@ class ContentLibrary {
     GameKind.charades => charades[id]!.prompt,
     GameKind.trivia => trivia[id]!.question,
     GameKind.forbidden => forbidden[id]!.target,
+    GameKind.headrush => headrush[id]!.term,
   };
 }

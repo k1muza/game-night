@@ -1,4 +1,4 @@
-// Home (design S03 / S04): a table with four decks on it, not a dashboard.
+// Home (design S03 / S04): a table with the decks on it, not a dashboard.
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -104,6 +104,17 @@ class _HomeScreenState extends State<HomeScreen> {
               ],
             ),
           ),
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: 14),
+              child: _GameTile(
+                game: GameKind.headrush,
+                tilt: 0,
+                wide: true,
+                onTap: () => scope.nav.setup(GameKind.headrush),
+              ),
+            ),
+          ),
           SliverLayoutBuilder(
             builder: (context, constraints) {
               final columns =
@@ -116,9 +127,17 @@ class _HomeScreenState extends State<HomeScreen> {
                 crossAxisCount: columns,
                 mainAxisSpacing: 14,
                 crossAxisSpacing: 12,
-                childAspectRatio: columns == 2 ? 0.84 : 1.0,
+                childAspectRatio: columns > 2
+                    ? 1.0
+                    : constraints.crossAxisExtent < 300
+                    ? 0.78
+                    : 0.84,
                 children: [
-                  for (final (i, g) in GameKind.values.indexed)
+                  // Head Rush has the wide card above.
+                  for (final (i, g)
+                      in GameKind.values
+                          .where((g) => g != GameKind.headrush)
+                          .indexed)
                     _GameTile(
                       game: g,
                       tilt: const [-1.2, 1.0, 0.8, -1.0][i],
@@ -140,7 +159,11 @@ class _GameTile extends StatefulWidget {
     required this.game,
     required this.tilt,
     required this.onTap,
+    this.wide = false,
   });
+
+  /// Full-width card with its text beside the art instead of a grid square.
+  final bool wide;
   final GameKind game;
   final double tilt;
   final VoidCallback onTap;
@@ -179,37 +202,49 @@ class _GameTileState extends State<_GameTile> {
                 BoxShadow(color: pal.deep, offset: Offset(0, _down ? 2 : 5)),
               ],
             ),
-            padding: const EdgeInsets.all(14),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+            clipBehavior: Clip.antiAlias,
+            child: Stack(
               children: [
-                GlyphTile(g, size: 42),
-                const Spacer(),
-                Text(
-                  g.title,
-                  style: Gn.displayStyle(20, color: Gn.ink, height: 1.0),
-                ),
-                const SizedBox(height: 5),
-                Text(
-                  g.tagline,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: Gn.uiStyle(
-                    12,
-                    color: Gn.ink.withValues(alpha: 0.8),
-                    weight: FontWeight.w600,
-                    height: 1.2,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  '${g.defaultSeconds}s${g.perQuestionTimer ? ' each' : ''} · $count cards',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: Gn.uiStyle(
-                    11.5,
-                    color: Gn.ink.withValues(alpha: 0.7),
-                    weight: FontWeight.w800,
+                if (widget.wide) Positioned.fill(child: GameMotif(g)),
+                Padding(
+                  padding: const EdgeInsets.all(14),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      GlyphTile(g, size: 42),
+                      widget.wide ? const SizedBox(height: 14) : const Spacer(),
+                      Text(
+                        g.title,
+                        style: Gn.displayStyle(
+                          widget.wide ? 30 : 20,
+                          color: Gn.ink,
+                          height: 1.0,
+                        ),
+                      ),
+                      const SizedBox(height: 5),
+                      Text(
+                        g.tagline,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: Gn.uiStyle(
+                          12,
+                          color: Gn.ink.withValues(alpha: 0.8),
+                          weight: FontWeight.w600,
+                          height: 1.2,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        '${g.defaultSeconds}s${g.perQuestionTimer ? ' each' : ''} · $count cards',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: Gn.uiStyle(
+                          11.5,
+                          color: Gn.ink.withValues(alpha: 0.7),
+                          weight: FontWeight.w800,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ],

@@ -73,6 +73,28 @@ const Map<GameKind, List<(String, String)>> rules = {
       'Correct guesses earn +1 point. Passing a card in Classic Mode earns no point.',
     ),
   ],
+  GameKind.headrush: [
+    (
+      'Phone on your forehead',
+      'One player guesses. Hold the phone sideways to your forehead, screen facing your team.',
+    ),
+    (
+      'Team: describe it, act it, sing it',
+      'Anything goes, except saying the words on the screen or spelling them.',
+    ),
+    (
+      'Tilt to answer',
+      'Got it? Tilt down, screen to the floor. Skip? Tilt up, screen to the ceiling. Bring it back up for the next one.',
+    ),
+    (
+      'Listen, don’t look',
+      'A rising chime means it counted, a falling one means skipped. Three pips: ten seconds left.',
+    ),
+    (
+      'Score',
+      '+1 per term. Skipping is free. Fix any wrong tilt on the results screen.',
+    ),
+  ],
 };
 
 const Map<GameKind, String> tips = {
@@ -80,6 +102,8 @@ const Map<GameKind, String> tips = {
       'Whole card too hard? Skip it once per turn — before you tick any term.',
   GameKind.charades:
       'Acting with both hands? Give the phone to a teammate to tap Got it.',
+  GameKind.headrush:
+      'Can’t tilt, or no motion sensor? Choose Tap in setup and let a teammate tap the answers.',
   GameKind.trivia: 'Read the explanation — it might come up again tonight.',
   GameKind.forbidden:
       'Keep it verbal — no gestures. That’s what Charades is for.',
@@ -303,57 +327,64 @@ Future<bool> confirm(
   String no = 'Cancel',
   bool danger = false,
 }) async {
+  // Head Rush turns its page sideways in phone browsers; the dialog follows.
+  final turns =
+      context.findAncestorWidgetOfExactType<RotatedBox>()?.quarterTurns ?? 0;
   final r = await showDialog<bool>(
     context: context,
     barrierColor: Colors.black.withValues(alpha: 0.6),
-    builder: (ctx) => Dialog(
-      backgroundColor: Gn.surface1,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(Gn.rXl),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(title, style: Gn.displayStyle(24, spacing: 0)),
-            const SizedBox(height: 8),
-            Text(
-              body,
-              style: Gn.uiStyle(
-                15,
-                color: Gn.text2,
-                weight: FontWeight.w500,
-                height: 1.35,
+    builder: (ctx) => RotatedBox(
+      quarterTurns: turns,
+      child: Dialog(
+        constraints: const BoxConstraints(minWidth: 280, maxWidth: 440),
+        backgroundColor: Gn.surface1,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(Gn.rXl),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(title, style: Gn.displayStyle(24, spacing: 0)),
+              const SizedBox(height: 8),
+              Text(
+                body,
+                style: Gn.uiStyle(
+                  15,
+                  color: Gn.text2,
+                  weight: FontWeight.w500,
+                  height: 1.35,
+                ),
               ),
-            ),
-            const SizedBox(height: 20),
-            Row(
-              children: [
-                Expanded(
-                  child: GnButton(
-                    label: no,
-                    outline: true,
-                    height: 54,
-                    foreground: Gn.text1,
-                    onPressed: () => Navigator.pop(ctx, false),
+              const SizedBox(height: 20),
+              Row(
+                children: [
+                  Expanded(
+                    child: GnButton(
+                      label: no,
+                      outline: true,
+                      height: 54,
+                      foreground: Gn.text1,
+                      onPressed: () => Navigator.pop(ctx, false),
+                    ),
                   ),
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: GnButton(
-                    label: yes,
-                    height: 54,
-                    fontSize: 18,
-                    color: danger ? Gn.violation : Gn.card,
-                    lip: danger ? Gn.violationDeep : Gn.cardLip,
-                    onPressed: () => Navigator.pop(ctx, true),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: GnButton(
+                      label: yes,
+                      height: 54,
+                      fontSize: 18,
+                      color: danger ? Gn.violation : Gn.card,
+                      lip: danger ? Gn.violationDeep : Gn.cardLip,
+                      onPressed: () => Navigator.pop(ctx, true),
+                    ),
                   ),
-                ),
-              ],
-            ),
-          ],
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     ),

@@ -16,11 +16,17 @@ content/
     cards.jsonl
   forbidden-words/
     cards.jsonl
+  head-rush/
+    cards.jsonl
+    validate_cards.py
+    editorial-report.md
   schemas/
     draft-v1.1.schema.json
 ```
 
 Put future per-game QA reports, evidence files, category allocations and game-specific schemas beside the corresponding deck. Put shared schemas and contracts in schemas/. Avoid duplicate decks or files at repository root.
+
+Head Rush is a standalone content deck of 1,500 individually authored prompts. Its Places and Geography category contains 60 countries, 25 cities, 25 famous landmarks and 15 geographical features. It is registered in `manifest.json` under `standaloneDatasets`, with its own counts, geography subcategory counts, schema version and Git blob hash. The existing `datasets` inventory and its 2,300-card total describe the four games currently handled by the Flutter content adapter. Validate Head Rush independently from the repository root with `python content/head-rush/validate_cards.py --simulate`. Its [editorial report](head-rush/editorial-report.md) documents the answer contract and QA results.
 
 ## Inventory and provenance
 

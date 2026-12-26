@@ -81,16 +81,17 @@ void main(List<String> args) {
   final manifest =
       jsonDecode(File('${contentDir.path}/manifest.json').readAsStringSync())
           as Map<String, dynamic>;
-  final datasets = {
-    for (final d in (manifest['datasets'] as List).cast<Map<String, dynamic>>())
-      d['game'] as String: d,
-  };
+  // Head Rush is registered beside the original four, under standaloneDatasets.
+  final allDatasets = [
+    ...manifest['datasets'] as List,
+    ...?manifest['standaloneDatasets'] as List?,
+  ].cast<Map<String, dynamic>>();
+  final datasets = {for (final d in allDatasets) d['game'] as String: d};
 
   final meta = <String, dynamic>{
     'status': manifest['status'],
     'releaseReady': manifest['releaseReady'],
-    'contentLibraryVersion': (manifest['datasets'] as List)
-        .cast<Map<String, dynamic>>()
+    'contentLibraryVersion': allDatasets
         .map((d) => d['currentGitBlobSha'] ?? d['importedGitBlobSha'] ?? '')
         .join(':'),
     'games': <String, dynamic>{},
@@ -247,6 +248,24 @@ void main(List<String> args) {
             'c': str(r, 'productionCategory', id),
           };
         }(),
+    ],
+  );
+
+  emit(
+    'head-rush',
+    'headrush',
+    (rows) => [
+      for (final r in rows)
+        {
+          'id': r['cardId'],
+          'p': str(r, 'prompt', r['cardId'] as String),
+          'c': str(r, 'category', r['cardId'] as String),
+          'd': diff(r, 'difficulty', r['cardId'] as String, {
+            'easy',
+            'medium',
+            'hard',
+          }),
+        },
     ],
   );
 

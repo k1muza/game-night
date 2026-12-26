@@ -251,6 +251,26 @@ class _GlyphPainter extends CustomPainter {
             ..strokeWidth = 2.6 * k
             ..strokeCap = StrokeCap.round,
         );
+      case GameKind.headrush:
+        // A head and shoulders with the phone across the forehead.
+        canvas.drawCircle(Offset(12 * k, 11.5 * k), 5.6 * k, fill);
+        canvas.drawPath(
+          Path()
+            ..moveTo(3 * k, 22.5 * k)
+            ..quadraticBezierTo(4 * k, 18 * k, 12 * k, 18 * k)
+            ..quadraticBezierTo(20 * k, 18 * k, 21 * k, 22.5 * k)
+            ..close(),
+          fill,
+        );
+        final phone = RRect.fromLTRBR(
+          3.5 * k,
+          3 * k,
+          20.5 * k,
+          10.5 * k,
+          Radius.circular(2 * k),
+        );
+        canvas.drawRRect(phone.inflate(1.4 * k), Paint()..color = cut);
+        canvas.drawRRect(phone, fill);
     }
   }
 
@@ -341,6 +361,21 @@ class _MotifPainter extends CustomPainter {
           canvas.drawLine(
             Offset(x, s.height),
             Offset(x + s.height * 0.8, 0),
+            p,
+          );
+        }
+      case GameKind.headrush:
+        // Shout waves coming off the phone.
+        p
+          ..strokeWidth = 11
+          ..style = PaintingStyle.stroke;
+        final o = Offset(s.width + 6, s.height * 0.5);
+        for (var i = 0; i < 4; i++) {
+          canvas.drawArc(
+            Rect.fromCircle(center: o, radius: 34.0 + i * 30),
+            pi * 0.72,
+            pi * 0.56,
+            false,
             p,
           );
         }

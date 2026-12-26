@@ -1,6 +1,7 @@
 // End of a turn: the full-bleed "Time!" / "All five!" moment (design L05,
 // SP6, CH11, FW11) followed by turn results and standings (L07, CH13, FW13).
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show HapticFeedback;
 
 import '../../app.dart';
 import '../../model/game_kind.dart';
@@ -9,6 +10,7 @@ import '../../session/session_controller.dart';
 import '../../theme/tokens.dart';
 import '../widgets/common.dart';
 import '../widgets/glyphs.dart';
+import 'play_headrush.dart';
 import 'sheets.dart';
 
 class TurnEndFlow extends StatefulWidget {
@@ -50,6 +52,12 @@ class _TurnEndFlowState extends State<TurnEndFlow> {
   @override
   Widget build(BuildContext context) {
     final s = AppScope.of(context).controller.session!;
+    if (_splash && s.game == GameKind.headrush) {
+      return HeadRushTimeUp(
+        session: s,
+        onNext: _inputLocked ? null : () => setState(() => _splash = false),
+      );
+    }
     if (_splash) {
       return _Splash(
         session: s,
@@ -84,6 +92,7 @@ class _Splash extends StatelessWidget {
         '$got got · $buzz buzz · $passed pass',
       ),
       GameKind.trivia => ('$got', 'correct'),
+      GameKind.headrush => ('$got', 'got · $passed skipped'),
     };
     return PageFrame(
       maxWidth: 900,
@@ -225,9 +234,14 @@ class _Splash extends StatelessWidget {
   }
 }
 
-class TurnResultsScreen extends StatelessWidget {
+class TurnResultsScreen extends StatefulWidget {
   const TurnResultsScreen({super.key});
 
+  @override
+  State<TurnResultsScreen> createState() => _TurnResultsScreenState();
+}
+
+class _TurnResultsScreenState extends State<TurnResultsScreen> {
   @override
   Widget build(BuildContext context) {
     final c = AppScope.of(context).controller;
@@ -311,6 +325,20 @@ class TurnResultsScreen extends StatelessWidget {
                   children: _summaryPills(s.game, rec),
                 ),
                 const SizedBox(height: 20),
+                if (s.game == GameKind.headrush) ...[
+                  _TurnCards(
+                    session: s,
+                    record: rec,
+                    onFix: (i) {
+                      // This screen is const under the session view, so it
+                      // redraws itself: score, headline, chips and standings.
+                      final changed = c.toggleResult(i);
+                      if (changed) setState(() {});
+                      return changed;
+                    },
+                  ),
+                  const SizedBox(height: 16),
+                ],
                 Eyebrow('Standings after ${team.name}’s turn'),
                 const SizedBox(height: 10),
                 for (final st in standings) ...[
@@ -322,8 +350,10 @@ class TurnResultsScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 8),
                 ],
-                const SizedBox(height: 12),
-                _TurnCards(session: s, record: rec),
+                if (s.game != GameKind.headrush) ...[
+                  const SizedBox(height: 12),
+                  _TurnCards(session: s, record: rec),
+                ],
                 const SizedBox(height: 12),
               ],
             ),
@@ -380,9 +410,12 @@ class TurnResultsScreen extends StatelessWidget {
         icon: Icons.check_rounded,
         fg: Gn.correct,
       ),
-      if (g == GameKind.charades || g == GameKind.forbidden)
+      if (g == GameKind.charades ||
+          g == GameKind.forbidden ||
+          g == GameKind.headrush)
         Pill(
-          text: '${r.count(Outcome.pass)} passed',
+          text:
+              '${r.count(Outcome.pass)} ${g == GameKind.headrush ? 'skipped' : 'passed'}',
           icon: Icons.keyboard_double_arrow_right_rounded,
           fg: Gn.text2,
         ),
@@ -514,9 +547,11 @@ class StandingRow extends StatelessWidget {
   }
 }
 
-/// What happened this turn — every card with its outcome. Collapsed by default.
+/// What happened this turn — every card with its outcome. Collapsed by default,
+/// or open with rows that can be corrected when [onFix] is given.
 class _TurnCards extends StatefulWidget {
-  const _TurnCards({required this.session, required this.record});
+  const _TurnCards({required this.session, required this.record, this.onFix});
+  final bool Function(int index)? onFix;
   final Session session;
   final TurnRecord record;
   @override
@@ -524,7 +559,7 @@ class _TurnCards extends StatefulWidget {
 }
 
 class _TurnCardsState extends State<_TurnCards> {
-  bool _open = false;
+  late bool _open = widget.onFix != null;
 
   @override
   Widget build(BuildContext context) {
@@ -552,11 +587,11 @@ class _TurnCardsState extends State<_TurnCards> {
               height: 44,
               child: Row(
                 children: [
-                  Eyebrow(
-                    g == GameKind.trivia
-                        ? 'This turn’s answers'
-                        : 'This turn’s cards',
-                  ),
+                  Eyebrow(switch (g) {
+                    GameKind.trivia => 'This turn’s answers',
+                    GameKind.headrush => 'This turn’s words',
+                    _ => 'This turn’s cards',
+                  }),
                   const Spacer(),
                   Icon(
                     _open
@@ -569,11 +604,34 @@ class _TurnCardsState extends State<_TurnCards> {
             ),
           ),
         ),
-        if (_open)
-          for (final e in events) ...[
-            _EventRow(outcome: e.outcome, text: label(e)),
-            const SizedBox(height: 6),
-          ],
+        if (_open) ...[
+          if (widget.onFix != null)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Text(
+                'Wrong tilt? Tap a word to change it.',
+                style: Gn.uiStyle(14, color: Gn.text2),
+              ),
+            ),
+          if (widget.onFix != null)
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final (i, e) in events.indexed)
+                  _WordChip(
+                    outcome: e.outcome,
+                    text: label(e),
+                    onTap: () => widget.onFix!(i),
+                  ),
+              ],
+            )
+          else
+            for (final e in events) ...[
+              _EventRow(outcome: e.outcome, text: label(e)),
+              const SizedBox(height: 6),
+            ],
+        ],
       ],
     );
   }
@@ -636,6 +694,68 @@ class _EventRow extends StatelessWidget {
             style: Gn.uiStyle(13, color: Gn.text3, weight: FontWeight.w700),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// One Head Rush word in the results. Compact, so a fast turn's twenty words
+/// still leave the standings in view; a tap corrects a wrong tilt.
+class _WordChip extends StatelessWidget {
+  const _WordChip({
+    required this.outcome,
+    required this.text,
+    required this.onTap,
+  });
+  final Outcome outcome;
+  final String text;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final got = outcome == Outcome.correct;
+    final (icon, state) = switch (outcome) {
+      Outcome.correct => (Icons.check_rounded, 'got it'),
+      Outcome.timeout => (Icons.timer_off_rounded, 'on screen at the buzzer'),
+      _ => (Icons.keyboard_double_arrow_right_rounded, 'skipped'),
+    };
+    return Semantics(
+      button: true,
+      label: '$text: $state. Tap to change to ${got ? 'not got' : 'got it'}',
+      excludeSemantics: true,
+      onTap: onTap,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () {
+          HapticFeedback.selectionClick();
+          onTap();
+        },
+        child: AnimatedContainer(
+          duration: Gn.quick,
+          constraints: const BoxConstraints(minHeight: 44),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          decoration: BoxDecoration(
+            color: got ? Gn.correct : Gn.surface1,
+            borderRadius: BorderRadius.circular(14),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(icon, size: 18, color: got ? Gn.ink : Gn.warning),
+              const SizedBox(width: 6),
+              Flexible(
+                child: Text(
+                  text,
+                  style: Gn.uiStyle(
+                    15,
+                    color: got ? Gn.ink : Gn.text1,
+                    weight: FontWeight.w700,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

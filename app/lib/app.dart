@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'model/game_kind.dart';
 import 'services/fx.dart';
 import 'services/local_referee.dart';
+import 'services/motion.dart';
 import 'services/quest_display.dart';
 import 'session/session.dart';
 import 'session/session_controller.dart';
@@ -18,6 +19,7 @@ import 'ui/screens/home.dart';
 import 'ui/screens/local_referee.dart';
 import 'ui/screens/play_charades.dart';
 import 'ui/screens/play_forbidden.dart';
+import 'ui/screens/play_headrush.dart';
 import 'ui/screens/play_sprint.dart';
 import 'ui/screens/play_trivia.dart';
 import 'ui/screens/setup.dart';
@@ -34,6 +36,7 @@ class AppScope extends InheritedWidget {
     required this.referee,
     required this.nav,
     this.questDisplay,
+    this.motion = const DeviceMotionSource(),
     required super.child,
   });
   final SessionController controller;
@@ -44,6 +47,9 @@ class AppScope extends InheritedWidget {
 
   /// Live quest map server for TVs. null in tests that don't need it.
   final QuestDisplayService? questDisplay;
+
+  /// The phone's movement, for Head Rush.
+  final MotionSource motion;
 
   static AppScope of(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<AppScope>()!;
@@ -85,12 +91,14 @@ class GameNightApp extends StatefulWidget {
     required this.store,
     this.referee,
     this.questDisplay,
+    this.motion = const DeviceMotionSource(),
   });
   final SessionController controller;
   final Fx fx;
   final SessionStore store;
   final LocalRefereeService? referee;
   final QuestDisplayService? questDisplay;
+  final MotionSource motion;
 
   @override
   State<GameNightApp> createState() => _GameNightAppState();
@@ -152,6 +160,13 @@ class _GameNightAppState extends State<GameNightApp>
     } else if (state == AppLifecycleState.detached ||
         state == AppLifecycleState.paused ||
         state == AppLifecycleState.hidden) {
+      final c = widget.controller;
+      if (c.session?.game == GameKind.headrush) {
+        // A call or a stray swipe: the player can't see or reach the screen,
+        // so hold the clock. Coming back gives a fresh 3-2-1.
+        c.cancelPrep();
+        c.pause();
+      }
       widget.controller.store.saveSession(widget.controller.session);
       referee.pauseForBackground();
       if (state == AppLifecycleState.paused ||
@@ -171,6 +186,7 @@ class _GameNightAppState extends State<GameNightApp>
       referee: referee,
       nav: nav,
       questDisplay: questDisplay,
+      motion: widget.motion,
       child: MaterialApp(
         title: 'Game Night',
         debugShowCheckedModeBanner: false,
@@ -244,9 +260,10 @@ class _ShellState extends State<_Shell> {
   }
 
   void _syncWakeLock() => widget.fx.keepAwake(
-    widget.controller.session?.phase == Phase.playing &&
-        widget.controller.session?.turn?.paused != true &&
-        widget.nav.route == AppRoute.session,
+    widget.nav.route == AppRoute.session &&
+        (widget.controller.prep != null ||
+            (widget.controller.session?.phase == Phase.playing &&
+                widget.controller.session?.turn?.paused != true)),
   );
 
   void _onChange() {
@@ -283,6 +300,12 @@ class _ShellState extends State<_Shell> {
     if (b.marked > a.marked) fx.play(Cue.correct);
     if (b.events > a.events && s.turn!.events.isNotEmpty) {
       final last = s.turn!.events.last;
+      if (s.game == GameKind.headrush) {
+        final got = last.outcome == Outcome.correct;
+        fx.play(got ? Cue.rushCorrect : Cue.rushSkip);
+        fx.pulse(got ? 1 : 2);
+        return;
+      }
       switch (last.outcome) {
         case Outcome.correct:
           fx.play(s.game == GameKind.trivia ? Cue.reveal : Cue.correct);
@@ -309,6 +332,9 @@ class _ShellState extends State<_Shell> {
     final route = (widget.nav.route == AppRoute.session && s == null)
         ? AppRoute.home
         : widget.nav.route;
+    final onStage =
+        s?.game == GameKind.headrush &&
+        (c.prep != null || s!.phase == Phase.playing);
     final Widget screen = switch (route) {
       AppRoute.home => const HomeScreen(),
       AppRoute.setup => SetupScreen(
@@ -317,6 +343,8 @@ class _ShellState extends State<_Shell> {
       ),
       AppRoute.hostReferee => const HostRefereeScreen(),
       AppRoute.session => switch (s!.phase) {
+        // Head Rush raises the phone, counts down and plays on one stage.
+        Phase.ready when onStage => const HeadRushStage(),
         Phase.ready => HandoverScreen(
           key: ValueKey('ready-${s.history.length}'),
         ),
@@ -325,6 +353,7 @@ class _ShellState extends State<_Shell> {
           GameKind.charades => const CharadesPlayScreen(),
           GameKind.trivia => const TriviaPlayScreen(),
           GameKind.forbidden => const ForbiddenPlayScreen(),
+          GameKind.headrush => const HeadRushStage(),
         },
         Phase.turnReview => const RefereeHostReviewScreen(),
         Phase.turnResults => TurnEndFlow(
@@ -335,7 +364,9 @@ class _ShellState extends State<_Shell> {
       },
     };
     final key = route == AppRoute.session
-        ? 'session-${s!.phase.name}-${s.history.length}'
+        ? (onStage
+              ? 'stage-${s!.history.length}'
+              : 'session-${s!.phase.name}-${s.history.length}')
         : route.name;
     final remoteSession =
         s?.config.mode == PlayMode.referee && route == AppRoute.session;
@@ -349,6 +380,10 @@ class _ShellState extends State<_Shell> {
         if (!didPop) {
           if (route == AppRoute.hostReferee) {
             widget.nav.session();
+            return;
+          }
+          if (c.prep != null) {
+            c.cancelPrep();
             return;
           }
           if (s?.phase == Phase.playing) c.pause();
@@ -365,7 +400,10 @@ class _ShellState extends State<_Shell> {
               // Guard screens whose main button sits where the previous screen's
               // did. Play screens aren't guarded: the 3-2-1 countdown already
               // separates them, and the first guess can come instantly.
-              child: route == AppRoute.session && s!.phase != Phase.playing
+              child:
+                  route == AppRoute.session &&
+                      s!.phase != Phase.playing &&
+                      !onStage
                   ? InputGuard(key: ValueKey(key), child: screen)
                   : KeyedSubtree(key: ValueKey(key), child: screen),
             ),
@@ -502,6 +540,12 @@ class _TurnClockState extends State<TurnClock>
       if (_lastSecond != -1 && sec >= 1 && sec <= 5 && _counting) {
         _scope.fx.play(Cue.tick);
         _scope.fx.vibrate([40]);
+      }
+      if (_lastSecond == 11 &&
+          sec == 10 &&
+          c.session?.game == GameKind.headrush) {
+        _scope.fx.play(Cue.rushTen);
+        _scope.fx.pulse(3);
       }
       _lastSecond = sec;
     }

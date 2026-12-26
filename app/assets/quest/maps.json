@@ -55,6 +55,20 @@
         50,
         60
       ]
+    },
+    {
+      "game": "headrush",
+      "island": "kingdom",
+      "title": "Head Rush Quest",
+      "subtitle": "Highcrown After Dark",
+      "start": "Saltmere Harbour",
+      "destination": "Highcrown",
+      "stops": [
+        30,
+        40,
+        50,
+        60
+      ]
     }
   ]
 }

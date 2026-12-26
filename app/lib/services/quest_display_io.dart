@@ -315,9 +315,16 @@ class IoQuestDisplayService extends QuestDisplayService {
     '/index.html': 'index.html',
     '/board.js': 'board.js',
     '/scoreboard.js': 'scoreboard.js',
+    '/headrush.js': 'headrush.js',
     '/display.js': 'display.js',
     '/display.css': 'display.css',
     '/fonts/Cinzel.ttf': 'fonts/Cinzel.ttf',
+  };
+
+  /// The app's own fonts, for the Head Rush arena.
+  static const _appFonts = {
+    '/fonts/BricolageGrotesque-ExtraBold.ttf',
+    '/fonts/Inter-Bold.ttf',
   };
 
   Future<void> _handle(HttpRequest request) async {
@@ -343,6 +350,8 @@ class IoQuestDisplayService extends QuestDisplayService {
       String? asset;
       if (_webFiles.containsKey(path)) {
         asset = 'assets/quest/web/${_webFiles[path]}';
+      } else if (_appFonts.contains(path)) {
+        asset = 'assets$path';
       } else if (path == '/maps.json') {
         asset = QuestCatalog.path;
       } else if (path.startsWith('/maps/') &&

@@ -58,7 +58,9 @@ class QuestFeed extends ChangeNotifier {
   /// sync) must not jump back to the time left at the last change.
   String get state {
     if (_holds == 0) _refresh(notify: false);
-    return jsonEncode(_snapshot(controller.remainingMs()));
+    return jsonEncode(
+      _snapshot(controller.remainingMs(), controller.countdownRemainingMs),
+    );
   }
 
   int get revision {
@@ -91,12 +93,15 @@ class QuestFeed extends ChangeNotifier {
     });
   }
 
-  Map<String, Object?> _snapshot(int remainingMs) => questSnapshot(
+  Map<String, Object?> _snapshot(int remainingMs, int countdownMs) =>
+      questSnapshot(
     session: controller.session,
     lobbyGame: _lobbyGame,
     view: _view,
     library: controller.library,
     remainingMs: remainingMs,
+    prep: controller.prep,
+    countdownMs: countdownMs,
   );
 
   /// Moves [revision] on when the state changes. The time left changes every
@@ -105,7 +110,8 @@ class QuestFeed extends ChangeNotifier {
   void _refresh({bool notify = true}) {
     final t = controller.session?.turn;
     final next =
-        '${jsonEncode(_snapshot(0))}|${t?.deadlineMs}|${t?.pausedRemainingMs}';
+        '${jsonEncode(_snapshot(0, 0))}|${t?.deadlineMs}|${t?.pausedRemainingMs}'
+        '|${controller.countdownEndsMs}';
     if (next == _key) return;
     _key = next;
     _revision++;

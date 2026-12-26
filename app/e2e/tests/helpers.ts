@@ -9,7 +9,7 @@ export async function boot(page: Page, opts: { keepStorage?: boolean; showRules?
     await page.evaluate((showRules) => {
       localStorage.clear();
       if (!showRules) {
-        for (const g of ['sprint', 'charades', 'trivia', 'forbidden']) localStorage.setItem(`flutter.flag.rules.${g}`, 'true');
+        for (const g of ['sprint', 'charades', 'trivia', 'forbidden', 'headrush']) localStorage.setItem(`flutter.flag.rules.${g}`, 'true');
       }
     }, !!opts.showRules);
     await page.reload();

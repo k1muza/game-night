@@ -12,7 +12,10 @@ void main() {
       jsonDecode(File('../content/manifest.json').readAsStringSync())
           as Map<String, dynamic>;
   int expected(String game) =>
-      ((manifest['datasets'] as List).firstWhere((d) => d['game'] == game)
+      ([
+                ...manifest['datasets'] as List,
+                ...manifest['standaloneDatasets'] as List,
+              ].firstWhere((d) => d['game'] == game)
               as Map)['cardCount']
           as int;
 
@@ -22,6 +25,7 @@ void main() {
     expect(lib.charades.length, expected('charades'));
     expect(lib.trivia.length, expected('trivia'));
     expect(lib.forbidden.length, expected('forbidden-words'));
+    expect(lib.headrush.length, expected('head-rush'));
     expect(
       lib.sprint.length +
           lib.charades.length +
@@ -57,6 +61,9 @@ void main() {
         'balanceMetrics',
         'editorialMetadata',
         'pathways',
+        'descriptionPathways',
+        'acceptableAnswers',
+        'sourceReferences',
       ];
       // Check object keys, not raw text: card content may legitimately contain
       // these words (e.g. the forbidden clue "verification").
@@ -68,7 +75,13 @@ void main() {
         List l => {for (final v in l) ...keysOf(v)},
         _ => <String>{},
       };
-      for (final f in ['sprint', 'charades', 'trivia', 'forbidden']) {
+      for (final f in [
+        'sprint',
+        'charades',
+        'trivia',
+        'forbidden',
+        'headrush',
+      ]) {
         final keys = keysOf(
           jsonDecode(File('assets/decks/$f.json').readAsStringSync()),
         );

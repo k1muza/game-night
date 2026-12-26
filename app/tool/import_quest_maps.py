@@ -103,6 +103,8 @@ def main(argv):
     renders = os.path.join(src, "renders")
     os.makedirs(OUT, exist_ok=True)
     for old in os.listdir(OUT):
+        if old.startswith("headrush"):
+            continue  # made by e2e/build_night_map.mjs from the Trivia map
         os.remove(os.path.join(OUT, old))
     work = tempfile.mkdtemp(prefix="gn-quest-")
     profile = os.path.join(work, "chrome-profile")
@@ -144,7 +146,10 @@ def main(argv):
             "stops": sorted(int(n) for n in route["stops"]),
         })
         print(m["game"], m["render"], {k: f"{v / 1e6:.2f} MB" for k, v in sizes.items()})
-    with open(os.path.join(OUT, "..", "maps.json"), "w", encoding="utf-8") as f:
+    maps_json = os.path.join(OUT, "..", "maps.json")
+    with open(maps_json, encoding="utf-8") as f:
+        catalog += [m for m in json.load(f)["maps"] if m["game"] == "headrush"]
+    with open(maps_json, "w", encoding="utf-8") as f:
         json.dump({"maps": catalog}, f, indent=2)
     print("wrote", len(catalog), "maps to", OUT)
 

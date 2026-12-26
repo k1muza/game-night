@@ -1,4 +1,4 @@
-// Serializable single-device session state shared by all four games.
+// Serializable single-device session state shared by all games.
 //
 // Lifecycle:  (setup screen) → ready → playing → turnResults → ready … → gameResults
 import '../model/cards.dart';
@@ -24,7 +24,8 @@ enum Outcome {
   /// Trivia: locked a wrong answer — 0.
   wrong,
 
-  /// Trivia: time ran out with no answer — 0.
+  /// Trivia: time ran out with no answer — 0. Head Rush: the term still on
+  /// screen at the buzzer — 0.
   timeout;
 
   int get points => switch (this) {
@@ -58,6 +59,7 @@ class GameConfig {
     this.difficulty,
     this.mode = PlayMode.classic,
     this.questStops,
+    this.categories,
   }) : seconds = seconds ?? 0;
 
   final GameKind game;
@@ -75,6 +77,9 @@ class GameConfig {
   /// other settings by [journeyStopsFor].
   final int? questStops;
 
+  /// Head Rush: category slugs in the mix. null = every category.
+  final Set<String>? categories;
+
   /// Length of the quest-map journey for this game.
   int get journeyStops => questStops ?? journeyStopsFor(this);
 
@@ -88,6 +93,7 @@ class GameConfig {
     'd': difficulty?.name,
     'm': mode.name,
     'qs': journeyStops,
+    if (categories != null) 'cat': categories!.toList(),
   };
 
   factory GameConfig.fromJson(Map<String, dynamic> j) => GameConfig(
@@ -98,6 +104,9 @@ class GameConfig {
     difficulty: j['d'] == null ? null : Difficulty.parse(j['d']),
     mode: j['m'] == null ? PlayMode.classic : PlayMode.values.byName(j['m']),
     questStops: j['qs'],
+    categories: j['cat'] == null
+        ? null
+        : {...(j['cat'] as List).cast<String>()},
   );
 }
 
@@ -113,6 +122,7 @@ int journeyStopsFor(GameConfig c) {
     // Untimed-deck games: a fast team lands roughly one card every 8-10 s.
     GameKind.charades => c.effectiveSeconds / 10,
     GameKind.forbidden => c.effectiveSeconds / 8,
+    GameKind.headrush => c.effectiveSeconds / 6,
   };
   final top = (perTurn * c.rounds).ceil();
   return questStopOptions.firstWhere(

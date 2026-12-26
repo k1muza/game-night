@@ -878,6 +878,11 @@ void main() {
             case GameKind.forbidden:
               final f = library.forbidden[id]!;
               secrets.addAll([f.target, ...f.clues]);
+            case GameKind.headrush:
+              secrets.addAll([
+                library.headrush[id]!.term,
+                library.headrush[id]!.headline,
+              ]);
           }
         }
 
@@ -1006,6 +1011,7 @@ const _allowedKeys = {
   'winners',
   'teams',
   'trivia',
+  'rush',
 };
 
 Iterable<String> _strings(Object? v) sync* {

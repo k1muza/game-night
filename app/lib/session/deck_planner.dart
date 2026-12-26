@@ -18,6 +18,12 @@ class DeckPlanner {
       Difficulty.medium: 0.45,
       Difficulty.hard: 0.15,
     },
+    // Speed is the fun here: a hard term every dozen or so, no more.
+    GameKind.headrush: {
+      Difficulty.easy: 0.52,
+      Difficulty.medium: 0.4,
+      Difficulty.hard: 0.08,
+    },
   };
 
   /// Initialises the persistent, physical-deck order for a game.
@@ -30,7 +36,7 @@ class DeckPlanner {
     final ids = lib.ids(game);
     final unseen = ids.where((id) => !seen.contains(id)).toList()..shuffle(r);
     final displayed = ids.where(seen.contains).toList()..shuffle(r);
-    if (game == GameKind.charades || game == GameKind.forbidden) {
+    if (mixedWeights.containsKey(game)) {
       List<String> balance(List<String> group) {
         final buckets = <Difficulty, List<String>>{};
         for (final id in group) {

@@ -79,5 +79,49 @@
   "triviaRecordedFactCheckStatus": {
     "plausible-unverified": 800
   },
-  "releaseReady": false
+  "releaseReady": false,
+  "standaloneDatasets": [
+    {
+      "game": "head-rush",
+      "path": "head-rush/cards.jsonl",
+      "cardCount": 1500,
+      "currentSchemaVersion": "1.0.0",
+      "currentGitBlobSha": "9d0c700ccf4171063834240e2e19336750c048ea",
+      "currentSource": "Original Head Rush editorial development and Places and Geography expansion, targeted research and automated QA",
+      "categoryCounts": {
+        "animals": 115,
+        "everyday-objects": 215,
+        "entertainment-sports": 114,
+        "food-drinks": 148,
+        "actions": 170,
+        "places-geography": 125,
+        "culture": 150,
+        "personalities": 102,
+        "characters": 115,
+        "internet-slang": 94,
+        "professions": 85,
+        "technology-brands": 67
+      },
+      "difficultyCounts": {
+        "easy": 811,
+        "medium": 576,
+        "hard": 113
+      },
+      "regionalCounts": {
+        "global": 1148,
+        "africa": 206,
+        "zimbabwe-national": 146
+      },
+      "status": "editorial-reviewed",
+      "humanPlaytested": false,
+      "validationPath": "head-rush/validate_cards.py",
+      "editorialReportPath": "head-rush/editorial-report.md",
+      "geographySubcategoryCounts": {
+        "geographical-features": 15,
+        "famous-landmarks": 25,
+        "countries": 60,
+        "cities": 25
+      }
+    }
+  ]
 }

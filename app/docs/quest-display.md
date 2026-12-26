@@ -8,6 +8,7 @@ Each game has an illustrated quest map from the `quest-illustrated` project:
 | Charades | Charades Quest | African (diorama) |
 | Trivia Challenge | Trivia Quest | Kingdom (artistic7) |
 | Tabuu | Tabuu Quest | Fenland (artistic) |
+| Head Rush | Head Rush Quest | Kingdom after dark (the Trivia island, re-lit) |
 
 The host turns on **TV display** from the setup screen's quest-map card, or from the game menu. The app then serves the map over the local network. Any browser on the same Wi-Fi or on the phone's hotspot can open it with the QR code or the address shown, for example `http://192.168.1.20:8090`. The display works offline and needs no app.
 
@@ -25,6 +26,14 @@ The host picks what the TV shows under **On the TV** in the Cast to TV sheet, fr
 - **Scoreboard**: a ranked table over a blurred, darkened copy of the game's map. Each team's row shows its medal and rank (ties share a rank and are marked `=`), its letter and name, its points in every round, its journey toward the destination, and the live total. The row of the team in play glows gold, its current-round cell counts up as points are won, and a line under the name says "Now playing" or how far behind the leader the team is. In each completed round, the best score is picked out in gold. When a score changes, the total counts up and a "+1" floats off it. When the order changes, rows slide to their new places. At the end the champions' row turns gold, the header announces the winner, and fireworks play. Beside a live Trivia question the table moves left as the map does, and drops the journey column.
 
 A screen can pin one view regardless of the host's choice by adding `?view=map` or `?view=scores` to its address. For example, the map on the TV and the table on a laptop beside it.
+
+## Head Rush arena
+
+During a Head Rush turn the TV leaves the map for a full-screen arena: get ready, 3-2-1, then the clock, the got and skipped counts, streaks and every team's score. After the turn it lists the words. In the map view it then returns to the map, where the pin walks the points just won. In the scoreboard view the arena stays up between turns as a ranked table.
+
+- **No spoilers.** The guesser may be facing the TV. While a turn runs, `state.rush` holds only the stage, the clock, the counts and a string of `c`/`s` marks. Words arrive in `rush.recap` once the turn is over, and leave out the term that was on screen at the buzzer.
+- **Dropped connection.** The arena keeps counting down by itself and corrects to the phone's clock when it reconnects.
+- **Code.** `assets/quest/web/headrush.js` draws it, `display.js` decides when it shows, and `_rushSnapshot` in `lib/quest/quest.dart` builds the state.
 
 ## How it works
 
@@ -48,5 +57,7 @@ A screen can pin one view regardless of the host's choice by adding `?view=map` 
 2. Edit `MAPS` in `tool/import_quest_maps.py`: the game, the title, the render and the subtitle.
 3. Run it with a Python that has Pillow, with Chrome or Edge installed:
    `python tool/import_quest_maps.py ../../quest-illustrated`
+
+Head Rush has no render of its own. After changing the Trivia map, run `node build_night_map.mjs` in `e2e/` to rebuild the night version from it.
 
 The tool copies each render's HTML, replaces the cartouche title with the game's title, and re-shoots it at 1x and 2x. It does not modify `quest-illustrated`.

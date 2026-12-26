@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -38,6 +40,9 @@ class PlatformFx implements Fx {
       Cue.reveal => 'reveal',
       Cue.wrong => 'wrong',
       Cue.start => 'start',
+      Cue.rushCorrect => 'rushCorrect',
+      Cue.rushSkip => 'rushSkip',
+      Cue.rushTen => 'rushTen',
     };
     _players[cue]?.stop();
     _players[cue]?.play(AssetSource('audio/$name.wav'), volume: 0.8);
@@ -52,6 +57,14 @@ class PlatformFx implements Fx {
       HapticFeedback.mediumImpact();
     } else {
       HapticFeedback.selectionClick();
+    }
+  }
+
+  @override
+  void pulse(int count) {
+    if (!hapticsEnabled) return;
+    for (var i = 0; i < count; i++) {
+      Timer(Duration(milliseconds: 130 * i), HapticFeedback.heavyImpact);
     }
   }
 

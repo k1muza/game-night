@@ -12,6 +12,7 @@ import '../../session/session.dart';
 import '../../theme/tokens.dart';
 import '../widgets/common.dart';
 import '../widgets/glyphs.dart';
+import 'play_headrush.dart';
 import 'quest_display.dart';
 import 'sheets.dart';
 
@@ -30,6 +31,9 @@ class _SetupScreenState extends State<SetupScreen> {
   int _questions = 5;
   Difficulty? _difficulty;
   PlayMode _mode = PlayMode.classic;
+
+  /// Head Rush: the chosen categories. null = everything.
+  Set<String>? _categories;
   QuestDisplayService? _display;
 
   @override
@@ -69,6 +73,14 @@ class _SetupScreenState extends State<SetupScreen> {
           _difficulty = parsed;
         }
       }
+      final cats = j['c'];
+      if (cats is List && g == GameKind.headrush) {
+        final known = {
+          for (final c in scope.controller.library.headrushCategories) c.slug,
+        };
+        final kept = {...cats.whereType<String>().where(known.contains)};
+        _categories = kept.isEmpty || kept.length == known.length ? null : kept;
+      }
       if (j['m'] == PlayMode.referee.name &&
           _modeAvailable &&
           scope.referee.supported) {
@@ -88,6 +100,7 @@ class _SetupScreenState extends State<SetupScreen> {
         'q': _questions,
         'd': _difficulty?.name,
         'm': _mode.name,
+        if (_categories != null) 'c': _categories!.toList(),
       }),
     );
   }
@@ -174,6 +187,7 @@ class _SetupScreenState extends State<SetupScreen> {
         difficulty: _difficulty,
         mode: _referee ? PlayMode.referee : PlayMode.classic,
         questStops: _journeyStops,
+        categories: _categories,
       ),
       teams,
     );
@@ -450,6 +464,10 @@ class _SetupScreenState extends State<SetupScreen> {
                               _modeSection(context),
                             ],
                             const SizedBox(height: 22),
+                            if (g == GameKind.headrush) ...[
+                              _rushSection(),
+                              const SizedBox(height: 22),
+                            ],
                             QuestMapCard(game: g, stops: _journeyStops),
                             const SizedBox(height: 14),
                             _summary(turns, minutes),
@@ -477,6 +495,10 @@ class _SetupScreenState extends State<SetupScreen> {
                     const SizedBox(height: 22),
                     _teamsSection(),
                     const SizedBox(height: 22),
+                    if (g == GameKind.headrush) ...[
+                      _rushSection(),
+                      const SizedBox(height: 22),
+                    ],
                     QuestMapCard(game: g, stops: _journeyStops),
                     const SizedBox(height: 14),
                     _summary(turns, minutes),
@@ -497,12 +519,93 @@ class _SetupScreenState extends State<SetupScreen> {
                     : Icons.play_arrow_rounded,
                 color: pal.accent,
                 lip: pal.deep,
-                onPressed: _start,
+                onPressed: g == GameKind.headrush && _mixCount == 0
+                    ? null
+                    : _start,
               ),
             ),
           ),
         ],
       ),
+    );
+  }
+
+  /// Head Rush terms left in after the category and difficulty choices.
+  int get _mixCount => AppScope.read(context).controller.library.headrush.values
+      .where(
+        (c) =>
+            (_categories?.contains(c.category) ?? true) &&
+            (_difficulty == null || c.difficulty == _difficulty),
+      )
+      .length;
+
+  void _toggleCategory(String slug, int total) => _update(() {
+    // From "Everything", the first tap picks just that one.
+    final next = {...?_categories};
+    if (!next.remove(slug)) next.add(slug);
+    _categories = next.isEmpty || next.length == total ? null : next;
+  });
+
+  Widget _rushSection() {
+    final scope = AppScope.read(context);
+    final all = scope.controller.library.headrushCategories;
+    final mix = _mixCount;
+    final need = _rounds * _teams.length * _seconds / 6;
+    final tap = scope.store.flag(headRushTapFlag);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            const Eyebrow('Categories'),
+            const Spacer(),
+            Text('$mix terms', style: Gn.uiStyle(13, color: Gn.text3)),
+          ],
+        ),
+        const SizedBox(height: 10),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            _ChoiceChip(
+              label: 'Everything',
+              selected: _categories == null,
+              onTap: () => _update(() => _categories = null),
+            ),
+            for (final c in all)
+              _ChoiceChip(
+                label: c.label,
+                selected: _categories?.contains(c.slug) ?? false,
+                onTap: () => _toggleCategory(c.slug, all.length),
+              ),
+          ],
+        ),
+        if (mix < need) ...[
+          const SizedBox(height: 10),
+          Text(
+            mix == 0
+                ? 'No ${_difficulty?.label.toLowerCase() ?? ''} terms here. Add a category or change the difficulty.'
+                : 'A small mix for this many turns: some terms will come back.',
+            style: Gn.uiStyle(13, color: Gn.warning),
+          ),
+        ],
+        const SizedBox(height: 22),
+        const Eyebrow('Controls'),
+        const SizedBox(height: 7),
+        _Segmented<bool>(
+          options: const [('Tilt', false), ('Tap', true)],
+          value: tap,
+          onChanged: (v) =>
+              setState(() => scope.store.setFlag(headRushTapFlag, v)),
+        ),
+        const SizedBox(height: 7),
+        Text(
+          tap
+              ? 'A teammate taps the answers. No tilting needed.'
+              : 'Tilt down for got it, up to skip.',
+          style: Gn.uiStyle(13, color: Gn.text3, weight: FontWeight.w600),
+        ),
+      ],
     );
   }
 

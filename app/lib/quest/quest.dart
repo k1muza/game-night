@@ -10,6 +10,7 @@ import 'package:flutter/services.dart';
 import '../model/cards.dart';
 import '../model/game_kind.dart';
 import '../session/session.dart';
+import '../session/session_controller.dart';
 import '../theme/tokens.dart';
 
 class QuestMapInfo {
@@ -103,6 +104,9 @@ String _hex(int argb) =>
 /// Each team's `byRound` lists its points per round (null for a round it
 /// has not played yet), live like its score.
 ///
+/// Head Rush adds `rush`, the live turn (see [_rushSnapshot]): the clock and
+/// how many terms were got or skipped, never which.
+///
 /// [view] picks the map or the scoreboard on every display.
 /// [library] supplies the Trivia question and [remainingMs] its clock;
 /// without a library no question is included.
@@ -112,6 +116,8 @@ Map<String, Object?> questSnapshot({
   ContentLibrary? library,
   int remainingMs = 0,
   QuestView view = QuestView.map,
+  PrepStage? prep,
+  int countdownMs = 0,
 }) {
   if (lobbyGame != null) {
     return {
@@ -148,6 +154,8 @@ Map<String, Object?> questSnapshot({
     if (s.phase == Phase.turnResults && last != null)
       'lastTurn': {'team': id(last.team), 'points': last.points},
     'trivia': ?trivia,
+    if (s.game == GameKind.headrush && !finished)
+      'rush': _rushSnapshot(s, library, remainingMs, prep, countdownMs),
     'finished': finished,
     'endedEarly': s.endedEarly,
     'winners': [
@@ -169,6 +177,60 @@ Map<String, Object?> questSnapshot({
           'byRound': byRound[i],
         },
     ],
+  };
+}
+
+/// The Head Rush turn, for the TV's arena.
+///
+/// The player holding the phone may be looking straight at the TV, so nothing
+/// here may hint at the term in play: no term, no category, no difficulty, no
+/// card ID. Terms are listed only in `recap`, once the turn is over, and only
+/// those that were answered (the one on screen at the buzzer stays private).
+Map<String, Object?> _rushSnapshot(
+  Session s,
+  ContentLibrary? library,
+  int remainingMs,
+  PrepStage? prep,
+  int countdownMs,
+) {
+  final t = s.turn;
+  final over = s.phase == Phase.turnResults && s.history.isNotEmpty;
+  final playing = s.phase == Phase.playing && t != null;
+  final events = [
+    for (final e in over ? s.history.last.events : (t?.events ?? const []))
+      if (e.outcome != Outcome.timeout) e,
+  ];
+  int count(Outcome o) => events.where((e) => e.outcome == o).length;
+  return {
+    'stage': over
+        ? 'results'
+        : prep != null
+        ? prep.name
+        : !playing
+        ? 'ready'
+        : t.paused
+        ? 'paused'
+        : 'playing',
+    // Changes with every turn, so the TV knows when to start afresh.
+    'turn': over ? s.history.length - 1 : s.history.length,
+    'midTurn': playing,
+    'totalMs': s.config.effectiveSeconds * 1000,
+    'remainingMs': playing
+        ? remainingMs
+        : (over ? 0 : s.config.effectiveSeconds * 1000),
+    if (prep == PrepStage.countdown) 'countdownMs': countdownMs,
+    'correct': count(Outcome.correct),
+    'skipped': count(Outcome.pass),
+    // One letter per answer in order: c got it, s skipped.
+    'marks': [
+      for (final e in events) e.outcome == Outcome.correct ? 'c' : 's',
+    ].join(),
+    if (over && library != null)
+      'recap': [
+        for (final e in events)
+          if (library.headrush[e.cardId] case final card?)
+            {'term': card.headline, 'got': e.outcome == Outcome.correct},
+      ],
   };
 }
 

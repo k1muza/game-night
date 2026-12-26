@@ -13,6 +13,8 @@ import '../../session/session.dart';
 import '../../theme/tokens.dart';
 import '../widgets/common.dart';
 import '../widgets/glyphs.dart';
+import '../widgets/tilt_guide.dart';
+import 'play_headrush.dart';
 import 'sheets.dart';
 
 class HandoverScreen extends StatefulWidget {
@@ -24,9 +26,18 @@ class HandoverScreen extends StatefulWidget {
 class _HandoverScreenState extends State<HandoverScreen> {
   int? _count;
   Timer? _timer;
+  late final bool _headRush =
+      AppScope.read(context).controller.session?.game == GameKind.headrush;
+
+  @override
+  void initState() {
+    super.initState();
+    if (_headRush) LandscapeLock.enterFullScreen();
+  }
 
   @override
   void dispose() {
+    if (_headRush) LandscapeLock.leaveFullScreen();
     _timer?.cancel();
     super.dispose();
   }
@@ -35,6 +46,11 @@ class _HandoverScreenState extends State<HandoverScreen> {
     final scope = AppScope.of(context);
     scope.fx.unlock();
     restoreFullscreen(scope);
+    if (scope.controller.session?.game == GameKind.headrush) {
+      // The stage takes over: it waits for the phone to go up, then counts.
+      scope.controller.beginPrep();
+      return;
+    }
     scope.fx.play(Cue.tick);
     setState(() => _count = 3);
     _timer = Timer.periodic(const Duration(milliseconds: 650), (t) {
@@ -103,7 +119,15 @@ class _HandoverScreenState extends State<HandoverScreen> {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        if (!compact) ...[
+                        if (s.game == GameKind.headrush) ...[
+                          if (!scope.store.flag(headRushTapFlag)) ...[
+                            ConstrainedBox(
+                              constraints: const BoxConstraints(maxWidth: 420),
+                              child: TiltGuide(height: compact ? 130 : 190),
+                            ),
+                            const SizedBox(height: 24),
+                          ],
+                        ] else if (!compact) ...[
                           Transform.rotate(
                             angle: -5 * pi / 180,
                             child: Container(
@@ -152,7 +176,8 @@ class _HandoverScreenState extends State<HandoverScreen> {
                             height: 1.4,
                           ),
                         ),
-                        if (s.game.hiddenCard) ...[
+                        if (s.game.hiddenCard &&
+                            s.game != GameKind.headrush) ...[
                           const SizedBox(height: 14),
                           Pill(
                             text: 'Card stays hidden until you start',
@@ -173,9 +198,11 @@ class _HandoverScreenState extends State<HandoverScreen> {
           const SizedBox(height: 12),
           if (c.canStartTurn)
             GnButton(
-              label: s.game == GameKind.trivia
-                  ? 'Start the questions'
-                  : 'Start the clock',
+              label: switch (s.game) {
+                GameKind.trivia => 'Start the questions',
+                GameKind.headrush => 'I’m ready',
+                _ => 'Start the clock',
+              },
               icon: Icons.play_arrow_rounded,
               color: pal.accent,
               lip: pal.deep,
@@ -196,12 +223,12 @@ class _HandoverScreenState extends State<HandoverScreen> {
           SizedBox(
             height: 40,
             child: Center(
-              child: Text(
-                s.game.hiddenCard
-                    ? 'Everyone else: eyes off the screen'
-                    : 'Same difficulty mix for every team',
-                style: Gn.uiStyle(13, color: Gn.text3),
-              ),
+              child: Text(switch (s.game) {
+                GameKind.trivia => 'Same difficulty mix for every team',
+                GameKind.headrush =>
+                  'The clock waits until the phone is on your forehead',
+                _ => 'Everyone else: eyes off the screen',
+              }, style: Gn.uiStyle(13, color: Gn.text3)),
             ),
           ),
         ],
@@ -225,6 +252,10 @@ class _HandoverScreenState extends State<HandoverScreen> {
     GameKind.forbidden => (
       'Pass the phone to your clue-giver',
       '$team guess. One player from another team watches over the shoulder and taps BUZZ for a forbidden word.',
+    ),
+    GameKind.headrush => (
+      'Pass the phone to your guesser',
+      '$team describe it or act it out. Just never say the words on the screen. $secs seconds.',
     ),
     GameKind.trivia => (
       'Huddle up, $team',

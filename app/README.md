@@ -1,6 +1,6 @@
 # Game Night — Flutter mobile and web app
 
-Four party games for a group: 30-Second Sprint, Charades, Trivia Challenge and Tabuu. Classic play remains one phone passed around the room. Sprint and Tabuu optionally support a referee on a second phone, in its web browser (no app needed there). There are no accounts or cloud backend.
+Five party games for a group: 30-Second Sprint, Charades, Trivia Challenge, Tabuu and Head Rush. Classic play remains one phone passed around the room. Sprint and Tabuu optionally support a referee on a second phone, in its web browser (no app needed there). There are no accounts or cloud backend.
 
 The card decks are **candidate drafts** (see `../content/README.md`). The app is suitable for development and private playtesting, not release.
 
@@ -66,11 +66,14 @@ npx playwright test tests/quest_display.spec.ts # TV display engine, both transp
 | `test/local_referee_test.dart` | The referee host over real loopback sockets: serving the page, hello/ready gating, hidden card before the turn, duplicate and stale BUZZ, Sprint marks and deadline races, held review score and corrections, page close/hide/heartbeat pausing, reconnect, takeover by a newer page, Classic fallback, game over and port reuse |
 | `test/host_referee_screen_test.dart` | Setup's Host Referee option, the QR/address screen, connected state and hosting failures |
 | `test/app_flow_test.dart` | Home → setup defaults → handover hides the card → play; Time! splash, late-tap guard, wake lock; double-tap can't skip results or start the next clock; Resume/Discard; refresh mid-turn; Trivia reveal; paused overlay |
-| `test/content_test.dart` | 2,300 cards match the manifest, IDs preserved, no editorial keys in runtime decks |
+| `test/content_test.dart` | The 2,300 manifest cards and the Head Rush set match their sources, IDs preserved, no editorial keys in runtime decks |
 | `e2e/tests/gameplay.spec.ts` | Real Chromium, release build, Pixel-class viewport: full journeys for all four games, concealment during handover, refresh mid-turn (no time gained), refresh between turns + Resume, discard confirmation, **offline play after first load**, 360×640 layout |
 | `test/cast_test.dart` | Google Cast against a fake Cast device on real sockets: protocol framing, launch and join, state mirroring, connection loss, heartbeat timeout, reconnection and catch-up, address changes, takeover by another phone, recovery after an app restart, launch errors; no card content reaches the TV |
 | `test/cast_sheet_test.dart`, `test/quest_display_test.dart` | The Cast to TV sheet and status pill; the browser display server and long-poll |
 | `e2e/tests/quest_display.spec.ts` | The TV display engine in Chromium over HTTP long-poll and as the Cast receiver: live updates, the scoreboard view (ranking, rounds, live re-ranking, champions, view switching and pinning), reconnect overlay and catch-up, ended screen, malformed messages, receiver self-close |
+| `test/headrush_test.dart` | Head Rush: tilt detection (dwell, re-arm, refractory, jolts, resting angle), scoring, categories, buzzer term, what the TV may see, big-term fitting, and a whole turn on the phone |
+| `e2e/tests/headrush.spec.ts` | Head Rush in a browser with no motion sensor: tap controls at three screen sizes |
+| `e2e/tests/headrush_display.spec.ts` | The Head Rush TV arena: every stage, long names, six teams, 720p to 4K and 4:3, dropped connection |
 
 ## Architecture
 
@@ -97,6 +100,8 @@ e2e/            Playwright tests + tiny static server
 **Timer.** The turn stores an absolute `deadlineMs`, never a counter. `remainingMs()` is computed from the clock; `tick()` settles expiry exactly once (it changes the phase). Every scoring action calls `tick()` first, so a tap that lands after the deadline is ignored even if no frame has run. Refresh and backgrounding can't add time; pause stores the remaining time explicitly. The clock is injectable, so tests advance a fake clock instead of waiting.
 
 **Persistence.** The whole session (teams, scores, round, active team, current turn and its deadline, used IDs, history) is saved after every change. Each game's full ordered card deck is independently stored as a FIFO circular queue: reveal moves the front card to the bottom immediately. It survives sessions, rematches and restarts. Session-local used IDs prevent repeats during a game, while legacy seen-card history seeds the first queue with unseen cards first. Content reconciliation keeps unchanged ordering, removes deleted IDs and puts new cards first.
+
+**Head Rush.** The phone goes on the guesser's forehead, screen to the team. `lib/services/motion.dart` streams the accelerometer into `TiltDetector` (`lib/session/tilt_detector.dart`), which has no Flutter code and is tuned by the constants at its top. Tilt down is got it, tilt up is skip, and the phone must come back upright before it can answer again. Without a sensor, a teammate taps on-screen pads. "Phone up" and the 3-2-1 are `PrepStage` in the controller, so the TV shows them too.
 
 **Content.** `tool/build_content.dart` reads the canonical JSONL, checks it against `manifest.json` (counts, schema versions, gameType, unique IDs, Sprint 2/2/1 pattern, four distinct Trivia options, five Forbidden clues…) and emits slim decks with only playable fields. Editorial notes, mime hints, sample clues, source hints, verification and quality data never reach the browser.
 

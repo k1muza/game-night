@@ -17,6 +17,7 @@ ContentLibrary realLibrary() => _lib ??= ContentLibrary.fromJson(
   charades: File('assets/decks/charades.json').readAsStringSync(),
   trivia: File('assets/decks/trivia.json').readAsStringSync(),
   forbidden: File('assets/decks/forbidden.json').readAsStringSync(),
+  headrush: File('assets/decks/headrush.json').readAsStringSync(),
 );
 
 class FakeClock {

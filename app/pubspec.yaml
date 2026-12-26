@@ -1,5 +1,5 @@
 name: game_night
-description: "Game Night — single-device party games (30-Second Sprint, Charades, Trivia Challenge, Tabuu)."
+description: "Game Night — single-device party games (30-Second Sprint, Charades, Trivia Challenge, Tabuu, Head Rush)."
 publish_to: 'none'
 version: 0.1.0+1
 
@@ -14,6 +14,7 @@ dependencies:
     sdk: flutter
   package_info_plus: ^10.2.2
   qr_flutter: ^4.1.0
+  sensors_plus: ^7.1.1
   shared_preferences: ^2.5.6
   wakelock_plus: ^1.7.0
   web: ^1.1.1
@@ -32,6 +33,7 @@ flutter:
     - assets/decks/charades.json
     - assets/decks/trivia.json
     - assets/decks/forbidden.json
+    - assets/decks/headrush.json
     # Live quest maps (tool/import_quest_maps.py) and the TV display page.
     - assets/quest/maps.json
     - assets/quest/maps/

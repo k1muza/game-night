@@ -84,6 +84,17 @@ class PlatformFx implements Fx {
           for (final (i, f) in [523.0, 659.0, 784.0, 1046.0].indexed) {
             _tone(f, i * 0.09, 0.2);
           }
+        case Cue.rushCorrect:
+          _tone(784, 0, 0.12, gain: 0.3);
+          _tone(1175, 0.08, 0.14, gain: 0.3);
+          _tone(1568, 0.16, 0.28, gain: 0.3);
+        case Cue.rushSkip:
+          _tone(440, 0, 0.14, type: 'triangle', gain: 0.32);
+          _tone(262, 0.1, 0.2, type: 'triangle', gain: 0.32);
+        case Cue.rushTen:
+          for (var i = 0; i < 3; i++) {
+            _tone(988, i * 0.15, 0.1, gain: 0.26);
+          }
       }
     } catch (_) {}
   }
@@ -93,6 +104,14 @@ class PlatformFx implements Fx {
     try {
       web.window.navigator.vibrate(pattern.map((e) => e.toJS).toList().toJS);
     } catch (_) {}
+  }
+
+  @override
+  void pulse(int count) {
+    if (!hapticsEnabled) return;
+    vibrate([
+      for (var i = 0; i < count; i++) ...[if (i > 0) 70, 70],
+    ]);
   }
 
   @override

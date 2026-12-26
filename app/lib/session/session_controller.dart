@@ -12,6 +12,16 @@ typedef NowMs = int Function();
 
 int systemNow() => DateTime.now().millisecondsSinceEpoch;
 
+/// Head Rush: what the phone waits for before the clock starts (or restarts
+/// after a pause).
+enum PrepStage {
+  /// Waiting for the phone to be held up to the player's forehead.
+  position,
+
+  /// 3-2-1.
+  countdown,
+}
+
 /// Owns the single local game session: team rotation, rounds, decks, the turn
 /// clock and scoring. UI code calls these methods; every method validates the
 /// current phase, so invalid transitions and duplicate scoring are impossible.
@@ -72,6 +82,74 @@ class SessionController extends ChangeNotifier {
     notifyListeners();
   }
 
+  // ---------------------------------------------------------- Head Rush prep
+
+  static const prepCountdownMs = 3000;
+
+  PrepStage? _prep;
+  int? _countdownEndsMs;
+
+  /// Head Rush only: the phone is being raised, or the 3-2-1 is running. Kept
+  /// here rather than in the screen so TVs can show the same countdown. Not
+  /// saved: after a restart the player simply gets ready again.
+  PrepStage? get prep => _prep;
+  int? get countdownEndsMs => _countdownEndsMs;
+
+  int get countdownRemainingMs =>
+      _countdownEndsMs == null ? 0 : max(0, _countdownEndsMs! - now());
+
+  /// Asks the player to raise the phone, before a turn or after a pause.
+  bool beginPrep() {
+    final s = _session;
+    if (s == null || s.game != GameKind.headrush) return false;
+    final before = s.phase == Phase.ready && canStartTurn;
+    final paused = s.phase == Phase.playing && s.turn?.paused == true;
+    if (!before && !paused) return false;
+    _prep = PrepStage.position;
+    _countdownEndsMs = null;
+    notifyListeners();
+    return true;
+  }
+
+  void beginCountdown() {
+    if (_prep != PrepStage.position) return;
+    _prep = PrepStage.countdown;
+    _countdownEndsMs = now() + prepCountdownMs;
+    notifyListeners();
+  }
+
+  /// The phone came down during the 3-2-1: wait for it again, so the first
+  /// term can't appear in front of the player.
+  void interruptCountdown() {
+    if (_prep != PrepStage.countdown) return;
+    _prep = PrepStage.position;
+    _countdownEndsMs = null;
+    notifyListeners();
+  }
+
+  void cancelPrep() {
+    if (_prep == null) return;
+    _clearPrep();
+    notifyListeners();
+  }
+
+  void _clearPrep() {
+    _prep = null;
+    _countdownEndsMs = null;
+  }
+
+  /// Starts or resumes the turn once the 3-2-1 is over. Safe to call every
+  /// frame.
+  void tickPrep() {
+    if (_prep != PrepStage.countdown || countdownRemainingMs > 0) return;
+    _clearPrep();
+    if (_session?.phase == Phase.ready) {
+      startTurn();
+    } else {
+      resume();
+    }
+  }
+
   /// Number of milliseconds input stays locked after a turn ends, so late taps
   /// from the clue-giver aren't mistaken for anything else.
   static const lateTapGuardMs = 900;
@@ -83,6 +161,7 @@ class SessionController extends ChangeNotifier {
   void restore() {
     _refereeReady = false;
     _refereeCorrectionPending = false;
+    _clearPrep();
     _session = store.loadSession();
     var needsCommit = false;
     for (final game in GameKind.values) {
@@ -164,12 +243,7 @@ class SessionController extends ChangeNotifier {
     if (fingerprints == null) return true;
     final games = library.manifest?['games'] as Map<String, dynamic>?;
     if (games == null) return fingerprints.isEmpty;
-    final runtimeName = switch (s.game) {
-      GameKind.sprint => 'sprint',
-      GameKind.charades => 'charades',
-      GameKind.trivia => 'trivia',
-      GameKind.forbidden => 'forbidden',
-    };
+    final runtimeName = s.game.name;
     final current = games[runtimeName] as Map<String, dynamic>?;
     return current != null &&
         fingerprints[runtimeName] == current['runtimeFingerprint'];
@@ -204,6 +278,7 @@ class SessionController extends ChangeNotifier {
     assert(teams.length >= 2 && teams.length <= 6);
     _refereeReady = false;
     _refereeCorrectionPending = false;
+    _clearPrep();
     final seed = _random.nextInt(1 << 31);
     _reconcilePersistentDeck(config.game);
     _session = Session(
@@ -229,6 +304,7 @@ class SessionController extends ChangeNotifier {
   void discard() {
     _refereeReady = false;
     _refereeCorrectionPending = false;
+    _clearPrep();
     _session = null;
     store.saveSession(null);
     notifyListeners();
@@ -249,6 +325,7 @@ class SessionController extends ChangeNotifier {
       difficulty: s.config.difficulty,
       mode: PlayMode.classic,
       questStops: s.config.questStops ?? s.config.journeyStops,
+      categories: s.config.categories,
     );
     _commit();
   }
@@ -270,6 +347,7 @@ class SessionController extends ChangeNotifier {
     final s = _session;
     if (s == null || s.phase == Phase.gameResults) return;
     _refereeCorrectionPending = false;
+    _clearPrep();
     if (s.phase == Phase.playing) _endTurn(EndReason.finished);
     if (s.phase == Phase.turnReview) confirmReview();
     if (s.history.isEmpty) {
@@ -315,12 +393,22 @@ class SessionController extends ChangeNotifier {
       return true;
     }
     return q.any(
+      // Head Rush reuses its oldest cards when a small category runs out.
       (id) =>
-          !s.used.contains(id) &&
-          (s.config.difficulty == null ||
-              s.game == GameKind.sprint ||
-              library.difficultyOf(s.game, id) == s.config.difficulty),
+          (s.game == GameKind.headrush || !s.used.contains(id)) &&
+          _inMix(s, id),
     );
+  }
+
+  /// Whether a card belongs to the difficulty and categories chosen in setup.
+  bool _inMix(Session s, String id) {
+    final d = s.config.difficulty;
+    if (s.game == GameKind.sprint) return true;
+    if (d != null && library.difficultyOf(s.game, id) != d) return false;
+    final cats = s.config.categories;
+    return cats == null ||
+        s.game != GameKind.headrush ||
+        cats.contains(library.headrush[id]!.category);
   }
 
   String? _firstEligibleTrivia(
@@ -349,7 +437,9 @@ class SessionController extends ChangeNotifier {
   bool startTurn() {
     final s = _session;
     if (s == null || s.phase != Phase.ready || !canStartTurn) return false;
+    _clearPrep();
     final t = Turn(turnId: _newId());
+    _lastMarkMs = null;
     s.turn = t;
     s.phase = Phase.playing;
     if (s.game == GameKind.trivia) {
@@ -619,6 +709,14 @@ class SessionController extends ChangeNotifier {
 
   // ------------------------------------------------------ Charades / Forbidden
 
+  /// When the last card was marked, to tell whether players had time to see
+  /// the one after it.
+  int? _lastMarkMs;
+
+  /// A Head Rush term shown for less than this at the buzzer (hidden behind
+  /// the last answer's green or orange screen) isn't listed in the results.
+  static const unseenMs = 1000;
+
   /// Records the on-screen card and immediately deals the next one.
   void mark(Outcome outcome, {String? expectedCardInstanceId}) {
     final s = _session;
@@ -658,7 +756,7 @@ class SessionController extends ChangeNotifier {
     final s = _session;
     if (s == null) return false;
     final allowed = switch (s.game) {
-      GameKind.charades =>
+      GameKind.charades || GameKind.headrush =>
         outcome == Outcome.correct || outcome == Outcome.pass,
       GameKind.forbidden =>
         outcome == Outcome.correct ||
@@ -681,11 +779,62 @@ class SessionController extends ChangeNotifier {
         origin: origin,
       ),
     );
+    _lastMarkMs = now();
     t.cardId = _draw();
     t.cardInstanceId = _newId();
+    if (t.cardId == null && s.game == GameKind.headrush) {
+      // A mix smaller than one turn, all played: the turn is complete.
+      _endTurn(EndReason.finished);
+      return true;
+    }
     _commit();
     return true;
   }
+
+  /// Head Rush: fixes a mis-tilt on the results screen, before the next team
+  /// plays. Swaps one term between got and not got, and moves the team's score
+  /// by the difference.
+  bool toggleResult(int index) {
+    final s = _session;
+    if (s == null ||
+        s.game != GameKind.headrush ||
+        s.phase != Phase.turnResults ||
+        s.history.isEmpty ||
+        index < 0 ||
+        index >= s.history.last.events.length) {
+      return false;
+    }
+    final record = s.history.last;
+    final events = List<TurnEvent>.of(record.events);
+    final was = events[index];
+    // The buzzer term only ever takes the last place; switched off again, it
+    // goes back to being the one time ran out on.
+    final unanswered =
+        s.turn?.ended == EndReason.time &&
+        index == events.length - 1 &&
+        _buzzerCard == was.cardId;
+    events[index] = TurnEvent(
+      was.cardId,
+      was.outcome == Outcome.correct
+          ? (unanswered ? Outcome.timeout : Outcome.pass)
+          : Outcome.correct,
+      cardInstanceId: was.cardInstanceId,
+      origin: was.origin,
+    );
+    final points = events.fold(0, (n, e) => n + e.outcome.points);
+    s.scores[record.team] += points - record.points;
+    s.history[s.history.length - 1] = TurnRecord(
+      team: record.team,
+      round: record.round,
+      points: points,
+      events: events,
+    );
+    _commit();
+    return true;
+  }
+
+  /// The card that was on screen when the last turn's time ran out.
+  String? get _buzzerCard => _session?.turn?.cardId;
 
   /// Undoes the most recent Correct/Pass/Violation and returns that card to the
   /// screen. Only while the clock is still running.
@@ -735,7 +884,7 @@ class SessionController extends ChangeNotifier {
     final q = store.loadDeck(s.game);
     if (q.isEmpty) q.addAll(library.ids(s.game));
     q.shuffle(Random(s.seed ^ now()));
-    if (s.game == GameKind.charades || s.game == GameKind.forbidden) {
+    if (DeckPlanner.mixedWeights.containsKey(s.game)) {
       final buckets = <Difficulty, List<String>>{};
       for (final id in q) {
         buckets.putIfAbsent(library.difficultyOf(s.game, id), () => []).add(id);
@@ -883,12 +1032,14 @@ class SessionController extends ChangeNotifier {
     final s = _session!;
     final q = store.loadDeck(s.game);
     if (q.isEmpty) return null;
-    final index = q.indexWhere((id) {
-      if (s.used.contains(id)) return false;
-      if (s.config.difficulty == null) return true;
-      if (s.game == GameKind.sprint) return true;
-      return library.difficultyOf(s.game, id) == s.config.difficulty;
-    });
+    var index = q.indexWhere((id) => !s.used.contains(id) && _inMix(s, id));
+    if (index < 0 && s.game == GameKind.headrush) {
+      // A small category ran out. Nobody can tap "reshuffle" with the phone on
+      // someone's forehead, so bring back the card played longest ago (drawn
+      // cards go to the back of the queue), but never one from this turn.
+      final thisTurn = {for (final e in s.turn!.events) e.cardId};
+      index = q.indexWhere((id) => !thisTurn.contains(id) && _inMix(s, id));
+    }
     if (index < 0) return null;
     final id = q.removeAt(index);
     q.add(id);
@@ -922,6 +1073,19 @@ class SessionController extends ChangeNotifier {
                   : ActionOrigin.host,
             ),
         ]);
+    }
+    if (s.game == GameKind.headrush &&
+        reason == EndReason.time &&
+        t.cardId != null &&
+        (_lastMarkMs == null || now() - _lastMarkMs! >= unseenMs)) {
+      // Listed in the results so a shout right on the buzzer can be allowed.
+      t.events.add(
+        TurnEvent(
+          t.cardId!,
+          Outcome.timeout,
+          cardInstanceId: t.cardInstanceId,
+        ),
+      );
     }
     t.ended = reason;
     t.deadlineMs = null;

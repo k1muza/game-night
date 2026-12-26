@@ -10,9 +10,10 @@ Mobile-first party games for Zimbabwean youth aged 16–30, with African and glo
 | Charades | 600 | [cards](content/charades/cards.jsonl) |
 | Trivia Challenge | 800 | [cards](content/trivia/cards.jsonl) |
 | Tabuu | 500 | [cards](content/forbidden-words/cards.jsonl) |
-| **Total** | **2,300** | |
+| Head Rush | 1,500 | [cards](content/head-rush/cards.jsonl) |
+| **Total** | **3,800** | |
 
-All four candidate libraries are present. Counts do not imply editorial approval, verified facts or production readiness. See [content documentation](content/README.md) for layout, provenance, schema compatibility and release gates.
+All five candidate libraries are present. Counts do not imply editorial approval, verified facts or production readiness. See [content documentation](content/README.md) for layout, provenance, schema compatibility and release gates.
 
 Foundational design: [research.md](research.md).
 

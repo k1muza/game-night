@@ -46,11 +46,17 @@ void main(List<String> args) {
     bytes += dest.lengthSync();
   }
 
-  for (final f in ['board.js', 'scoreboard.js', 'display.js', 'display.css']) {
+  for (final f in ['board.js', 'scoreboard.js', 'headrush.js', 'display.js', 'display.css']) {
     copy('${web.path}/$f', f);
   }
   copy('${web.path}/fonts/Cinzel.ttf', 'fonts/Cinzel.ttf');
   copy('${web.path}/fonts/OFL-Cinzel.txt', 'fonts/OFL-Cinzel.txt');
+  for (final f in ['BricolageGrotesque-ExtraBold', 'Inter-Bold']) {
+    copy('assets/fonts/$f.ttf', 'fonts/$f.ttf');
+  }
+  for (final f in ['OFL-BricolageGrotesque', 'OFL-Inter']) {
+    copy('assets/fonts/$f.txt', 'fonts/$f.txt');
+  }
   copy('cast_receiver/receiver.js', 'receiver.js');
   for (final f in Directory('assets/quest/maps').listSync().whereType<File>()) {
     final name = f.uri.pathSegments.last;

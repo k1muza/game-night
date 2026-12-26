@@ -1,0 +1,600 @@
+[places-geography|countries|easy|zimbabwe-national]
+Zimbabwe|Country shaped around the high plateau between the Zambezi and Limpopo|Flag features a stone bird and a red star
+[places-geography|countries|easy|africa]
+South Africa~RSA|Nation associated with Springboks and Bafana Bafana|Its three capital cities include Pretoria and Cape Town
+[places-geography|countries|easy|africa]
+Zambia|Northern neighbour of Zimbabwe across the Zambezi|Football team nicknamed Chipolopolo
+[places-geography|countries|easy|africa]
+Botswana|Landlocked country whose capital is Gaborone|Home to the Okavango Delta
+[places-geography|countries|easy|africa]
+Mozambique|Country east of Zimbabwe with a long Indian Ocean coast|Portuguese-speaking nation with Maputo as capital
+[places-geography|countries|medium|africa]
+Malawi|Landlocked nation known for a vast freshwater lake|Capital city is Lilongwe
+[places-geography|countries|easy|africa]
+Namibia|Country west of Botswana with a desert coastline|Capital city is Windhoek
+[places-geography|countries|easy|africa]
+Kenya|East African nation famous for distance runners|Capital Nairobi has a national park nearby
+[places-geography|countries|medium|africa]
+Tanzania|Home of Mount Kilimanjaro and Zanzibar|Flag has a diagonal black stripe bordered in yellow
+[places-geography|countries|medium|africa]
+Uganda|East African nation with Kampala as capital|Flag features a crested crane
+[places-geography|countries|medium|africa]
+Ethiopia|Home of injera and long-distance running champions|Capital city is Addis Ababa
+[places-geography|countries|medium|africa]
+Ghana|West African country whose football team is Black Stars|Home of highlife music and kente cloth
+[places-geography|countries|easy|africa]
+Nigeria|Home to Nollywood and many Afrobeats stars|Green and white national flag
+[places-geography|countries|medium|africa]
+Senegal|Country represented by Lions of Teranga|Capital Dakar sits on the Atlantic coast
+[places-geography|countries|medium|africa]
+Cameroon|African nation nicknamed Africa in miniature|Football team is Indomitable Lions
+[places-geography|countries|medium|africa]
+Morocco|North African country with Marrakech and Casablanca|Atlas Mountains and red flag with green star
+[places-geography|countries|easy|africa]
+Egypt|Nation famous for ancient pharaohs|Pyramids and Nile Valley
+[places-geography|countries|medium|africa]
+Madagascar|Large island off southeastern Africa|Famous for wild lemurs and baobabs
+[places-geography|countries|medium|africa]
+Mauritius|Island nation in the Indian Ocean|Dodo once lived there
+[places-geography|countries|medium|africa]
+Angola|Portuguese-speaking country north of Namibia|Capital is Luanda on Atlantic coast
+[places-geography|countries|medium|africa]
+Rwanda|East African country known as land of a thousand hills|Capital city is Kigali
+[places-geography|countries|hard|africa]
+Democratic Republic of the Congo~DR Congo~DRC~Congo-Kinshasa|Vast Central African country with Kinshasa as capital|Home to the Congo River basin and bonobos
+[places-geography|countries|hard|africa]
+Somalia|Horn of Africa country with a long Indian Ocean coast|Flag is blue with one white star
+[places-geography|countries|medium|africa]
+Côte d'Ivoire~Ivory Coast|West African cocoa-producing nation|Didier Drogba represented its national football team
+[places-geography|countries|hard|africa]
+Tunisia|North African country by Mediterranean Sea|Ancient Carthage was near its capital
+[places-geography|countries|hard|africa]
+Algeria|Large North African nation with much of Sahara|Capital is Algiers and flag has crescent and star
+[places-geography|countries|easy|global]
+Brazil|Largest country in South America|Carnival, samba and five men's football World Cup wins
+[places-geography|countries|medium|global]
+Argentina|South American home of Lionel Messi|Capital Buenos Aires and tango
+[places-geography|countries|easy|global]
+Mexico|Country south of United States|Mariachi music, tacos and ancient Maya sites
+[places-geography|countries|easy|global]
+Jamaica|Caribbean island associated with reggae and Usain Bolt|Capital Kingston and black-green-gold flag
+[places-geography|countries|easy|global]
+United States~USA~US~United States of America|Country of fifty states|Hollywood, NBA and New York City
+[places-geography|countries|easy|global]
+Canada|Country north of United States|Red maple leaf flag and ice hockey
+[places-geography|countries|easy|global]
+United Kingdom~UK~Britain|Country consisting of England, Scotland, Wales and Northern Ireland|London, royal family and Union Jack
+[places-geography|countries|easy|global]
+France|Country famous for baguettes and croissants|Paris and blue-white-red flag
+[places-geography|countries|easy|global]
+Spain|European country associated with flamenco and paella|Home of Real Madrid and Barcelona football clubs
+[places-geography|countries|medium|global]
+Portugal|Country on Iberian Peninsula west of Spain|Cristiano Ronaldo's homeland
+[places-geography|countries|easy|global]
+Italy|Boot-shaped European country|Pizza, pasta and Rome
+[places-geography|countries|easy|global]
+Germany|European home of Bundesliga and Oktoberfest|Capital Berlin and black-red-gold flag
+[places-geography|countries|medium|global]
+Netherlands~Holland|European country known for tulips and windmills|Orange football kits and Amsterdam canals
+[places-geography|countries|medium|global]
+Switzerland|Alpine nation with watches and chocolate|Red flag with white cross
+[places-geography|countries|medium|global]
+Greece|Country associated with ancient Olympics and mythology|White and blue island architecture
+[places-geography|countries|easy|global]
+Russia|World's largest country by area|Moscow, ballet and vast Siberia
+[places-geography|countries|easy|global]
+Türkiye~Turkey|Country straddling Europe and Asia|Istanbul, kebabs and Turkish delights
+[places-geography|countries|medium|global]
+Saudi Arabia|Arabian Peninsula nation with Mecca and Medina|Capital Riyadh and major oil industry
+[places-geography|countries|medium|global]
+United Arab Emirates~UAE|Federation of seven emirates|Home of Dubai and Abu Dhabi
+[places-geography|countries|easy|global]
+India|Nation associated with Bollywood and cricket|Taj Mahal and saffron-white-green flag
+[places-geography|countries|medium|global]
+Pakistan|South Asian country with Islamabad as capital|Cricket rivalry with India and green flag with crescent
+[places-geography|countries|easy|global]
+China|Nation famous for giant pandas and dumplings|Great Wall and red flag with yellow stars
+[places-geography|countries|easy|global]
+Japan|Island nation known for sushi and anime|Flag has a red circle on white
+[places-geography|countries|medium|global]
+South Korea~Republic of Korea|Country associated with K-pop and Korean dramas|Capital Seoul and home of Samsung
+[places-geography|countries|medium|global]
+Thailand|Southeast Asian nation known for pad Thai|Capital Bangkok and ornate temples
+[places-geography|countries|easy|global]
+Australia|Country famous for kangaroos and koalas|Sydney Opera House and Great Barrier Reef
+[places-geography|countries|easy|global]
+New Zealand~Aotearoa|Island nation represented by All Blacks rugby team|Kiwi birds and Māori haka
+[places-geography|countries|medium|global]
+Ireland~Republic of Ireland|Island country associated with shamrocks and Gaelic sports|Capital Dublin and green-white-orange flag
+[places-geography|countries|medium|global]
+Norway|Scandinavian country known for fjords|Midnight sun and capital Oslo
+[places-geography|countries|medium|global]
+Indonesia|Southeast Asian nation of thousands of islands|Bali and Borobudur temple
+[places-geography|countries|medium|global]
+Philippines~The Philippines|Island nation with Manila as capital|Known for jeepneys and many overseas workers
+[places-geography|countries|medium|global]
+Vietnam|Southeast Asian country with a long coastline|Pho noodles and capital Hanoi
+[places-geography|countries|medium|global]
+Belgium|Country famous for waffles and chocolate|Capital Brussels and football team Red Devils
+[places-geography|cities|easy|global]
+Dubai|UAE city with giant skyscrapers|Home of the Burj Khalifa and Palm-shaped islands
+[places-geography|cities|easy|global]
+Paris|French capital with Eiffel Tower|Fashion houses and Louvre Museum
+[places-geography|cities|easy|global]
+New York City~New York~NYC|American city nicknamed Big Apple|Times Square and Statue of Liberty
+[places-geography|cities|easy|global]
+London|British capital with red double-decker buses|Big Ben and Buckingham Palace
+[places-geography|cities|medium|global]
+Tokyo|Japanese capital with busy Shibuya crossing|Host of major anime and gaming culture
+[places-geography|cities|medium|global]
+Rome|Italian capital with ancient amphitheatre|Vatican City lies within its boundaries
+[places-geography|cities|medium|global]
+Rio de Janeiro~Rio|Brazilian seaside city famous for carnival|Christ the Redeemer overlooks it
+[places-geography|cities|medium|africa]
+Nairobi|Kenya's capital|Wildlife park lies near the skyline
+[places-geography|cities|medium|africa]
+Addis Ababa~Addis|Ethiopian capital|African Union headquarters
+[places-geography|cities|medium|africa]
+Accra|Ghana's capital by Gulf of Guinea|Independence Square and coastal markets
+[places-geography|cities|medium|africa]
+Gaborone~Gabs|Botswana's capital|Located near South Africa's border
+[places-geography|cities|medium|africa]
+Maputo|Mozambique's capital|Indian Ocean harbour and seafood restaurants
+[places-geography|cities|hard|global]
+Mumbai~Bombay|Indian coastal metropolis|Heart of Hindi-language film industry
+[places-geography|famous-landmarks|easy|global]
+Buckingham Palace|Royal residence in London|Changing of the Guard outside iron gates
+[places-geography|famous-landmarks|easy|global]
+Leaning Tower of Pisa~Pisa Tower|Tilted bell tower in Italy|Tourists pose as if holding it upright
+[places-geography|famous-landmarks|medium|global]
+Niagara Falls|Huge waterfall complex on Canada-US border|Visitors take boats close to the spray
+[places-geography|famous-landmarks|hard|africa]
+Suez Canal|Egyptian artificial waterway|Ships travel between Mediterranean and Red Sea
+[places-geography|geographical-features|easy|global]
+Indian Ocean|Ocean between Africa and Australia|Borders Mozambique and Madagascar
+[places-geography|geographical-features|easy|global]
+Atlantic Ocean|Ocean between Americas and Europe-Africa|Crossed by ships travelling from Cape Town to Brazil
+[places-geography|geographical-features|easy|global]
+Pacific Ocean|Largest ocean on Earth|Lies between Asia-Australia and the Americas
+[places-geography|geographical-features|medium|africa]
+Kalahari Desert~Kalahari|Sandy region covering much of Botswana|Home of meerkats and San communities
+[places-geography|geographical-features|medium|africa]
+Mount Kilimanjaro~Kilimanjaro|Africa's highest mountain|Tanzanian peak with snow and trekking routes
+[places-geography|geographical-features|medium|africa]
+Lake Victoria|Large freshwater lake shared by Tanzania Uganda and Kenya|Source region of White Nile
+[places-geography|geographical-features|hard|africa]
+Okavango Delta|Inland wetland in Botswana|Wildlife safaris use dugout canoes called mokoro
+[animals|easy|global]
+Meerkat|Small mammal that stands upright on lookout|Lives in groups in sandy regions
+[animals|easy|global]
+Guinea pig|Small round pet rodent|Squeaks when offered vegetables
+[animals|easy|global]
+Goose|Long-necked bird that honks|Often chases people near ponds
+[animals|medium|global]
+Dove|Bird pictured with an olive branch|Symbol of peace with gentle cooing sound
+[animals|easy|global]
+Wasp|Flying insect with narrow waist|Can sting repeatedly
+[animals|easy|global]
+Crow|Black bird known for intelligence|Makes a harsh cawing sound
+[animals|medium|global]
+Flea|Tiny jumping insect|Makes pets scratch themselves
+[animals|easy|global]
+Porcupine|Rodent covered with long sharp quills|Raises spines when threatened
+[animals|medium|global]
+Catfish|Fish with whiskerlike barbels|Often feeds near the bottom of rivers
+[animals|medium|global]
+African buffalo~Buffalo|Heavy herd animal with broad curved horns|One of Africa's Big Five
+[animals|medium|global]
+Wildebeest~Gnu|Bearded antelope with curved horns|Large herds migrate through the Serengeti
+[animals|medium|global]
+Termite|Insect that builds large soil mounds|Can damage wooden buildings
+[animals|medium|global]
+Millipede|Long segmented creature with many pairs of legs|Curls into a spiral when disturbed
+[animals|hard|global]
+Weaver bird|Bird that makes hanging nests from grass|Many species have bright yellow males
+[animals|medium|global]
+Aardvark~Antbear|African mammal with long piglike snout|Digs into ant and termite nests after dark
+[everyday-objects|easy|global]
+Sofa~Couch|Large padded seat for several people|Often faces the television
+[everyday-objects|easy|global]
+Handbag|Personal bag with handles|Carries keys and personal items
+[everyday-objects|easy|global]
+Pencil case|Small pouch for school writing tools|Often zipped up inside a bag
+[everyday-objects|easy|global]
+Blackboard~Chalkboard|Dark writing surface in class|Teacher writes on it with chalk
+[everyday-objects|easy|global]
+Dustbin~Rubbish bin~Trash can|Container for discarded waste|Empty it when it gets full
+[everyday-objects|easy|global]
+Helmet|Hard protective head covering|Wear on a motorcycle or at building site
+[everyday-objects|easy|global]
+Life jacket~Life vest|Flotation garment for boating|Keeps upper body above water
+[everyday-objects|easy|global]
+Fire extinguisher|Red safety cylinder with hose|Used to put out small fires
+[everyday-objects|easy|global]
+Traffic light~Traffic signal|Red amber and green lamps|Controls vehicles at junction
+[everyday-objects|easy|global]
+Ceiling fan|Blades rotate overhead|Moves air around a hot room
+[everyday-objects|easy|global]
+Clothesline~Washing line|Long cord stretched outside|Hang damp clothing on it
+[everyday-objects|easy|global]
+Door handle|Lever or knob near door edge|Turn or push to enter room
+[everyday-objects|medium|global]
+Fidget spinner|Small handheld toy with rotating arms|Spin it around a central bearing
+[everyday-objects|medium|global]
+Lawn mower|Machine that cuts grass|Push across lawn in straight rows
+[everyday-objects|medium|global]
+Beanbag chair~Beanbag|Soft seat filled with small pellets|Sinks and changes shape when sat on
+[actions|easy|global]
+Coughing|Force air sharply from throat|Often cover mouth with elbow
+[actions|easy|global]
+Gasping|Suddenly draw in breath|Reaction to surprise or shock
+[actions|easy|global]
+Nodding|Move head up and down|Gesture of agreement
+[actions|easy|global]
+Shaking your head~Head shaking|Move head from side to side|Gesture meaning no
+[actions|easy|global]
+Rolling your eyes~Eye rolling|Turn eyes upwards|Show annoyance or disbelief without speaking
+[actions|easy|global]
+Crossing your fingers~Crossed fingers|Lay one finger over the next|Gesture of hoping for good luck
+[actions|easy|global]
+Chewing|Move jaws repeatedly around food|Break it into smaller pieces before swallowing
+[actions|easy|global]
+Scratching|Rub skin with fingernails|Often done to relieve an itch
+[actions|easy|global]
+Blowing your nose~Nose blowing|Clear nostrils into tissue|Common action during a cold
+[actions|easy|global]
+Biting your nails~Nail biting|Chew edges of fingernails|Nervous habit some people have
+[actions|easy|global]
+Sticking out your tongue|Extend tongue beyond lips|Playful facial expression
+[actions|easy|global]
+Counting|Say numbers in order|Work out how many items there are
+[actions|easy|global]
+Daydreaming|Thoughts wander while awake|Stare into space during a lesson
+[actions|easy|global]
+Climbing a tree~Tree climbing|Pull yourself onto branches|Use trunk and limbs as handholds
+[actions|medium|global]
+Beatboxing|Make rhythmic percussion sounds with mouth|Imitate drum kit without instruments
+[actions|medium|global]
+Skateboarding|Stand on wheeled wooden deck|Push off and perform tricks
+[actions|medium|global]
+Surfing|Ride a wave standing on board|Balance through moving seawater
+[actions|medium|global]
+Ice skating|Glide on blades across frozen surface|Perform turns on ice rink
+[actions|medium|global]
+Cracking your knuckles~Knuckle cracking|Bend finger joints to make popping sounds|Habit often done before using hands
+[actions|medium|global]
+Weightlifting|Raise heavy bars or dumbbells|Competitive lifts include snatch and clean and jerk
+[culture|easy|global]
+School assembly|Pupils gather before lessons|Headteacher gives announcements to everyone
+[culture|easy|global]
+School sports day|House teams compete on field|Families cheer during relay races
+[culture|easy|global]
+School uniform|Matching prescribed clothes for pupils|Often includes school badge
+[culture|easy|zimbabwe-national]
+Maize harvest|Gather ripe ears of corn from field|Dry kernels and take to grinding mill
+[culture|easy|zimbabwe-national]
+Kraal|Enclosure for cattle or goats|Often made from poles or fencing
+[culture|easy|global]
+Bible verse~Scripture verse|Single numbered passage within a Bible chapter|Often memorised in Sunday school
+[culture|easy|global]
+Church conference|Large gathering of congregations|Several sermons and worship sessions
+[culture|easy|global]
+Youth fellowship|Church group for young people|Meet to share scripture and activities
+[culture|easy|global]
+All-night prayer~Prayer vigil|Group stays awake through night to pray|Church gathering continues until morning
+[culture|easy|zimbabwe-national]
+Shona language~Shona|Language widely spoken in Zimbabwe|Greetings include mhoro and makadii
+[culture|easy|zimbabwe-national]
+Ndebele language~IsiNdebele~Ndebele|Language widely spoken in western Zimbabwe|Greeting can include salibonani
+[culture|easy|zimbabwe-national]
+Jacaranda tree|Tree covered in purple blossoms|Flowering avenues are familiar in Harare
+[culture|easy|zimbabwe-national]
+Flame lily~Gloriosa lily|Climbing plant with red and yellow petals|Zimbabwe's national flower
+[culture|hard|zimbabwe-national]
+Mahumbwe~Playing house|Traditional children's game imitating home life|Children pretend to cook with miniature utensils
+[culture|hard|zimbabwe-national]
+Zora Butter|Popular dance associated with Alick Macheso|Uses smooth sliding rhythmic footwork
+[culture|hard|zimbabwe-national]
+Isitshikitsha|Traditional Ndebele dance performed in groups|Rhythmic footwork and clapping
+[culture|hard|zimbabwe-national]
+Zimfest|Diaspora festival celebrating Zimbabwean music|Live performances and local food stalls
+[culture|medium|zimbabwe-national]
+Zimbabwe International Trade Fair~ZITF|Large annual trade exhibition in Bulawayo|Companies showcase products at stands
+[culture|medium|zimbabwe-national]
+Harare Agricultural Show|Major local exhibition featuring agriculture|Livestock and commercial displays
+[culture|hard|zimbabwe-national]
+Msasa tree|Indigenous woodland tree common in Zimbabwe|Young leaves turn striking copper and red shades
+[culture|medium|zimbabwe-national]
+Muti~Traditional medicine|Traditional remedies often prepared from plants|Practitioners may use roots leaves or bark
+[culture|easy|africa]
+Safari|Wildlife-watching trip|See animals in natural habitats with a guide
+[culture|easy|africa]
+Calabash~Gourd vessel|Dried hollow fruit shell used as container|Can hold water or be made into instrument
+[culture|easy|africa]
+Henna|Plant-based dye applied to skin|Creates intricate temporary hand designs
+[culture|easy|africa]
+Swahili~Kiswahili|Language widely used in East Africa|Greetings include jambo and habari
+[culture|easy|africa]
+African Union~AU|Continental organisation of African countries|Headquarters in Addis Ababa
+[culture|medium|africa]
+Gqom|Electronic dance music associated with Durban|Strong sparse percussion drives club dancing
+[culture|medium|africa]
+Bongo Flava|Tanzanian popular music genre|Blends Swahili vocals with pop and hip-hop
+[culture|medium|africa]
+Highlife|West African popular music genre|Often uses guitar and brass dance rhythms
+[culture|hard|africa]
+Kora|West African harp-like string instrument|Has large gourd resonator
+[culture|medium|africa]
+Basotho blanket~Sotho blanket|Patterned woollen garment worn over shoulders|Associated with mountain kingdom of Lesotho
+[culture|medium|africa]
+Fez|Brimless cylindrical hat with flat top|Often red with black tassel
+[culture|medium|africa]
+Zulu shield~Isihlangu|Traditional elongated hide shield|Associated with Zulu warriors and ceremonial dancing
+[culture|hard|africa]
+Isicathamiya|South African a cappella singing tradition|Associated with Ladysmith Black Mambazo
+[culture|hard|africa]
+South African Ndebele murals~Ndebele house painting|Traditional brightly painted homes|Bold geometric patterns decorate exterior walls
+[personalities|medium|zimbabwe-national]
+Enzo Ishall|Zimbabwean dancehall musician|Known for the hit Kanjiva
+[personalities|medium|zimbabwe-national]
+Killer T|Zimbabwean dancehall vocalist|Known for Ngoma Ndaimba
+[personalities|medium|zimbabwe-national]
+Jah Signal|Zimbabwean dancehall artist|Known for the hit Stonyeni
+[personalities|medium|zimbabwe-national]
+Master H|Zimbabwean dancehall performer|Known for Haudi Kudiwa
+[personalities|medium|zimbabwe-national]
+Sandra Ndebele|Zimbabwean performer from Bulawayo|Known for singing and energetic stage dancing
+[personalities|hard|zimbabwe-national]
+Mambo Dhuterere|Zimbabwean gospel artist|Known for Dare Guru and distinctive deep singing voice
+[personalities|hard|zimbabwe-national]
+Benjani Mwaruwari~Benjani|Zimbabwean striker who played in English Premier League|Spent time with Portsmouth and Manchester City
+[personalities|hard|zimbabwe-national]
+Blessing Muzarabani|Tall Zimbabwean cricket fast bowler|Represents the Chevrons with the ball
+[personalities|hard|zimbabwe-national]
+Hamilton Masakadza|Zimbabwean cricket batter and former captain|Scored a Test century on debut as teenager
+[personalities|medium|africa]
+Yaya Touré~Yaya Toure|Ivorian football midfielder|Premier League winner with Manchester City
+[personalities|medium|africa]
+Omah Lay|Nigerian Afrobeats singer|Known for the song Soso
+[personalities|hard|africa]
+Simi|Nigerian vocalist|Known for Duduke and Joromi
+[personalities|hard|africa]
+Ruger|Nigerian Afrobeats artist known for Bounce|Often wears an eyepatch on stage
+[personalities|hard|africa]
+Libianca|Cameroonian-American singer|Breakthrough hit People
+[personalities|hard|africa]
+Kalidou Koulibaly~Koulibaly|Senegalese football central defender|Played for Napoli and helped Senegal win AFCON
+[personalities|medium|global]
+Sabrina Carpenter|American pop singer and actor|Known for Espresso and Please Please Please
+[personalities|medium|global]
+Denzel Washington|American film actor|Starred in Training Day and Remember the Titans
+[personalities|medium|global]
+Lewis Hamilton|British Formula One champion|Won titles driving for Mercedes and McLaren
+[personalities|medium|global]
+Kobe Bryant~Black Mamba|Late Los Angeles Lakers basketball star|Famous for jersey numbers eight and twenty-four
+[characters|easy|global]
+Winnie the Pooh~Pooh Bear~Pooh|Yellow bear in red shirt|Loves honey and lives in Hundred Acre Wood
+[characters|medium|global]
+Tinker Bell~Tinkerbell|Tiny fairy who spreads pixie dust|Accompanies Peter Pan
+[characters|easy|global]
+Peter Pan|Boy who never grows older|Flies to Neverland
+[characters|easy|global]
+Garfield|Lazy orange cartoon cat|Loves lasagne and dislikes Mondays
+[characters|easy|global]
+Dora the Explorer~Dora|Young adventurer with talking map and backpack|Asks audience questions during journeys
+[characters|medium|global]
+Thomas the Tank Engine~Thomas|Blue steam locomotive with smiling face|Number one painted on side
+[characters|medium|global]
+Darth Vader|Star Wars villain with black helmet|Distinctive mechanical breathing
+[characters|medium|global]
+Yoda|Small green Jedi master|Has pointed ears and unusual speech order
+[characters|easy|global]
+King Kong|Giant fictional gorilla|Famous scene climbing skyscraper
+[characters|medium|global]
+Godzilla|Giant Japanese reptilian monster|Breathes destructive atomic energy
+[characters|medium|global]
+Remy (Ratatouille)~Remy|Rat with a passion for cooking|Controls chef by tugging his hair
+[characters|medium|global]
+Sulley~James P. Sullivan|Large blue furry character with purple spots|Befriends little girl Boo in Monsters Inc.
+[characters|medium|global]
+Princess Jasmine~Jasmine|Princess from Aladdin's kingdom|Has pet tiger Rajah
+[characters|medium|global]
+Daffy Duck|Black cartoon duck with orange bill|Rival of Bugs Bunny
+[characters|medium|global]
+Mulan|Young woman disguises herself as soldier|Takes father's place in army
+[characters|hard|global]
+R2-D2~R2D2~Artoo|Small barrel-shaped robot in Star Wars|Talks using electronic beeps
+[characters|hard|global]
+Merida|Red-haired archer from animated film Brave|Scottish princess who defies arranged marriage
+[characters|hard|global]
+Gollum~Sméagol|Creature obsessed with magical ring|Known for crouched posture and calling ring precious
+[internet-slang|easy|global]
+Autocorrect|Phone changes typed words automatically|Sometimes sends embarrassing wrong word
+[internet-slang|easy|global]
+Repost|Share an existing post again|Lets followers see another user's content
+[internet-slang|easy|global]
+Search history|List of previous web searches|Can be cleared in browser settings
+[internet-slang|easy|global]
+Binge-watching|Watch many episodes in one sitting|Continue series late into night
+[internet-slang|easy|global]
+Spoiler alert|Warn someone before revealing ending|Often used before discussing a film plot
+[internet-slang|medium|global]
+Rizz|Slang for romantic charm or charisma|Someone with it can flirt effortlessly
+[internet-slang|medium|global]
+Delulu|Playful slang for being unrealistic|Shortened from delusional
+[internet-slang|medium|global]
+Stan|Very enthusiastic fan|Often strongly supports a celebrity online
+[internet-slang|medium|global]
+For You Page~FYP|Personalised TikTok video feed|App recommends clips based on interests
+[internet-slang|medium|global]
+Pinned comment|Reply fixed near top of discussion|Creator makes it stay visible
+[internet-slang|medium|global]
+Reaction video|Clip of someone responding to another video|Viewer reacts to entertainment or news
+[internet-slang|medium|global]
+Fan edit|Edited montage celebrating a character or celebrity|Often combines short clips with music
+[internet-slang|hard|global]
+Incognito mode~Private browsing|Browser mode that limits local browsing history|Often represented by hat and glasses icon
+[internet-slang|hard|global]
+GRWM~Get ready with me|Video of creator preparing for an outing|Shows clothes, hair and skincare routine
+[internet-slang|hard|global]
+OOTD~Outfit of the day|Photo showing today's clothes|Common fashion caption abbreviation
+[internet-slang|medium|global]
+TBH~To be honest|Chat abbreviation before a candid opinion|Three letters mean speaking truthfully
+[internet-slang|medium|global]
+IRL~In real life|Abbreviation contrasting offline and online experiences|Use when meeting internet friend in person
+[internet-slang|hard|global]
+IYKYK~If you know you know|Caption used for an inside joke|Five-letter abbreviation assumes shared context
+[internet-slang|hard|global]
+SMH~Shaking my head|Chat abbreviation showing disbelief or disappointment|Three letters describe a disapproving gesture
+[internet-slang|hard|global]
+ASMR~Autonomous sensory meridian response|Videos using soft sounds to create tingling relaxation|Whispers and gentle tapping close to microphone
+[internet-slang|hard|global]
+Digital detox|Deliberate break from screens and online platforms|Turn off notifications and put phone aside
+[professions|easy|global]
+Tailor|Makes and alters clothing|Measures fabric and uses sewing machine
+[professions|easy|global]
+Hairdresser~Hairstylist|Styles and cuts hair for clients|Works at salon chair
+[professions|easy|global]
+Photographer|Takes pictures professionally|Adjusts lens and captures portraits
+[professions|medium|global]
+Film director|Guides actors and scenes on set|Calls action and cut
+[professions|medium|global]
+Radio presenter~Radio host|Speaks between songs and interviews|Works in studio broadcasting to listeners
+[professions|easy|global]
+Train driver|Operates locomotive along tracks|Controls speed and stops at stations
+[professions|easy|global]
+Astronaut|Travels into space|Wears protective suit and may work in orbit
+[professions|easy|global]
+Detective|Investigates crimes and follows clues|Interviews witnesses and collects evidence
+[professions|easy|global]
+Surgeon|Doctor who performs operations|Works in theatre with surgical instruments
+[professions|easy|global]
+Florist|Arranges and sells fresh flowers|Makes bouquets for celebrations
+[professions|easy|global]
+Beekeeper|Raises colonies of bees|Uses protective clothing and collects honey
+[professions|medium|global]
+Driving instructor|Teaches learner motorists|Sits beside learner in dual-control car
+[professions|medium|global]
+Midwife|Supports pregnancy and childbirth|Helps deliver babies
+[professions|medium|global]
+Postal worker~Postman~Postwoman~Mail carrier|Delivers letters and mail|Works for postal service
+[professions|medium|global]
+Sculptor|Creates three-dimensional artwork|Carves stone or moulds clay
+[professions|medium|global]
+Jeweller|Makes or sells rings and necklaces|May set gemstones into precious metal
+[professions|medium|global]
+Refuse collector~Bin collector~Garbage collector|Collects household waste|Empties bins into rubbish truck
+[professions|hard|global]
+Air traffic controller|Coordinates aircraft movements|Gives takeoff and landing instructions from control tower
+[professions|hard|global]
+Meteorologist~Weather forecaster|Studies atmosphere and predicts weather|Uses maps of pressure and rainfall
+[professions|hard|global]
+Archaeologist|Studies past societies through excavations|Uncovers and catalogues ancient objects
+[food-drinks|easy|global]
+Papaya~Pawpaw|Tropical fruit with orange flesh|Black seeds fill its hollow centre
+[food-drinks|easy|global]
+Peach|Soft fruit with fuzzy skin|Has a hard stone in centre
+[food-drinks|easy|global]
+Peanut butter|Creamy spread made from roasted nuts|Goes with jam on bread
+[food-drinks|easy|global]
+Garlic bread|Toasted loaf with aromatic savoury butter|Often served beside pizza
+[food-drinks|easy|global]
+Ketchup~Tomato sauce|Red sweet tangy condiment|Squeeze it onto chips or burger
+[food-drinks|easy|global]
+Fruit salad|Bowl of mixed chopped fruit|Often served chilled as dessert
+[food-drinks|medium|global]
+Pickles~Pickled cucumber~Gherkins|Tangy preserved cucumbers|Often placed inside burgers
+[food-drinks|medium|global]
+Mocktail|Mixed festive drink without alcohol|Often served with fruit garnish
+[food-drinks|medium|global]
+Ginger beer|Fizzy sweet spicy ginger-flavoured drink|Popular non-alcoholic soft drink
+[food-drinks|medium|global]
+Bubble tea~Boba tea|Tea-based drink with chewy tapioca pearls|Sip through wide straw
+[food-drinks|medium|zimbabwe-national]
+Bream~Zambezi bream|Local freshwater fish often served grilled|Popular on menus near Zimbabwean dams
+[food-drinks|medium|zimbabwe-national]
+Peanut butter rice~Mupunga une dovi|Zimbabwean rice dish mixed with groundnut paste|Creamy savoury side served with relish
+[entertainment-sports|easy|global]
+Baseball|Bat-and-ball game with four bases|Pitcher throws towards hitter
+[entertainment-sports|easy|global]
+American football~Gridiron|Helmeted team sport with oval ball|Score a touchdown
+[entertainment-sports|easy|global]
+Bowling~Ten-pin bowling|Roll heavy ball along lane|Knock down ten pins
+[entertainment-sports|medium|global]
+Laser tag|Players aim light-based toy blasters at targets on vests|Teams compete in dark arena
+[entertainment-sports|easy|global]
+Snakes and ladders|Race counters up numbered board squares|Slide down reptiles and climb rungs
+[entertainment-sports|easy|global]
+Jenga|Stack wooden blocks into tower|Pull blocks out without toppling it
+[entertainment-sports|easy|global]
+Rubik's Cube~Rubiks Cube|Six-sided twisting colour puzzle|Make each face one colour
+[entertainment-sports|easy|global]
+Twister|Party game played on mat with coloured circles|Place hands and feet where spinner says
+[entertainment-sports|easy|global]
+Frisbee~Flying disc|Flat disc thrown through air|Players catch it by rim
+[entertainment-sports|easy|global]
+Olympic Games~Olympics|Worldwide multisport competition|Five interlocking rings and medal podiums
+[entertainment-sports|easy|global]
+FIFA World Cup~Football World Cup~Soccer World Cup|International tournament of national football teams|Golden trophy awarded to winning country
+[entertainment-sports|easy|global]
+UEFA Champions League~Champions League~UCL|Top European club football tournament|Clubs compete for trophy with large handles
+[entertainment-sports|easy|global]
+English Premier League~Premier League~EPL|Top English football league|Home of clubs such as Liverpool and Manchester United
+[entertainment-sports|easy|global]
+Formula One~Formula 1~F1|Single-seater motor racing series|Grand Prix races and pit stops
+[entertainment-sports|medium|global]
+NBA~National Basketball Association|North American professional basketball league|Teams include Lakers and Celtics
+[entertainment-sports|easy|global]
+Roller coaster|Fast amusement ride on winding track|Passengers scream on steep drops
+[entertainment-sports|medium|global]
+Taekwondo|Korean martial art|Known for fast high kicks and spinning moves
+[entertainment-sports|medium|global]
+Sumo wrestling~Sumo|Japanese sport fought in circular ring|Push opponent out or make them touch ground
+[entertainment-sports|medium|global]
+Rugby World Cup|International rugby union championship|Winning team receives Webb Ellis Cup
+[entertainment-sports|easy|global]
+Tic-tac-toe~Noughts and crosses|Mark Xs and Os on three-by-three grid|First to get three in row wins
+[entertainment-sports|easy|global]
+Simon Says|Players follow instructions only after special words|One leader tries to trick others into moving
+[entertainment-sports|easy|global]
+Bumper cars~Dodgems|Small amusement park cars with rubber bumpers|Drivers deliberately bump each other
+[entertainment-sports|medium|zimbabwe-national]
+Zimbabwe Gems~Gems|Zimbabwean national netball team|Competes at the Netball World Cup
+[entertainment-sports|medium|zimbabwe-national]
+Sables~Zimbabwe Sables|Zimbabwe men's national rugby union team|Named after an antelope
+[entertainment-sports|medium|zimbabwe-national]
+CAPS United~Makepekepe|Harare football club nicknamed Green Machine|Traditional rival of Dynamos
+[entertainment-sports|medium|africa]
+Mamelodi Sundowns~Sundowns|Pretoria professional football club|Yellow and blue kit influenced by Brazil
+[technology-brands|medium|global]
+Nokia|Finnish phone brand known for durable older handsets|Classic phones often included Snake game
+[technology-brands|medium|africa]
+Tecno~Tecno Mobile|Phone brand widely sold across Africa|Makes Camon and Spark smartphone ranges
+[technology-brands|medium|zimbabwe-national]
+TelOne|Zimbabwean telecommunications company|Provides landline and broadband services
+[technology-brands|easy|global]
+Tablet computer~Tablet|Flat touchscreen larger than smartphone|Watch videos or read from its screen
+[technology-brands|easy|global]
+ATM~Cash machine|Self-service bank machine|Withdraw notes using card and PIN
+[technology-brands|easy|global]
+Wireless mouse|Handheld pointing device without cable|Moves cursor on computer screen
+[technology-brands|medium|global]
+Google Translate|Online language conversion service|Enter words in one language and receive another
+[technology-brands|medium|global]
+SIM card~Subscriber identity module|Tiny removable chip for mobile network|Insert it into phone tray
+[technology-brands|easy|global]
+Coca-Cola~Coke|Dark fizzy drink brand in red-labelled bottles|Often served cold with fast food
+[technology-brands|medium|global]
+Nivea|Skincare brand known for blue tins|Makes creams and body lotions
+[technology-brands|easy|global]
+Zoom~Zoom Meetings|Video conferencing platform|Used for online classes and remote meetings
+[technology-brands|medium|africa]
+Sunlight soap~Sunlight|Soap brand often associated with green laundry bars|Used to wash clothes by hand
+[technology-brands|medium|zimbabwe-national]
+NetOne|Zimbabwean mobile network operator|Associated with OneMoney wallet
+[technology-brands|medium|zimbabwe-national]
+Bakers Inn~Baker's Inn|Zimbabwean packaged bread brand|Look for its sliced loaves at shops
+[technology-brands|medium|zimbabwe-national]
+Chicken Slice|Zimbabwean quick-service restaurant brand|Sells fried chicken meals and chips
+[technology-brands|medium|africa]
+DStv~Digital Satellite Television|African satellite television service|Decoder and dish receive entertainment channels

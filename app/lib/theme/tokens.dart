@@ -131,6 +131,11 @@ extension GameColors on GameKind {
       Color(0xFFD9482A),
       Color(0xFF3D1E18),
     ),
+    GameKind.headrush => const GamePalette(
+      Color(0xFFFF5CAD),
+      Color(0xFFC42A78),
+      Color(0xFF431433),
+    ),
   };
 }
 

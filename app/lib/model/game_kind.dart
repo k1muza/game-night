@@ -33,6 +33,14 @@ enum GameKind {
     defaultSeconds: 60,
     timerOptions: [45, 60, 90],
     difficulties: [Difficulty.easy, Difficulty.medium, Difficulty.hard],
+  ),
+  // One lower-case word: the name is also this game's map file name.
+  headrush(
+    title: 'Head Rush',
+    tagline: 'Phone on your forehead. Team on full volume.',
+    defaultSeconds: 60,
+    timerOptions: [45, 60, 90],
+    difficulties: [Difficulty.easy, Difficulty.medium, Difficulty.hard],
   );
 
   const GameKind({
