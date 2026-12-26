@@ -110,10 +110,10 @@
 {"cardId":"TR-PROD-0110","previousDifficulty":"medium","hardness":8,"interest":3,"note":"Niche gospel track"}
 {"cardId":"TR-REV-0023","previousDifficulty":"hard","hardness":4,"interest":5,"note":"Ammara Brown fairly known"}
 {"cardId":"TR-REV-0024","previousDifficulty":"medium","hardness":2,"interest":6,"note":"Tuku and Black Spirits well known"}
-{"cardId":"TR-REV-0025","previousDifficulty":"medium","hardness":1,"interest":4,"note":"Everyday Shona, relatable joke"}
-{"cardId":"TR-REV-0026","previousDifficulty":"hard","hardness":2,"interest":3,"note":"Basic Shona"}
+{"cardId":"TR-REV-3001","previousDifficulty":"easy","hardness":1,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-REV-3002","previousDifficulty":"easy","hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
 {"cardId":"TR-REV-0027","previousDifficulty":"hard","hardness":3,"interest":3,"note":"Common Ndebele word"}
-{"cardId":"TR-REV-0028","previousDifficulty":"medium","hardness":4,"interest":3,"note":"Shona apology phrase, other options clearly different"}
+{"cardId":"TR-REV-3003","previousDifficulty":"medium","hardness":4,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
 {"cardId":"TR-REV-0029","previousDifficulty":"hard","hardness":3,"interest":3,"note":"Ndebele basic phrase"}
 {"cardId":"TR-PROD-0118","previousDifficulty":"easy","hardness":1,"interest":3,"note":"Sunday school basic"}
 {"cardId":"TR-REV-0030","previousDifficulty":"hard","hardness":4,"interest":3,"note":"Ndebele vocab, sounds guessable"}
@@ -126,7 +126,7 @@
 {"cardId":"TR-REV-0031","previousDifficulty":"hard","hardness":4,"interest":6,"note":"Well-known Shona proverb, proverb debate"}
 {"cardId":"TR-PROD-0127","previousDifficulty":"easy","hardness":1,"interest":3,"note":"Famous parable"}
 {"cardId":"TR-PROD-0128","previousDifficulty":"easy","hardness":2,"interest":4,"note":"Sunday school song"}
-{"cardId":"TR-REV-0032","previousDifficulty":"hard","hardness":1,"interest":2,"note":"Basic greetings"}
+{"cardId":"TR-REV-3004","previousDifficulty":"easy","hardness":1,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
 {"cardId":"TR-PROD-0130","previousDifficulty":"easy","hardness":1,"interest":3,"note":"Famous miracle"}
 {"cardId":"TR-PROD-0131","previousDifficulty":"easy","hardness":2,"interest":3,"note":"Well known conversion"}
 {"cardId":"TR-PROD-0132","previousDifficulty":"easy","hardness":2,"interest":3,"note":"Churchgoers know Pentecost"}
@@ -160,7 +160,7 @@
 {"cardId":"TR-PROD-0160","previousDifficulty":"hard","hardness":8,"interest":3,"note":"Obscure Bible detail"}
 {"cardId":"TR-PROD-0161","previousDifficulty":"hard","hardness":6,"interest":4,"note":"Odd street name, known by some"}
 {"cardId":"TR-PROD-0162","previousDifficulty":"hard","hardness":7,"interest":3,"note":"Obscure time detail"}
-{"cardId":"TR-REV-0033","previousDifficulty":"medium","hardness":2,"interest":3,"note":"Basic Shona"}
+{"cardId":"TR-REV-3005","previousDifficulty":"easy","hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
 {"cardId":"TR-PROD-0164","previousDifficulty":"medium","hardness":3,"interest":5,"note":"Venus hotter than Mercury surprise"}
 {"cardId":"TR-REV-0034","previousDifficulty":"hard","hardness":6,"interest":7,"note":"Zimbabwe pride, but name recall needed"}
 {"cardId":"TR-PROD-0166","previousDifficulty":"easy","hardness":2,"interest":3,"note":"School basic"}
@@ -361,13 +361,13 @@
 {"cardId":"TR-PROD-0361","previousDifficulty":"easy","hardness":6,"interest":6,"note":"Jerusarema vs Mbende naming debate"}
 {"cardId":"TR-REV-0094","previousDifficulty":"hard","hardness":6,"interest":5,"note":"Many think Sinead wrote, surprise"}
 {"cardId":"TR-PROD-0363","previousDifficulty":"easy","hardness":5,"interest":5,"note":"Mabumbe cowpeas, distractor beef plausible"}
-{"cardId":"TR-PROD-0364","previousDifficulty":"easy","hardness":2,"interest":4,"note":"Mapfunde sorghum farming knowledge"}
+{"cardId":"TR-REV-3014","previousDifficulty":"easy","hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
 {"cardId":"TR-PROD-0365","previousDifficulty":"easy","hardness":2,"interest":5,"note":"Mupfura marula, familiar"}
 {"cardId":"TR-REV-0095","previousDifficulty":"hard","hardness":1,"interest":3,"note":"Queen obvious"}
-{"cardId":"TR-PROD-0367","previousDifficulty":"medium","hardness":3,"interest":4,"note":"Rukweza finger millet known"}
-{"cardId":"TR-PROD-0368","previousDifficulty":"medium","hardness":4,"interest":4,"note":"Mhunga vs rukweza close"}
+{"cardId":"TR-REV-3015","previousDifficulty":"easy","hardness":3,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-REV-3016","previousDifficulty":"medium","hardness":4,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
 {"cardId":"TR-PROD-0369","previousDifficulty":"medium","hardness":5,"interest":5,"note":"Nyevhe less known, black jack close"}
-{"cardId":"TR-PROD-0370","previousDifficulty":"medium","hardness":4,"interest":5,"note":"Tsine black jack, English name tricky"}
+{"cardId":"TR-REV-3017","previousDifficulty":"medium","hardness":4,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
 {"cardId":"TR-PROD-0371","previousDifficulty":"medium","hardness":6,"interest":5,"note":"Ulude Ndebele, Shona speakers struggle"}
 {"cardId":"TR-PROD-0372","previousDifficulty":"medium","hardness":6,"interest":4,"note":"Rupiza less known"}
 {"cardId":"TR-PROD-0373","previousDifficulty":"medium","hardness":6,"interest":4,"note":"Mumhare obscure, options guessable"}
@@ -594,9 +594,9 @@
 {"cardId":"TR-PROD-0594","previousDifficulty":"hard","hardness":2,"interest":3,"note":"Scam awareness familiar"}
 {"cardId":"TR-PROD-0595","previousDifficulty":"hard","hardness":5,"interest":3,"note":"Term unfamiliar to many"}
 {"cardId":"TR-REV-0167","previousDifficulty":"hard","hardness":3,"interest":2,"note":"Hz meaning guessable"}
-{"cardId":"TR-PROD-0597","previousDifficulty":"easy","hardness":3,"interest":6,"note":"Local slang, fun"}
-{"cardId":"TR-PROD-0598","previousDifficulty":"easy","hardness":4,"interest":7,"note":"Harare slang, banter"}
-{"cardId":"TR-PROD-0599","previousDifficulty":"easy","hardness":3,"interest":6,"note":"Local slang, familiar"}
+{"cardId":"TR-REV-3006","previousDifficulty":"easy","hardness":3,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-REV-3007","previousDifficulty":"medium","hardness":4,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-REV-3008","previousDifficulty":"easy","hardness":3,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
 {"cardId":"TR-REV-2600","previousDifficulty":"hard","hardness":7,"interest":3,"note":"Future film plot guess"}
 {"cardId":"TR-REV-0169","previousDifficulty":"hard","hardness":4,"interest":2,"note":"Dry tech; distractors silly"}
 {"cardId":"TR-REV-0170","previousDifficulty":"medium","hardness":3,"interest":6,"note":"AI talk common now; hallucination known-ish"}
@@ -605,17 +605,17 @@
 {"cardId":"TR-REV-0171","previousDifficulty":"hard","hardness":5,"interest":3,"note":"NFC guessable by elimination"}
 {"cardId":"TR-REV-2606","previousDifficulty":"hard","hardness":8,"interest":3,"note":"Gaming news; Silent Hill distractor"}
 {"cardId":"TR-PROD-0607","previousDifficulty":"easy","hardness":2,"interest":7,"note":"Bluz familiar; Bulawayo obvious"}
-{"cardId":"TR-PROD-0608","previousDifficulty":"medium","hardness":5,"interest":8,"note":"Ma1 slang; fun local"}
-{"cardId":"TR-PROD-0609","previousDifficulty":"medium","hardness":3,"interest":8,"note":"Mbinga common slang; funny"}
-{"cardId":"TR-PROD-0610","previousDifficulty":"medium","hardness":7,"interest":6,"note":"Hwapepe obscure; distractors help little"}
-{"cardId":"TR-PROD-0611","previousDifficulty":"medium","hardness":4,"interest":7,"note":"Fadaya known street slang"}
+{"cardId":"TR-REV-3009","previousDifficulty":"medium","hardness":5,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-REV-3010","previousDifficulty":"easy","hardness":3,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-REV-3011","previousDifficulty":"hard","hardness":7,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-REV-3012","previousDifficulty":"medium","hardness":4,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
 {"cardId":"TR-REV-0173","previousDifficulty":"hard","hardness":4,"interest":2,"note":"PNG vs JPEG; technical"}
 {"cardId":"TR-REV-2613","previousDifficulty":"hard","hardness":6,"interest":4,"note":"Jack Black known; Minecraft movie niche"}
 {"cardId":"TR-PROD-0614","previousDifficulty":"medium","hardness":4,"interest":8,"note":"Fiyo for Highfield; Harare folk know"}
 {"cardId":"TR-PROD-0615","previousDifficulty":"medium","hardness":5,"interest":7,"note":"Mfombi resembles Mufakose; guessable"}
 {"cardId":"TR-PROD-0616","previousDifficulty":"medium","hardness":4,"interest":5,"note":"Hamba kahle fairly known"}
 {"cardId":"TR-PROD-0617","previousDifficulty":"medium","hardness":4,"interest":5,"note":"Sala kahle paired with hamba kahle"}
-{"cardId":"TR-PROD-0618","previousDifficulty":"medium","hardness":6,"interest":6,"note":"Chidhina brick phone; Shona hint"}
+{"cardId":"TR-REV-3013","previousDifficulty":"hard","hardness":6,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
 {"cardId":"TR-PROD-0619","previousDifficulty":"medium","hardness":3,"interest":6,"note":"Kambum obviously Kambuzuma"}
 {"cardId":"TR-REV-0175","previousDifficulty":"hard","hardness":4,"interest":3,"note":"Absurd distractors; physics explanation"}
 {"cardId":"TR-REV-2621","previousDifficulty":"expert","hardness":6,"interest":4,"note":"Netflix hit; others generic series"}
@@ -798,3 +798,203 @@
 {"cardId":"TR-REV-0269","previousDifficulty":"hard","hardness":3,"interest":2,"note":"Basic logic"}
 {"cardId":"TR-PROD-0799","previousDifficulty":"hard","hardness":4,"interest":2,"note":"Known term"}
 {"cardId":"TR-PROD-0800","previousDifficulty":"hard","hardness":4,"interest":3,"note":"Guessable term"}
+{"cardId":"TR-PROD-0801","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0802","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0803","previousDifficulty":null,"hardness":1,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0804","previousDifficulty":null,"hardness":1,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0805","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0806","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0807","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0808","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0809","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0810","previousDifficulty":null,"hardness":1,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0811","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0812","previousDifficulty":null,"hardness":3,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0813","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0814","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0815","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0816","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0817","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0818","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0819","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0820","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0821","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0822","previousDifficulty":null,"hardness":1,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0823","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0824","previousDifficulty":null,"hardness":1,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0825","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0826","previousDifficulty":null,"hardness":3,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0827","previousDifficulty":null,"hardness":1,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0828","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0829","previousDifficulty":null,"hardness":3,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0830","previousDifficulty":null,"hardness":1,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0831","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0832","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0833","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0834","previousDifficulty":null,"hardness":1,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0835","previousDifficulty":null,"hardness":3,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0836","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0837","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0838","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0839","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0840","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0841","previousDifficulty":null,"hardness":1,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0842","previousDifficulty":null,"hardness":1,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0843","previousDifficulty":null,"hardness":1,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0844","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0845","previousDifficulty":null,"hardness":1,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0846","previousDifficulty":null,"hardness":1,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0847","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0848","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0849","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0850","previousDifficulty":null,"hardness":1,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0851","previousDifficulty":null,"hardness":1,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0852","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0853","previousDifficulty":null,"hardness":1,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0854","previousDifficulty":null,"hardness":3,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0855","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0856","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0857","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0858","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0859","previousDifficulty":null,"hardness":3,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0860","previousDifficulty":null,"hardness":3,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0861","previousDifficulty":null,"hardness":1,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0862","previousDifficulty":null,"hardness":1,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0863","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0864","previousDifficulty":null,"hardness":1,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0865","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0866","previousDifficulty":null,"hardness":1,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0867","previousDifficulty":null,"hardness":1,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0868","previousDifficulty":null,"hardness":1,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0869","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0870","previousDifficulty":null,"hardness":3,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0871","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0872","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0873","previousDifficulty":null,"hardness":1,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0874","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0875","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0876","previousDifficulty":null,"hardness":1,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0877","previousDifficulty":null,"hardness":1,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0878","previousDifficulty":null,"hardness":1,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0879","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0880","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0881","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0882","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0883","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0884","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0885","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0886","previousDifficulty":null,"hardness":3,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0887","previousDifficulty":null,"hardness":1,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0888","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0889","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0890","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0891","previousDifficulty":null,"hardness":1,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0892","previousDifficulty":null,"hardness":3,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0893","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0894","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0895","previousDifficulty":null,"hardness":1,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0896","previousDifficulty":null,"hardness":3,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0897","previousDifficulty":null,"hardness":1,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0898","previousDifficulty":null,"hardness":1,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0899","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0900","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0901","previousDifficulty":null,"hardness":1,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0902","previousDifficulty":null,"hardness":1,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0903","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0904","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0905","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0906","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0907","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0908","previousDifficulty":null,"hardness":1,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0909","previousDifficulty":null,"hardness":1,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0910","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0911","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0912","previousDifficulty":null,"hardness":3,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0913","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0914","previousDifficulty":null,"hardness":1,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0915","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0916","previousDifficulty":null,"hardness":3,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0917","previousDifficulty":null,"hardness":3,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0918","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0919","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0920","previousDifficulty":null,"hardness":1,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0921","previousDifficulty":null,"hardness":1,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0922","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0923","previousDifficulty":null,"hardness":1,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0924","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0925","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0926","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0927","previousDifficulty":null,"hardness":1,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0928","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0929","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0930","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0931","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0932","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0933","previousDifficulty":null,"hardness":1,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0934","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0935","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0936","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0937","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0938","previousDifficulty":null,"hardness":1,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0939","previousDifficulty":null,"hardness":3,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0940","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0941","previousDifficulty":null,"hardness":1,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0942","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0943","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0944","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0945","previousDifficulty":null,"hardness":1,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0946","previousDifficulty":null,"hardness":1,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0947","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0948","previousDifficulty":null,"hardness":1,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0949","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0950","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0951","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0952","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0953","previousDifficulty":null,"hardness":3,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0954","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0955","previousDifficulty":null,"hardness":1,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0956","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0957","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0958","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0959","previousDifficulty":null,"hardness":1,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0960","previousDifficulty":null,"hardness":1,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0961","previousDifficulty":null,"hardness":1,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0962","previousDifficulty":null,"hardness":1,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0963","previousDifficulty":null,"hardness":1,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0964","previousDifficulty":null,"hardness":1,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0965","previousDifficulty":null,"hardness":1,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0966","previousDifficulty":null,"hardness":1,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0967","previousDifficulty":null,"hardness":3,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0968","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0969","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0970","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0971","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0972","previousDifficulty":null,"hardness":1,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0973","previousDifficulty":null,"hardness":1,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0974","previousDifficulty":null,"hardness":1,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0975","previousDifficulty":null,"hardness":1,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0976","previousDifficulty":null,"hardness":1,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0977","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0978","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0979","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0980","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0981","previousDifficulty":null,"hardness":1,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0982","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0983","previousDifficulty":null,"hardness":3,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0984","previousDifficulty":null,"hardness":3,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0985","previousDifficulty":null,"hardness":1,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0986","previousDifficulty":null,"hardness":1,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0987","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0988","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0989","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0990","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0991","previousDifficulty":null,"hardness":3,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0992","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0993","previousDifficulty":null,"hardness":3,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0994","previousDifficulty":null,"hardness":3,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0995","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0996","previousDifficulty":null,"hardness":3,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0997","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0998","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-0999","previousDifficulty":null,"hardness":1,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}
+{"cardId":"TR-PROD-1000","previousDifficulty":null,"hardness":2,"interest":4,"note":"Accessible general or local knowledge; editorial estimate, playtesting pending."}

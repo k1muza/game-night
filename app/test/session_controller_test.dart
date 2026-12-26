@@ -437,17 +437,15 @@ void main() {
         expect(byRoundTeam[(r, 1)], byRoundTeam[(r, 0)]);
         expect(byRoundTeam[(r, 2)], byRoundTeam[(r, 0)]);
       }
-      final all = byRoundTeam.values.expand((d) => d).toList();
-      final mh = all
-          .where((d) => d == Difficulty.medium || d == Difficulty.hard)
-          .length;
-      expect(
-        mh / all.length,
-        greaterThanOrEqualTo(0.75),
-        reason: 'predominantly medium and hard',
-      );
-      expect(all, contains(Difficulty.easy));
-      expect(all, contains(Difficulty.expert));
+      for (final slots in byRoundTeam.values) {
+        expect(slots, [
+          Difficulty.easy,
+          Difficulty.easy,
+          Difficulty.medium,
+          Difficulty.medium,
+          Difficulty.hard,
+        ]);
+      }
     });
 
     test('difficulty filter restricts questions', () {
@@ -616,21 +614,34 @@ void main() {
       expect(h.store.loadDeck(GameKind.forbidden).toSet(), next);
     });
 
-    test('trivia slots: mostly medium/hard with easy or expert wildcard', () {
-      expect(DeckPlanner.triviaSlots(5, 1, null), [
-        Difficulty.easy,
-        Difficulty.medium,
-        Difficulty.medium,
-        Difficulty.hard,
-        Difficulty.hard,
-      ]);
-      expect(DeckPlanner.triviaSlots(5, 2, null), [
-        Difficulty.medium,
-        Difficulty.medium,
-        Difficulty.hard,
-        Difficulty.hard,
-        Difficulty.expert,
-      ]);
+    test('trivia slots: approachable mixed turns of three, five and seven', () {
+      for (final round in [1, 2]) {
+        expect(DeckPlanner.triviaSlots(3, round, null), [
+          Difficulty.easy,
+          Difficulty.medium,
+          Difficulty.hard,
+        ]);
+        expect(DeckPlanner.triviaSlots(5, round, null), [
+          Difficulty.easy,
+          Difficulty.easy,
+          Difficulty.medium,
+          Difficulty.medium,
+          Difficulty.hard,
+        ]);
+        expect(DeckPlanner.triviaSlots(7, round, null), [
+          Difficulty.easy,
+          Difficulty.easy,
+          Difficulty.easy,
+          Difficulty.medium,
+          Difficulty.medium,
+          Difficulty.medium,
+          Difficulty.hard,
+        ]);
+        expect(
+          DeckPlanner.triviaSlots(5, round, Difficulty.expert),
+          List.filled(5, Difficulty.expert),
+        );
+      }
     });
   });
 

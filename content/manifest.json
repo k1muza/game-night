@@ -1,6 +1,6 @@
 {
   "status": "candidate-draft",
-  "totalCards": 2300,
+  "totalCards": 2500,
   "datasets": [
     {
       "game": "thirty-seconds",
@@ -41,20 +41,22 @@
     {
       "game": "trivia",
       "path": "trivia/cards.jsonl",
-      "cardCount": 800,
+      "cardCount": 1000,
       "sourceSchemaVersion": "1.1.0",
       "source": "Trivia production branch / PR #4 (selective integration)",
       "importedGitBlobSha": "ba527fc0f553c2a5f6ae7b2c1f2aebb5ce77bc22",
       "currentSchemaVersion": "2.0.0",
-      "currentGitBlobSha": "228150854dc2860657dc2e4c4e179bd46ded5184",
-      "currentSource": "Second-pass contemporary candidate; 102 final replacements; 698 originals retained; draft, answer-source-supported",
+      "currentGitBlobSha": "0c9ba337030fb9cbb4ea7c05faeca04273871f77",
+      "currentSource": "Easy-question expansion: 200 additions across ten categories, 17 direct vocabulary replacements and nine culinary wording refinements; editorial draft",
       "recordedFactCheckStatus": {
-        "plausible-unverified": 800
+        "plausible-unverified": 1000
       },
-      "previousGitBlobSha": "f9f06f70379bd7ceb7d2ffada0cab7d3f119ad85",
+      "previousGitBlobSha": "63e8250a3cfc4451bf79efa964d4a1325c32e572",
       "contemporaryRefinementLogPath": "trivia/contemporary-refinement-log.jsonl",
       "contemporaryResearchEvidencePath": "trivia/contemporary-research-evidence.md",
-      "contemporarySecondPassLogPath": "trivia/contemporary-second-pass-log.jsonl"
+      "contemporarySecondPassLogPath": "trivia/contemporary-second-pass-log.jsonl",
+      "easyExpansionRevisionLogPath": "trivia/easy-expansion-revision-log.jsonl",
+      "easyExpansionReportPath": "trivia/easy-expansion-report-2026-12-26.md"
     },
     {
       "game": "forbidden-words",
@@ -77,7 +79,7 @@
     }
   ],
   "triviaRecordedFactCheckStatus": {
-    "plausible-unverified": 800
+    "plausible-unverified": 1000
   },
   "releaseReady": false,
   "standaloneDatasets": [

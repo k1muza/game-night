@@ -66,7 +66,7 @@ npx playwright test tests/quest_display.spec.ts # TV display engine, both transp
 | `test/local_referee_test.dart` | The referee host over real loopback sockets: serving the page, hello/ready gating, hidden card before the turn, duplicate and stale BUZZ, Sprint marks and deadline races, held review score and corrections, page close/hide/heartbeat pausing, reconnect, takeover by a newer page, Classic fallback, game over and port reuse |
 | `test/host_referee_screen_test.dart` | Setup's Host Referee option, the QR/address screen, connected state and hosting failures |
 | `test/app_flow_test.dart` | Home → setup defaults → handover hides the card → play; Time! splash, late-tap guard, wake lock; double-tap can't skip results or start the next clock; Resume/Discard; refresh mid-turn; Trivia reveal; paused overlay |
-| `test/content_test.dart` | The 2,300 manifest cards and the Head Rush set match their sources, IDs preserved, no editorial keys in runtime decks |
+| `test/content_test.dart` | The 2,500 manifest cards and the Head Rush set match their sources, IDs preserved, no editorial keys in runtime decks |
 | `e2e/tests/gameplay.spec.ts` | Real Chromium, release build, Pixel-class viewport: full journeys for all four games, concealment during handover, refresh mid-turn (no time gained), refresh between turns + Resume, discard confirmation, **offline play after first load**, 360×640 layout |
 | `test/cast_test.dart` | Google Cast against a fake Cast device on real sockets: protocol framing, launch and join, state mirroring, connection loss, heartbeat timeout, reconnection and catch-up, address changes, takeover by another phone, recovery after an app restart, launch errors; no card content reaches the TV |
 | `test/cast_sheet_test.dart`, `test/quest_display_test.dart` | The Cast to TV sheet and status pill; the browser display server and long-poll |
@@ -108,7 +108,7 @@ e2e/            Playwright tests + tiny static server
 **Card selection.**
 - Sprint: the pre-balanced v2 cards are used as authored (2 easy, 2 medium, 1 hard term).
 - Charades / Tabuu: a mixed deck interleaves difficulty buckets by weight (Charades 50/38/12 % easy/medium/hard, Tabuu 40/45/15 %), so hard cards are spread out, not clustered.
-- Trivia: each round has a difficulty pattern every team receives — mixed default is easy-or-expert + 2 medium + 2 hard (easy warm-up on odd rounds, expert finale on even), with categories varied within a turn.
+- Trivia: every team receives the same difficulty pattern within a round. A mixed five-question turn has 2 easy, 2 medium and 1 hard question, with categories varied within a turn. The explicit difficulty filter also supports expert questions.
 - A displayed card always cycles to the bottom, including passed, wrong and unanswered cards. A card cannot repeat within a session even if the persistent queue wraps; starting another session continues at the queue's current front.
 - A manual Shuffle Deck action is available in the in-game menu and asks for confirmation.
 

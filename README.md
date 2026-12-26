@@ -8,10 +8,10 @@ Mobile-first party games for Zimbabwean youth aged 16–30, with African and glo
 |---|---:|---|
 | 30-Second Sprint | 400 | [cards](content/thirty-seconds/cards.jsonl) |
 | Charades | 600 | [cards](content/charades/cards.jsonl) |
-| Trivia Challenge | 800 | [cards](content/trivia/cards.jsonl) |
+| Trivia Challenge | 1,000 | [cards](content/trivia/cards.jsonl) |
 | Tabuu | 500 | [cards](content/forbidden-words/cards.jsonl) |
 | Head Rush | 1,500 | [cards](content/head-rush/cards.jsonl) |
-| **Total** | **3,800** | |
+| **Total** | **4,000** | |
 
 All five candidate libraries are present. Counts do not imply editorial approval, verified facts or production readiness. See [content documentation](content/README.md) for layout, provenance, schema compatibility and release gates.
 

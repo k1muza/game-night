@@ -19,7 +19,7 @@ void main() {
               as Map)['cardCount']
           as int;
 
-  test('decks match the canonical manifest (2,300 cards)', () {
+  test('decks match the canonical manifest (2,500 cards)', () {
     final lib = realLibrary();
     expect(lib.sprint.length, expected('thirty-seconds'));
     expect(lib.charades.length, expected('charades'));
@@ -31,7 +31,7 @@ void main() {
           lib.charades.length +
           lib.trivia.length +
           lib.forbidden.length,
-      2300,
+      manifest['totalCards'],
     );
   });
 
@@ -125,6 +125,8 @@ void main() {
       ],
     );
     final cards = realLibrary().trivia.values;
+    expect(cards.length, 1000);
+    expect(cards.where((c) => c.difficulty == Difficulty.easy).length, 491);
     for (final c in cards) {
       expect(c.hardness, inInclusiveRange(1, 10), reason: c.id);
     }
