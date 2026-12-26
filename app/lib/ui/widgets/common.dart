@@ -524,16 +524,9 @@ class _RefereeLiveIndicatorState extends State<RefereeLiveIndicator>
     final reduce = MediaQuery.of(context).disableAnimations;
     final (color, label, icon) = switch (widget.status) {
       RefereeConnectionStatus.connected => (Gn.violation, 'Referee', null),
-      RefereeConnectionStatus.reconnecting => (
-        Gn.warning,
-        'Reconnecting',
-        Icons.sync_rounded,
-      ),
-      RefereeConnectionStatus.connecting ||
-      RefereeConnectionStatus.synchronizing ||
       RefereeConnectionStatus.waiting => (
         Gn.text3,
-        'Connecting',
+        'Waiting',
         Icons.sync_rounded,
       ),
       _ => (Gn.warning, 'Disconnected', Icons.wifi_off_rounded),

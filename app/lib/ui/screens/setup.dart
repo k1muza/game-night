@@ -42,6 +42,8 @@ class _SetupScreenState extends State<SetupScreen> {
 
   String get _settingsKey => 'setup.${widget.game.name}';
 
+  bool get _referee => _modeAvailable && _mode == PlayMode.referee;
+
   bool get _modeAvailable =>
       widget.game == GameKind.sprint || widget.game == GameKind.forbidden;
 
@@ -170,28 +172,15 @@ class _SetupScreenState extends State<SetupScreen> {
         seconds: _seconds,
         questionsPerTurn: _questions,
         difficulty: _difficulty,
-        mode: _mode,
+        mode: _referee ? PlayMode.referee : PlayMode.classic,
         questStops: _journeyStops,
       ),
       teams,
     );
-    if (_mode == PlayMode.referee) {
-      try {
-        await scope.referee.startHost();
-        if (mounted) scope.nav.hostPairing();
-      } catch (error) {
-        c.switchToClassic();
-        if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(
-                'Local referee setup failed: $error. Continuing in Classic Mode.',
-              ),
-            ),
-          );
-          scope.nav.session();
-        }
-      }
+    // Host Referee shows the QR code for the referee's phone first; that
+    // screen starts the referee page and explains any network problem.
+    if (_referee) {
+      scope.nav.hostReferee();
     } else {
       scope.nav.session();
     }
@@ -347,8 +336,8 @@ class _SetupScreenState extends State<SetupScreen> {
                     const SizedBox(height: 8),
                     Text(
                       _mode == PlayMode.classic
-                          ? 'Classic: one phone, no pairing or network.'
-                          : 'Referee: two phones with independent scoring.',
+                          ? 'Classic: one phone, no network.'
+                          : 'Host Referee: a second phone referees in its browser. No app needed there.',
                       style: Gn.uiStyle(
                         14,
                         color: Gn.text2,
@@ -502,8 +491,10 @@ class _SetupScreenState extends State<SetupScreen> {
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 560),
               child: GnButton(
-                label: 'Start game',
-                icon: Icons.play_arrow_rounded,
+                label: _referee ? 'Host Referee' : 'Start game',
+                icon: _referee
+                    ? Icons.qr_code_2_rounded
+                    : Icons.play_arrow_rounded,
                 color: pal.accent,
                 lip: pal.deep,
                 onPressed: _start,
@@ -523,7 +514,7 @@ class _SetupScreenState extends State<SetupScreen> {
       _Segmented<PlayMode>(
         options: const [
           ('Classic', PlayMode.classic),
-          ('Referee', PlayMode.referee),
+          ('Host Referee', PlayMode.referee),
         ],
         value: _mode,
         onChanged: (v) {
@@ -532,7 +523,7 @@ class _SetupScreenState extends State<SetupScreen> {
             ScaffoldMessenger.of(context).showSnackBar(
               const SnackBar(
                 content: Text(
-                  'Referee mode is only available in the Android and iOS app.',
+                  'Hosting a referee needs the Android or iOS app.',
                 ),
               ),
             );
@@ -545,7 +536,7 @@ class _SetupScreenState extends State<SetupScreen> {
       Text(
         _mode == PlayMode.classic
             ? 'Classic: One phone.'
-            : 'Referee: Two phones with independent scoring.',
+            : 'Host Referee: a second phone referees in its browser. No app needed there.',
         style: Gn.uiStyle(13, color: Gn.text3, weight: FontWeight.w600),
       ),
     ],

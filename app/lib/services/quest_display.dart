@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import '../model/game_kind.dart';
+import '../quest/quest.dart';
 import '../quest/quest_feed.dart';
 import '../session/session_controller.dart';
 import 'cast/cast.dart';
@@ -45,6 +46,14 @@ abstract class QuestDisplayService extends ChangeNotifier {
   /// The game being set up, shown on displays before the session starts.
   GameKind? get lobbyGame => feed.lobbyGame;
   set lobbyGame(GameKind? game) => feed.lobbyGame = game;
+
+  /// The quest map or the scoreboard, on every display.
+  QuestView get view => feed.view;
+  set view(QuestView v) {
+    if (feed.view == v) return;
+    feed.view = v;
+    notifyListeners();
+  }
 
   Future<void> start();
 

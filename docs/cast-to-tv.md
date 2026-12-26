@@ -16,7 +16,7 @@ There are two ways to connect. Both use the same display engine and the same sta
 
 ## Privacy: what the TV gets
 
-Every display gets only `questSnapshot()` from [`lib/quest/quest.dart`](../app/lib/quest/quest.dart): the game title and map, team names, colours, shapes and scores, the round, the active team, the last turn's points, and the winners. Sprint terms, Charades prompts, and Tabuu targets and forbidden words never leave the phone.
+Every display gets only `questSnapshot()` from [`lib/quest/quest.dart`](../app/lib/quest/quest.dart): the game title and map, whether to show the map or the scoreboard, team names, colours, shapes, scores and points per round, the round, the active team, the last turn's points, and the winners. Sprint terms, Charades prompts, and Tabuu targets and forbidden words never leave the phone.
 
 Trivia is the one exception, because the whole room plays along. While a question is live, the TV shows a quiz panel beside the map: the question, its category and difficulty, the four options (lettered A–D in the phone's order), the team's current selection and the countdown. Which option is correct, what the team locked in and the explanation are sent only after the phone reveals the answer. When the turn ends, the question leaves the TV.
 
@@ -35,11 +35,12 @@ IoQuestDisplayService            IoCastController
          │                                │
          ▼                                ▼
  TV browser: index.html           Cast device: Custom Web Receiver
-   board.js + display.js            same index.html/board.js/display.js
+   board.js + scoreboard.js         same index.html and scripts
+   + display.js
    (HTTP transport)                 + receiver.js (Cast transport)
 ```
 
-- **One display engine.** [`assets/quest/web/display.js`](../app/assets/quest/web/display.js) renders from whatever transport starts it: `state(s)`, `ended(text)` and `connection(ok)`. By default it long-polls the phone. On a Cast device, [`cast_receiver/receiver.js`](../app/cast_receiver/receiver.js) sets `window.questTransport` first, and the same state arrives as Cast messages. [`tool/build_cast_receiver.dart`](../app/tool/build_cast_receiver.dart) builds the receiver page from `assets/quest/web/index.html`, so there is one copy of the markup, styles, board and renderer.
+- **One display engine.** [`assets/quest/web/display.js`](../app/assets/quest/web/display.js) renders from whatever transport starts it: `state(s)`, `ended(text)` and `connection(ok)`. By default it long-polls the phone. On a Cast device, [`cast_receiver/receiver.js`](../app/cast_receiver/receiver.js) sets `window.questTransport` first, and the same state arrives as Cast messages. [`tool/build_cast_receiver.dart`](../app/tool/build_cast_receiver.dart) builds the receiver page from `assets/quest/web/index.html`, so there is one copy of the markup, styles, board, scoreboard and renderer. The host's choice of map or scoreboard travels in the state, so both transports switch together.
 - **One state feed.** [`QuestFeed`](../app/lib/quest/quest_feed.dart) turns controller changes into a JSON snapshot with a revision number. It coalesces bursts (60 ms) and follows the game only while a display holds it. The HTTP server and Cast both subscribe to it.
 - **Google Cast without the Cast SDK.** [`lib/services/cast/`](../app/lib/services/cast/) implements the small part of the Cast v2 protocol a sender needs, in Dart. That part is length-prefixed protobuf `CastMessage` frames over TLS, plus the connection, heartbeat, receiver-control and one custom namespace. Device discovery uses the platforms' own DNS-SD browsers through one method channel (`game_night/cast_discovery`): `NsdManager` in [`CastDiscovery.kt`](../app/android/app/src/main/kotlin/com/gamenight/app/CastDiscovery.kt), and `NetServiceBrowser` in [`AppDelegate.swift`](../app/ios/Runner/AppDelegate.swift). No new Dart or native dependency is added.
 

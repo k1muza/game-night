@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:game_night/model/game_kind.dart';
 import 'package:game_night/quest/quest.dart';
+import 'package:game_night/quest/quest_feed.dart';
 import 'package:game_night/services/quest_display_io.dart';
 import 'package:game_night/session/session.dart';
 
@@ -64,6 +65,7 @@ void main() {
       expect(questSnapshot(), {'status': 'idle'});
       expect(questSnapshot(lobbyGame: GameKind.trivia), {
         'status': 'lobby',
+        'view': 'map',
         'map': 'trivia',
         'game': 'Trivia Challenge',
       });
@@ -82,7 +84,9 @@ void main() {
         'name': 'Team A',
         'color': '#2bb3a8',
         'shape': 'circle',
+        'letter': 'A',
         'score': 0,
+        'byRound': [null, null, null, null, null],
       });
       // Lobby wins while the host is setting up a new game.
       expect(
@@ -257,6 +261,96 @@ void main() {
     });
   });
 
+  group('scoreboard', () {
+    List<List<int?>> byRound(Harness h) => [
+      for (final t in questSnapshot(session: h.s)['teams'] as List)
+        (t['byRound'] as List).cast<int?>(),
+    ];
+
+    test('points per round fill in live, turn by turn', () {
+      final h = Harness()..start(GameKind.forbidden, rounds: 3);
+      final c = h.controller;
+      expect(byRound(h), [
+        [null, null, null],
+        [null, null, null],
+      ]);
+      c.startTurn();
+      expect(byRound(h)[0], [0, null, null], reason: 'playing: shown at 0');
+      c.mark(Outcome.correct);
+      c.mark(Outcome.correct);
+      expect(byRound(h)[0], [2, null, null]);
+      c.mark(Outcome.violation);
+      expect(byRound(h)[0], [1, null, null], reason: 'a penalty counts');
+      c.finishTurn();
+      c.nextTurn();
+      c.startTurn();
+      c.mark(Outcome.violation);
+      c.finishTurn();
+      c.nextTurn();
+      expect(byRound(h), [
+        [1, null, null],
+        [-1, null, null],
+      ]);
+      c.startTurn();
+      c.mark(Outcome.correct);
+      expect(byRound(h)[0], [1, 1, null], reason: 'round 2 has its own cell');
+      // Totals always match the rounds.
+      final teams = questSnapshot(session: h.s)['teams'] as List;
+      for (final t in teams) {
+        final sum = (t['byRound'] as List).fold<int>(
+          0,
+          (a, v) => a + ((v as int?) ?? 0),
+        );
+        expect(t['score'], sum);
+      }
+    });
+
+    test('a turn awaiting the host’s review is counted once', () {
+      final h = Harness()..start(GameKind.sprint, mode: PlayMode.referee);
+      final c = h.controller..setRefereeConnectionReady(true);
+      c.startTurn();
+      final card = h.s.turn!.cardInstanceId!;
+      c.setSprintTerm(0, card, correct: true);
+      c.setSprintTerm(1, card, correct: true);
+      c.finishTurn();
+      expect(h.s.phase, Phase.turnReview);
+      expect(byRound(h)[0].first, 2);
+      c.confirmReview();
+      expect(byRound(h)[0].first, 2);
+    });
+
+    test('the host’s choice of view goes to every display and is kept', () {
+      final h = Harness()..start(GameKind.sprint);
+      expect(questSnapshot(session: h.s)['view'], 'map');
+      expect(
+        questSnapshot(session: h.s, view: QuestView.scores)['view'],
+        'scores',
+      );
+      expect(
+        questSnapshot(lobbyGame: GameKind.sprint, view: QuestView.scores),
+        containsPair('view', 'scores'),
+      );
+      expect(questSnapshot(view: QuestView.scores), {'status': 'idle'});
+
+      final feed = QuestFeed(h.controller, coalesce: Duration.zero)..retain();
+      addTearDown(feed.dispose);
+      expect(feed.view, QuestView.map);
+      final rev = feed.revision;
+      feed.view = QuestView.scores;
+      expect((jsonDecode(feed.state) as Map)['view'], 'scores');
+      expect(h.store.value(QuestFeed.viewKey), 'scores');
+
+      // A new launch remembers it.
+      final again = QuestFeed(h.controller);
+      addTearDown(again.dispose);
+      expect(again.view, QuestView.scores);
+      expect(QuestView.parse('nonsense'), QuestView.map);
+      return Future<void>.delayed(Duration.zero, () {
+        expect(feed.revision, greaterThan(rev), reason: 'displays are woken');
+      });
+    });
+  });
+
   group('server', () {
     late Harness h;
     late IoQuestDisplayService display;
@@ -306,6 +400,9 @@ void main() {
       expect(page.statusCode, 200);
       expect(page.headers.contentType?.mimeType, 'text/html');
       expect(await utf8.decodeStream(page), contains('display.js'));
+      final table = await get('/scoreboard.js');
+      expect(table.statusCode, 200);
+      expect(await utf8.decodeStream(table), contains('questScoreboard'));
 
       final art = await get('/maps/trivia@2x.webp');
       expect(art.statusCode, 200);

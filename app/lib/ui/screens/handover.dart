@@ -186,7 +186,7 @@ class _HandoverScreenState extends State<HandoverScreen> {
             const Padding(
               padding: EdgeInsets.symmetric(vertical: 12),
               child: Text(
-                'Reconnect the referee or continue in Classic Mode to start the turn.',
+                'Waiting for the referee. Show them the QR code, or continue in Classic Mode.',
                 textAlign: TextAlign.center,
                 style: TextStyle(color: Gn.text2),
               ),

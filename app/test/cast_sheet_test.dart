@@ -1,8 +1,12 @@
 // The "Cast to TV" sheet and status pill, with a scripted Cast controller.
+import 'dart:ui' show Tristate;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:game_night/app.dart';
 import 'package:game_night/model/game_kind.dart';
+import 'package:game_night/quest/quest.dart';
+import 'package:game_night/quest/quest_feed.dart';
 import 'package:game_night/services/cast/cast.dart';
 import 'package:game_night/services/fx.dart';
 import 'package:game_night/services/quest_display.dart';
@@ -194,6 +198,34 @@ void main() {
     await t.pump();
     expect(display.on, isTrue);
     expect(find.text('192.168.1.20:8090'), findsOneWidget);
+  });
+
+  testWidgets('picks the map or the scoreboard for every TV', (t) async {
+    final display = ScriptedDisplay(h.controller, ScriptedCast());
+    await openSheet(t, display);
+    expect(find.text('ON THE TV'), findsOneWidget);
+    expect(display.view, QuestView.map);
+    expect(find.textContaining('Teams march along the road'), findsOneWidget);
+    expect(
+      find.bySemanticsLabel(RegExp('^Show the Quest map on the TV')),
+      findsOneWidget,
+    );
+
+    await t.tap(find.text('Scoreboard'));
+    await t.pump();
+    expect(display.view, QuestView.scores);
+    expect(h.store.value(QuestFeed.viewKey), 'scores');
+    expect(find.textContaining('live 30-Second Sprint scoreboard'), findsOne);
+    expect(find.byType(MiniScoreboard), findsOneWidget);
+    final selected = t.getSemantics(
+      find.bySemanticsLabel(RegExp('^Show the Scoreboard on the TV')),
+    );
+    expect(selected.flagsCollection.isSelected, Tristate.isTrue);
+
+    await t.tap(find.text('Quest map'));
+    await t.pump();
+    expect(display.view, QuestView.map);
+    expect(h.store.value(QuestFeed.viewKey), isNull);
   });
 
   testWidgets('Home has a TV button left of the sound button', (t) async {

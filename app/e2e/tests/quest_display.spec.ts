@@ -30,8 +30,8 @@ function game(overrides: Record<string, unknown> = {}) {
     phase: 'playing', round: 1, rounds: 5, turnsPlayed: 0, totalTurns: 10, activeTeam: 't0',
     finished: false, endedEarly: false, winners: [],
     teams: [
-      { id: 't0', name: 'Lions', color: '#2bb3a8', shape: 'circle', score: 3 },
-      { id: 't1', name: 'Eagles', color: '#ff7ab6', shape: 'triangle', score: 1 },
+      { id: 't0', name: 'Lions', color: '#2bb3a8', shape: 'circle', letter: 'A', score: 3 },
+      { id: 't1', name: 'Eagles', color: '#ff7ab6', shape: 'triangle', letter: 'C', score: 1 },
     ],
     ...overrides,
   };
@@ -53,6 +53,13 @@ async function serve(root: string, dynamic?: (req: IncomingMessage, res: ServerR
   });
   await new Promise<void>((r) => server.listen(0, '127.0.0.1', r));
   return { server, url: `http://127.0.0.1:${(server.address() as AddressInfo).port}/` };
+}
+
+/** A team with points per round; its score is their sum. */
+function team(i: number, name: string, byRound: Array<number | null>) {
+  const colors = ['#2bb3a8', '#5cc8ff', '#ff7ab6', '#b4e33d'];
+  return { id: `t${i}`, name, color: colors[i], shape: 'circle', letter: 'ABCD'[i],
+    score: byRound.reduce<number>((a, v) => a + (v ?? 0), 0), byRound };
 }
 
 const chips = (page: Page) => page.locator('#chips .chip .nm');
@@ -102,9 +109,13 @@ test.describe('browser display (HTTP long-poll)', () => {
     await expect(chips(page)).toHaveText(['Lions', 'Eagles']);
     await expect(status(page)).toHaveText('Now playing: Lions');
     await expect(page.locator('#chips .chip.active .nm')).toHaveText('Lions');
+    // Teams are told apart by letter on their pins and chips, not by colour.
+    await expect(page.locator('#ov .pawn text')).toHaveText(['A', 'C']);
+    await expect(page.locator('#chips .chip svg text')).toHaveText(['A', 'C']);
+    await page.screenshot({ path: 'test-results/quest-letters.png' });
 
     publish({ rev: 4, state: game({ phase: 'turnResults', lastTurn: { team: 't0', points: 2 },
-      teams: [{ id: 't0', name: 'Lions', color: '#2bb3a8', shape: 'circle', score: 5 }, { id: 't1', name: 'Eagles', color: '#ff7ab6', shape: 'triangle', score: 1 }] }) });
+      teams: [{ id: 't0', name: 'Lions', color: '#2bb3a8', shape: 'circle', letter: 'A', score: 5 }, { id: 't1', name: 'Eagles', color: '#ff7ab6', shape: 'triangle', letter: 'C', score: 1 }] }) });
     await expect(status(page)).toHaveText('Lions moves 2 steps');
     await expect(page.locator('#chips .chip .sc').first()).toHaveText('5');
   });
@@ -148,6 +159,93 @@ test.describe('browser display (HTTP long-poll)', () => {
     publish({ rev: 4, state: game({ map: 'trivia', game: 'Trivia Challenge', phase: 'turnResults', lastTurn: { team: 't0', points: 1 } }) });
     await expect(page.locator('#quiz')).toBeHidden();
     await expect(page.locator('body')).not.toHaveClass(/quiz/);
+  });
+
+  test('shows the scoreboard the host picks, live, and switches back to the map', async ({ page }) => {
+    const sb = page.locator('#sb');
+    const names = page.locator('#sb .sb-row .sb-name');
+    const scores = (o: Record<string, unknown> = {}) => game({
+      view: 'scores', round: 2, turnsPlayed: 3, activeTeam: 't1',
+      teams: [team(0, 'Lions', [3, 2, null]), team(1, 'Eagles', [1, 1, null]), team(2, 'Owls', [4, null, null])],
+      rounds: 3, totalTurns: 9, ...o,
+    });
+
+    publish({ rev: 1, state: scores() });
+    await page.goto(url);
+    await expect(sb).toBeVisible();
+    await expect(page.locator('#stage')).toHaveClass(/scores/);
+    await expect(page.locator('#hud')).toBeHidden();
+    // Ranked by score, with every round's points and the total.
+    await expect(names).toHaveText(['Lions', 'Owls', 'Eagles']);
+    await expect(page.locator('#sb .sb-medal')).toHaveText(['1', '2', '3']);
+    await expect(page.locator('#sb .sb-row').first().locator('.sb-pt')).toHaveText(['3', '2', '']);
+    await expect(page.locator('#sb .sb-num')).toHaveText(['5', '4', '2']);
+    await expect(page.locator('#sb .sb-c-r')).toHaveText(['R1', 'R2', 'R3']);
+    // Round 1 is complete: its best score is picked out.
+    await expect(page.locator('#sb .sb-pt.best')).toHaveText(['4']);
+    await expect(page.locator('#sb .sb-row.active .sb-name')).toHaveText('Eagles');
+    await expect(page.locator('#sb .sb-row.active .sb-sub')).toHaveText('Now playing');
+    await expect(page.locator('#sb .sb-row.active .sb-pt.live')).toHaveText('1');
+    await expect(page.locator('#sb .sb-status')).toHaveText('BNow playing: Eagles');
+    await expect(page.locator('#sb .sb-turns')).toHaveText('Turn 4 of 9');
+    await expect(page.locator('#sb .sb-round-label')).toHaveText('Round 2 of 3');
+    await page.screenshot({ path: 'test-results/quest-scoreboard.png' });
+
+    // Eagles score 5 live and overtake everyone; the table re-ranks.
+    publish({ rev: 2, state: scores({ teams: [team(0, 'Lions', [3, 2, null]), team(1, 'Eagles', [1, 5, null]), team(2, 'Owls', [4, null, null])] }) });
+    await expect(names).toHaveText(['Eagles', 'Lions', 'Owls']);
+    await expect(page.locator('#sb .sb-num').first()).toHaveText('6');
+    await expect(page.locator('#sb .sb-row').first().locator('.sb-sub')).toHaveText('Now playing');
+    await expect(page.locator('#sb .sb-row').nth(1).locator('.sb-sub')).toHaveText('1 point behind');
+
+    // The turn's result, then the host switches the TV back to the map.
+    publish({ rev: 3, state: scores({ phase: 'turnResults', turnsPlayed: 4, lastTurn: { team: 't1', points: 4 },
+      teams: [team(0, 'Lions', [3, 2, null]), team(1, 'Eagles', [1, 4, null]), team(2, 'Owls', [4, null, null])] }) });
+    await expect(page.locator('#sb .sb-status')).toHaveText('BEagles scores 4 points');
+    await expect(page.locator('#sb .sb-delta.up')).toHaveText('+4');
+    await expect(page.locator('#sb .sb-medal[data-tie="="]')).toHaveCount(2);
+    publish({ rev: 4, state: scores({ view: 'map', phase: 'turnResults', turnsPlayed: 4, lastTurn: { team: 't1', points: 4 },
+      teams: [team(0, 'Lions', [3, 2, null]), team(1, 'Eagles', [1, 4, null]), team(2, 'Owls', [4, null, null])] }) });
+    await expect(sb).toBeHidden();
+    await expect(chips(page)).toHaveText(['Lions', 'Eagles', 'Owls']);
+    await expect(status(page)).toHaveText('Eagles moves 4 steps');
+  });
+
+  test('scoreboard: lobby, the Trivia question beside it, and the champions', async ({ page }) => {
+    publish({ rev: 1, state: { status: 'lobby', view: 'scores', map: 'trivia', game: 'Trivia Challenge' } });
+    await page.goto(url);
+    await expect(page.locator('#sb .sb-ghost-note')).toHaveText('Teams line up here when the game starts');
+    await expect(page.locator('#sb .sb-title')).toHaveText('Trivia Quest');
+
+    const teams = [team(0, 'Lions', [1, 1]), team(1, 'Eagles', [0, 1])];
+    publish({ rev: 2, state: game({ view: 'scores', map: 'trivia', game: 'Trivia Challenge', rounds: 2, round: 2, teams,
+      trivia: { number: 1, of: 3, category: 'Words', difficulty: 'Easy', question: 'Q?', options: ['a', 'b', 'c', 'd'],
+        selected: null, revealed: false, remainingMs: 9000, totalMs: 20000, paused: false } }) });
+    await expect(page.locator('#sb .sb-ghost')).toHaveCount(0);
+    await expect(page.locator('#quiz')).toBeVisible();
+    await expect(page.locator('#sb .sb-row')).toHaveCount(2);
+    const table = (await page.locator('#sb').boundingBox())!, panel = (await page.locator('#quiz').boundingBox())!;
+    expect(table.x + table.width).toBeLessThanOrEqual(panel.x);
+
+    publish({ rev: 3, state: game({ view: 'scores', map: 'trivia', game: 'Trivia Challenge', rounds: 2, round: 2, teams,
+      phase: 'gameResults', finished: true, activeTeam: null, turnsPlayed: 4, totalTurns: 4, winners: ['t0'] }) });
+    await expect(page.locator('#quiz')).toBeHidden();
+    await expect(page.locator('#sb .sb-title')).toHaveText('Lions wins!');
+    await expect(page.locator('#sb .sb-row.champ .sb-name')).toHaveText('Lions');
+    await expect(page.locator('#sb .sb-row.champ .sb-sub')).toHaveText('Champions');
+    await expect(page.locator('#sb .sb-turns')).toHaveText('All 4 turns played');
+    await expect(page.locator('#win')).toBeHidden();
+  });
+
+  test('a screen can pin a view in its address', async ({ page }) => {
+    publish({ rev: 1, state: game({ view: 'map', teams: [team(0, 'Lions', [2, null, null, null, null]), team(1, 'Eagles', [1, null, null, null, null])] }) });
+    await page.goto(url + '?view=scores');
+    await expect(page.locator('#sb .sb-name')).toHaveText(['Lions', 'Eagles']);
+    await expect(page.locator('#hud')).toBeHidden();
+    publish({ rev: 2, state: game({ view: 'scores' }) });
+    await page.goto(url + '?view=map');
+    await expect(chips(page)).toHaveText(['Lions', 'Eagles']);
+    await expect(page.locator('#sb')).toBeHidden();
   });
 
   test('shows reconnecting while the phone is unreachable, then catches up', async ({ page }) => {
@@ -256,6 +354,10 @@ test.describe('Google Cast receiver', () => {
     // A JSON string payload works too, and progress keeps flowing.
     await send(page, JSON.stringify({ type: 'state', rev: 2, state: game({ activeTeam: 't1' }) }));
     await expect(status(page)).toHaveText('Now playing: Eagles');
+    // The receiver carries the scoreboard too.
+    await send(page, { type: 'state', rev: 3, state: game({ view: 'scores', activeTeam: 't1',
+      teams: [team(0, 'Lions', [3, null, null, null, null]), team(1, 'Eagles', [1, null, null, null, null])] }) });
+    await expect(page.locator('#sb .sb-name')).toHaveText(['Lions', 'Eagles']);
     expect(polled()).toBe(0);
   });
 

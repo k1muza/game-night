@@ -1,5 +1,6 @@
 // Live quest map: the setup preview card and the "Cast to TV" sheet
-// (Google Cast devices, browser display switch, QR code and address).
+// (what the TV shows, Google Cast devices, browser display switch, QR code
+// and address).
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -29,69 +30,88 @@ class QuestMapCard extends StatelessWidget {
       builder: (context, snap) {
         final map = snap.data?.maps[game];
         if (map == null) return const SizedBox.shrink();
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            const Eyebrow('Quest map'),
-            const SizedBox(height: 8),
-            Semantics(
-              button: true,
-              label:
-                  '${map.title}, $stops-stop journey to ${map.destination}. Cast to TV.',
-              excludeSemantics: true,
-              onTap: () => showQuestDisplaySheet(context, game),
-              child: GestureDetector(
-                onTap: () => showQuestDisplaySheet(context, game),
-                child: Container(
-                  decoration: BoxDecoration(
-                    color: Gn.surface1,
-                    borderRadius: BorderRadius.circular(Gn.rLg),
-                  ),
-                  clipBehavior: Clip.antiAlias,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      AspectRatio(
-                        aspectRatio: 16 / 9,
-                        child: Image.asset(
-                          map.thumbnailAsset,
-                          fit: BoxFit.cover,
-                          filterQuality: FilterQuality.medium,
-                        ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.fromLTRB(14, 10, 10, 12),
-                        child: Row(
-                          children: [
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    map.title,
-                                    style: Gn.displayStyle(19, spacing: 0),
-                                  ),
-                                  const SizedBox(height: 3),
-                                  Text(
-                                    '$stops stops from ${map.start} to ${map.destination}',
-                                    style: Gn.uiStyle(13, color: Gn.text2),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            const SizedBox(width: 8),
-                            QuestDisplayPill(display: display),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ],
+        return ListenableBuilder(
+          listenable: display,
+          builder: (context, _) =>
+              _card(context, display, map, display.view == QuestView.scores),
         );
       },
+    );
+  }
+
+  Widget _card(
+    BuildContext context,
+    QuestDisplayService display,
+    QuestMapInfo map,
+    bool scores,
+  ) {
+    final detail = scores
+        ? 'Live scoreboard: every team’s points, round by round'
+        : '$stops stops from ${map.start} to ${map.destination}';
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Eyebrow(scores ? 'On the TV' : 'Quest map'),
+        const SizedBox(height: 8),
+        Semantics(
+          button: true,
+          label: scores
+              ? '${map.title} scoreboard. Cast to TV.'
+              : '${map.title}, $stops-stop journey to ${map.destination}. Cast to TV.',
+          excludeSemantics: true,
+          onTap: () => showQuestDisplaySheet(context, game),
+          child: GestureDetector(
+            onTap: () => showQuestDisplaySheet(context, game),
+            child: Container(
+              decoration: BoxDecoration(
+                color: Gn.surface1,
+                borderRadius: BorderRadius.circular(Gn.rLg),
+              ),
+              clipBehavior: Clip.antiAlias,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  AspectRatio(
+                    aspectRatio: 16 / 9,
+                    child: scores
+                        ? MiniScoreboard(backdrop: map.thumbnailAsset)
+                        : Image.asset(
+                            map.thumbnailAsset,
+                            fit: BoxFit.cover,
+                            filterQuality: FilterQuality.medium,
+                          ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(14, 10, 10, 12),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                map.title,
+                                style: Gn.displayStyle(19, spacing: 0),
+                              ),
+                              const SizedBox(height: 3),
+                              Text(
+                                detail,
+                                style: Gn.uiStyle(13, color: Gn.text2),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        QuestDisplayPill(display: display),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
@@ -164,7 +184,9 @@ class QuestTvButton extends StatelessWidget {
         final on = questDisplayActive(display);
         return IconSquare(
           icon: on ? Icons.connected_tv_rounded : Icons.tv_rounded,
-          label: on ? 'Quest map on TV (on). Cast to TV' : 'Cast to TV',
+          label: on
+              ? '${display.view.label} on TV (on). Cast to TV'
+              : 'Cast to TV',
           color: on ? Gn.correctDeep : Gn.surface2,
           onTap: () => showQuestDisplaySheet(
             context,
@@ -221,8 +243,15 @@ class _QuestDisplayPanel extends StatelessWidget {
   final GameKind? game;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: display,
+    builder: (context, _) => _build(context),
+  );
+
+  Widget _build(BuildContext context) {
     final cast = display.cast;
+    final scores = display.view == QuestView.scores;
+    final title = game == null ? '' : '${game!.title} ';
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -241,12 +270,19 @@ class _QuestDisplayPanel extends StatelessWidget {
         ),
         const SizedBox(height: 14),
         Text(
-          'Show the ${game == null ? '' : '${game!.title} '}quest map on a '
-          'TV. Teams march along the '
-          'road as they score. Cards, answers and controls stay on this '
-          'phone.',
+          scores
+              ? 'Show a live ${title}scoreboard on a TV: every team’s points '
+                    'round by round, the standings and who’s playing. Cards, '
+                    'answers and controls stay on this phone.'
+              : 'Show the ${title}quest map on a TV. Teams march along the '
+                    'road as they score. Cards, answers and controls stay on '
+                    'this phone.',
           style: Gn.uiStyle(14, color: Gn.text2, height: 1.4),
         ),
+        const SizedBox(height: 18),
+        const Eyebrow('On the TV'),
+        const SizedBox(height: 8),
+        _ViewPicker(display: display, game: game),
         if (cast != null) ...[
           const SizedBox(height: 20),
           const Eyebrow('Google Cast'),
@@ -267,6 +303,318 @@ class _QuestDisplayPanel extends StatelessWidget {
       ],
     );
   }
+}
+
+/// Picks what every TV shows: the quest map or the scoreboard. Changes reach
+/// connected screens straight away, mid-game too.
+class _ViewPicker extends StatelessWidget {
+  const _ViewPicker({required this.display, required this.game});
+  final QuestDisplayService display;
+  final GameKind? game;
+
+  @override
+  Widget build(BuildContext context) {
+    // Without a game (opened from Home) any map illustrates the choice.
+    final thumb = QuestMapInfo.thumbnailFor(game ?? GameKind.sprint);
+    Widget tile(QuestView v, String detail, Widget preview) => Expanded(
+      child: _ViewTile(
+        label: v.label,
+        detail: detail,
+        selected: display.view == v,
+        onTap: () => display.view = v,
+        preview: preview,
+      ),
+    );
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        tile(
+          QuestView.map,
+          'Pins race along the road',
+          Image.asset(
+            thumb,
+            fit: BoxFit.cover,
+            filterQuality: FilterQuality.medium,
+          ),
+        ),
+        const SizedBox(width: 10),
+        tile(
+          QuestView.scores,
+          'Points round by round',
+          MiniScoreboard(backdrop: thumb),
+        ),
+      ],
+    );
+  }
+}
+
+class _ViewTile extends StatelessWidget {
+  const _ViewTile({
+    required this.label,
+    required this.detail,
+    required this.selected,
+    required this.onTap,
+    required this.preview,
+  });
+  final String label;
+  final String detail;
+  final bool selected;
+  final VoidCallback onTap;
+  final Widget preview;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    selected: selected,
+    label: 'Show the $label on the TV. $detail',
+    excludeSemantics: true,
+    onTap: onTap,
+    child: GestureDetector(
+      onTap: onTap,
+      child: AnimatedContainer(
+        duration: Gn.quick,
+        padding: const EdgeInsets.all(4),
+        decoration: BoxDecoration(
+          color: selected ? Gn.surface2 : Gn.surface1,
+          borderRadius: BorderRadius.circular(Gn.rMd),
+          border: Border.all(
+            color: selected ? Gn.spark : Colors.transparent,
+            width: 2,
+          ),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            ClipRRect(
+              borderRadius: BorderRadius.circular(Gn.rSm - 2),
+              child: AspectRatio(aspectRatio: 16 / 9, child: preview),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(6, 8, 4, 6),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          label,
+                          style: Gn.uiStyle(15, weight: FontWeight.w700),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          detail,
+                          style: Gn.uiStyle(12, color: Gn.text2, height: 1.3),
+                        ),
+                      ],
+                    ),
+                  ),
+                  AnimatedOpacity(
+                    duration: Gn.quick,
+                    opacity: selected ? 1 : 0,
+                    child: const Icon(
+                      Icons.check_circle_rounded,
+                      size: 20,
+                      color: Gn.spark,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+}
+
+/// A miniature of the TV scoreboard (assets/quest/web/scoreboard.js) for the
+/// setup card and the view picker: ranked rows with medals, team colours,
+/// round cells and gold totals over the darkened map.
+class MiniScoreboard extends StatelessWidget {
+  const MiniScoreboard({super.key, required this.backdrop});
+  final String backdrop;
+
+  static const _night = Color(0xFF14101C);
+  static const _gold = Color(0xFFF2C94C);
+  static const _paper = Color(0xFFFBF4E2);
+  static const _medals = [
+    Color(0xFFF2C94C),
+    Color(0xFFD5D9E3),
+    Color(0xFFE0A46B),
+  ];
+  // Sample rows: team palette index, points per round, playing now.
+  static const _rows = [
+    (0, [4, 3, 5], false),
+    (1, [3, 5, 2], true),
+    (2, [2, 4, 3], false),
+  ];
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+    child: LayoutBuilder(
+      builder: (context, box) {
+        final u = box.maxWidth / 100; // like the TV's --s
+        Widget cell(String text, {Color? bg, Color fg = _paper, Border? b}) =>
+            Container(
+              width: u * 7,
+              height: u * 7,
+              margin: EdgeInsets.only(left: u * 1.2),
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: bg ?? _night.withValues(alpha: .7),
+                borderRadius: BorderRadius.circular(u * 1.4),
+                border: b,
+              ),
+              child: Text(
+                text,
+                style: TextStyle(
+                  fontSize: u * 4.2,
+                  height: 1,
+                  fontWeight: FontWeight.w800,
+                  color: fg,
+                ),
+              ),
+            );
+        return Stack(
+          fit: StackFit.expand,
+          children: [
+            Image.asset(backdrop, fit: BoxFit.cover),
+            DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    _night.withValues(alpha: .62),
+                    _night.withValues(alpha: .9),
+                  ],
+                ),
+              ),
+            ),
+            Padding(
+              padding: EdgeInsets.fromLTRB(u * 5, u * 4, u * 5, u * 3),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  // eyebrow and title, as on the TV
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: Container(
+                      width: u * 22,
+                      height: u * 1.8,
+                      color: _gold.withValues(alpha: .85),
+                    ),
+                  ),
+                  SizedBox(height: u * 1.6),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: Container(
+                      width: u * 34,
+                      height: u * 4.6,
+                      decoration: BoxDecoration(
+                        color: _paper,
+                        borderRadius: BorderRadius.circular(u),
+                      ),
+                    ),
+                  ),
+                  SizedBox(height: u * 2.4),
+                  for (final (rank, (team, points, live)) in _rows.indexed) ...[
+                    Container(
+                      height: u * 10.4,
+                      padding: EdgeInsets.symmetric(horizontal: u * 1.6),
+                      decoration: BoxDecoration(
+                        color: live
+                            ? _gold.withValues(alpha: .14)
+                            : _paper.withValues(alpha: .07),
+                        borderRadius: BorderRadius.circular(u * 2),
+                        border: Border.all(
+                          color: live ? _gold : _paper.withValues(alpha: .14),
+                          width: u * .4,
+                        ),
+                      ),
+                      child: Row(
+                        children: [
+                          Container(
+                            width: u * 6.6,
+                            height: u * 6.6,
+                            decoration: BoxDecoration(
+                              color: _medals[rank],
+                              shape: BoxShape.circle,
+                            ),
+                          ),
+                          SizedBox(width: u * 1.6),
+                          Container(
+                            width: u * 6,
+                            height: u * 6,
+                            decoration: BoxDecoration(
+                              color: teamStyles[team].color,
+                              shape: BoxShape.circle,
+                              border: Border.all(color: _paper, width: u * .5),
+                            ),
+                          ),
+                          SizedBox(width: u * 1.6),
+                          Expanded(
+                            child: Align(
+                              alignment: Alignment.centerLeft,
+                              child: FractionallySizedBox(
+                                widthFactor: .85 - rank * .12,
+                                child: Container(
+                                  height: u * 2.8,
+                                  decoration: BoxDecoration(
+                                    color: _paper.withValues(alpha: .85),
+                                    borderRadius: BorderRadius.circular(u),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                          for (final (i, p) in points.indexed)
+                            cell(
+                              '$p',
+                              bg: !live && p == 5
+                                  ? _gold
+                                  : (live && i == points.length - 1
+                                        ? _gold.withValues(alpha: .2)
+                                        : null),
+                              fg: !live && p == 5 ? _night : _paper,
+                              b: live && i == points.length - 1
+                                  ? Border.all(color: _gold, width: u * .4)
+                                  : null,
+                            ),
+                          SizedBox(width: u * 2.4),
+                          Container(
+                            width: u * 11,
+                            height: u * 8,
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                              color: _night.withValues(alpha: .85),
+                              borderRadius: BorderRadius.circular(u * 1.6),
+                            ),
+                            child: Text(
+                              '${points.fold(0, (a, b) => a + b)}',
+                              style: TextStyle(
+                                fontSize: u * 5.4,
+                                height: 1,
+                                fontWeight: FontWeight.w900,
+                                color: const Color(0xFFFFE9A8),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    SizedBox(height: u * 1.6),
+                  ],
+                ],
+              ),
+            ),
+          ],
+        );
+      },
+    ),
+  );
 }
 
 /// Google Cast devices on this network, and the current cast.

@@ -10,7 +10,7 @@ class _UnsupportedLocalRefereeService extends LocalRefereeService {
   @override
   bool get supported => false;
   @override
-  bool get isHost => false;
+  bool get hosting => false;
   @override
   bool get isHostConnected => false;
   @override
@@ -18,52 +18,13 @@ class _UnsupportedLocalRefereeService extends LocalRefereeService {
   @override
   RefereeConnectionStatus get status => RefereeConnectionStatus.unsupported;
   @override
-  PairingDetails? get pairing => null;
-  @override
-  Map<String, dynamic>? get snapshot => null;
-  @override
-  String? get lastActionMessage => null;
-  @override
-  bool? get lastActionAccepted => null;
+  String? get url => null;
   @override
   String? get connectionError => null;
 
   @override
-  Future<PairingDetails> startHost() => Future.error(
-    UnsupportedError(
-      'Local referee networking is unavailable on this platform.',
-    ),
-  );
-  @override
-  Future<void> connect(String pairingJson) => Future.error(
-    UnsupportedError(
-      'Local referee networking is unavailable on this platform.',
-    ),
-  );
-  @override
-  Future<void> connectManual({
-    required String host,
-    required int port,
-    required String pairingCode,
-  }) => Future.error(
-    UnsupportedError(
-      'Local referee networking is unavailable on this platform.',
-    ),
-  );
-  @override
-  Future<void> retryConnection() => Future.error(
-    UnsupportedError(
-      'Local referee networking is unavailable on this platform.',
-    ),
-  );
-  @override
-  String sendAction(
-    String action, {
-    required RefereeActionContext context,
-    int? term,
-    String? messageId,
-  }) => throw UnsupportedError(
-    'Local referee networking is unavailable on this platform.',
+  Future<void> startHost() => Future.error(
+    UnsupportedError('Hosting a referee is unavailable on this platform.'),
   );
   @override
   Future<void> stop() async {}
@@ -75,7 +36,6 @@ class _UnsupportedLocalRefereeService extends LocalRefereeService {
 
   @override
   void acknowledgeCorrection() {}
-
   @override
   void pauseForBackground() {}
   @override

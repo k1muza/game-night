@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#110E22">
+<title>Game Night · Referee</title>
+<link rel="stylesheet" href="referee.css">
+</head>
+<body>
+<header class="top">
+  <span class="eyebrow" id="game">REFEREE</span>
+  <span class="pill" id="conn" role="status">Connecting…</span>
+</header>
+<div id="banner" class="banner hidden" role="alert"></div>
+<main id="view" aria-live="polite">
+  <section class="center">
+    <div class="spinner" aria-hidden="true"></div>
+    <h1>Connecting to the host phone…</h1>
+    <p class="muted">Stay on the same Wi-Fi or hotspot as the host.</p>
+  </section>
+</main>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<noscript><p class="center">The referee needs JavaScript turned on.</p></noscript>
+<script src="referee.js"></script>
+</body>
+</html>

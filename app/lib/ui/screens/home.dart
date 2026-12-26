@@ -128,37 +128,7 @@ class _HomeScreenState extends State<HomeScreen> {
               );
             },
           ),
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.only(top: 18, bottom: 8),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  GnButton(
-                    label: 'Join as Referee',
-                    icon: Icons.qr_code_scanner_rounded,
-                    outline: true,
-                    foreground: Gn.text1,
-                    onPressed: scope.referee.supported
-                        ? scope.nav.joinReferee
-                        : null,
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    scope.referee.supported
-                        ? 'Scan the host’s QR code or enter pairing details.'
-                        : 'Joining is available in the Android and iOS app.',
-                    textAlign: TextAlign.center,
-                    style: Gn.uiStyle(
-                      12,
-                      color: Gn.text3,
-                      weight: FontWeight.w500,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
+          const SliverToBoxAdapter(child: SizedBox(height: 18)),
         ],
       ),
     );

@@ -12,7 +12,6 @@ dependencies:
   crypto: ^3.0.8
   flutter:
     sdk: flutter
-  mobile_scanner: ^7.5.0
   package_info_plus: ^10.2.2
   qr_flutter: ^4.1.0
   shared_preferences: ^2.5.6
@@ -21,8 +20,6 @@ dependencies:
 
 dev_dependencies:
   flutter_test:
-    sdk: flutter
-  integration_test:
     sdk: flutter
   flutter_lints: ^6.0.0
 
@@ -40,6 +37,8 @@ flutter:
     - assets/quest/maps/
     - assets/quest/web/
     - assets/quest/web/fonts/
+    # Browser referee page served to the referee's phone (local_referee_io.dart).
+    - assets/referee/web/
   fonts:
     - family: Bricolage Grotesque
       fonts:

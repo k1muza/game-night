@@ -941,6 +941,7 @@ void main() {
       expect(display, greaterThan(receiver));
       for (final f in [
         'board.js',
+        'scoreboard.js',
         'display.js',
         'display.css',
         'receiver.js',
@@ -988,6 +989,7 @@ void main() {
 
 const _allowedKeys = {
   'status',
+  'view', // map or scoreboard, the host's choice
   'session',
   'map',
   'game',

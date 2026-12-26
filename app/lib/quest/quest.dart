@@ -27,7 +27,10 @@ class QuestMapInfo {
   final String start;
   final String destination;
 
-  String get thumbnailAsset => 'assets/quest/maps/${game.name}-thumb.webp';
+  String get thumbnailAsset => thumbnailFor(game);
+
+  static String thumbnailFor(GameKind game) =>
+      'assets/quest/maps/${game.name}-thumb.webp';
 
   factory QuestMapInfo.fromJson(Map<String, dynamic> j) => QuestMapInfo(
     game: GameKind.values.byName(j['game'] as String),
@@ -64,6 +67,22 @@ class QuestCatalog {
   }
 }
 
+/// What the TV shows: the illustrated quest map, or a scoreboard table with
+/// every team's points round by round. Chosen by the host; every display
+/// (browser and Cast) follows it.
+enum QuestView {
+  map('Quest map'),
+  scores('Scoreboard');
+
+  const QuestView(this.label);
+  final String label;
+
+  static QuestView parse(String? name) => QuestView.values.firstWhere(
+    (v) => v.name == name,
+    orElse: () => QuestView.map,
+  );
+}
+
 String _hex(int argb) =>
     '#${(argb & 0xFFFFFF).toRadixString(16).padLeft(6, '0')}';
 
@@ -81,6 +100,10 @@ String _hex(int argb) =>
 /// Charades or Trivia answer, a Tabuu violation), so markers move the moment
 /// a point is won and step back when it is undone.
 ///
+/// Each team's `byRound` lists its points per round (null for a round it
+/// has not played yet), live like its score.
+///
+/// [view] picks the map or the scoreboard on every display.
 /// [library] supplies the Trivia question and [remainingMs] its clock;
 /// without a library no question is included.
 Map<String, Object?> questSnapshot({
@@ -88,9 +111,15 @@ Map<String, Object?> questSnapshot({
   GameKind? lobbyGame,
   ContentLibrary? library,
   int remainingMs = 0,
+  QuestView view = QuestView.map,
 }) {
   if (lobbyGame != null) {
-    return {'status': 'lobby', 'map': lobbyGame.name, 'game': lobbyGame.title};
+    return {
+      'status': 'lobby',
+      'view': view.name,
+      'map': lobbyGame.name,
+      'game': lobbyGame.title,
+    };
   }
   final s = session;
   if (s == null) return {'status': 'idle'};
@@ -102,8 +131,10 @@ Map<String, Object?> questSnapshot({
   final trivia = library == null
       ? null
       : _triviaSnapshot(s, library, remainingMs);
+  final byRound = _pointsByRound(s, liveTeam, livePoints);
   return {
     'status': 'game',
+    'view': view.name,
     'session': '${s.createdAt}-${s.seed}',
     'map': s.game.name,
     'game': s.game.title,
@@ -131,7 +162,11 @@ Map<String, Object?> questSnapshot({
           'name': t.name,
           'color': _hex(teamStyles[t.paletteIndex].color.toARGB32()),
           'shape': teamStyles[t.paletteIndex].shape.name,
+          // Pins and chips show the team's letter: A for the first colour,
+          // matching the default names (Team A, Team B, ...).
+          'letter': String.fromCharCode(65 + t.paletteIndex),
           'score': s.scores[i] + (i == liveTeam ? livePoints : 0),
+          'byRound': byRound[i],
         },
     ],
   };
@@ -175,6 +210,27 @@ Map<String, Object?>? _triviaSnapshot(
       'explanation': q.explanation,
     },
   };
+}
+
+/// Each team's points per round, null where it has not played yet. The turn
+/// being played counts as it goes, as in the live score. (A turn awaiting
+/// review is already in the history.)
+List<List<int?>> _pointsByRound(Session s, int liveTeam, int livePoints) {
+  final rounds = s.config.rounds;
+  final table = [
+    for (var i = 0; i < s.teams.length; i++) List<int?>.filled(rounds, null),
+  ];
+  void add(int team, int round, int points) {
+    if (team < 0 || team >= table.length) return;
+    if (round < 1 || round > rounds) return;
+    table[team][round - 1] = (table[team][round - 1] ?? 0) + points;
+  }
+
+  for (final h in s.history) {
+    add(h.team, h.round, h.points);
+  }
+  if (s.phase == Phase.playing) add(liveTeam, s.round, livePoints);
+  return table;
 }
 
 /// Points earned in the current turn that are not in [Session.scores] yet:

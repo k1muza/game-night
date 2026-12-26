@@ -46,7 +46,7 @@ void main(List<String> args) {
     bytes += dest.lengthSync();
   }
 
-  for (final f in ['board.js', 'display.js', 'display.css']) {
+  for (final f in ['board.js', 'scoreboard.js', 'display.js', 'display.css']) {
     copy('${web.path}/$f', f);
   }
   copy('${web.path}/fonts/Cinzel.ttf', 'fonts/Cinzel.ttf');

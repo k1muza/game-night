@@ -24,6 +24,7 @@ class QuestFeed extends ChangeNotifier {
   final Duration coalesce;
 
   GameKind? _lobbyGame;
+  late QuestView _view = QuestView.parse(controller.store.value(viewKey));
   String _key = '';
   int _revision = 0;
   int _holds = 0;
@@ -34,6 +35,19 @@ class QuestFeed extends ChangeNotifier {
   set lobbyGame(GameKind? game) {
     if (_lobbyGame == game) return;
     _lobbyGame = game;
+    _schedule();
+  }
+
+  /// Store key of the host's last choice of [view].
+  static const viewKey = 'quest.view';
+
+  /// What every display shows: the quest map or the scoreboard. Remembered
+  /// across launches.
+  QuestView get view => _view;
+  set view(QuestView v) {
+    if (_view == v) return;
+    _view = v;
+    controller.store.setValue(viewKey, v == QuestView.map ? null : v.name);
     _schedule();
   }
 
@@ -80,6 +94,7 @@ class QuestFeed extends ChangeNotifier {
   Map<String, Object?> _snapshot(int remainingMs) => questSnapshot(
     session: controller.session,
     lobbyGame: _lobbyGame,
+    view: _view,
     library: controller.library,
     remainingMs: remainingMs,
   );

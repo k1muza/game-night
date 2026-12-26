@@ -314,6 +314,7 @@ class IoQuestDisplayService extends QuestDisplayService {
     '/': 'index.html',
     '/index.html': 'index.html',
     '/board.js': 'board.js',
+    '/scoreboard.js': 'scoreboard.js',
     '/display.js': 'display.js',
     '/display.css': 'display.css',
     '/fonts/Cinzel.ttf': 'fonts/Cinzel.ttf',

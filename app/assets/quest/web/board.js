@@ -2,7 +2,7 @@
 // Adapted from quest-illustrated/board/board.js (same look: stepping stones,
 // milestone badges, floating map pins, hop/landing animation). Changes for Game Night:
 //  - can be re-initialised for a new map or a new game (reset)
-//  - pins carry the team's shape so teams never rely on colour alone
+//  - pins carry the team's letter (A, B, ...) so teams never rely on colour alone
 //  - celebrate(): winners march to the destination, then fireworks
 //  - plain ES2015 and feature-guarded Web Animations for smart-TV browsers
 (function () {
@@ -201,7 +201,14 @@
     el('path', { d: PIN, fill: c, stroke: '#fff', 'stroke-width': 3, 'stroke-linejoin': 'round' }, body);
     el('circle', { cx: 0, cy: -44, r: 14.5, fill: '#1f1720', opacity: 0.2 }, body);
     el('path', { d: 'M-13 -52 A14 14 0 0 1 -3 -59', fill: 'none', stroke: '#fff', 'stroke-width': 3.2, 'stroke-linecap': 'round', opacity: 0.75 }, body);
-    el('path', { d: shapePath(team.shape, 0, -44, 8.5), fill: '#fff', stroke: '#1f1720', 'stroke-width': 2.4, 'stroke-linejoin': 'round' }, body);
+    if (team.letter) {
+      var letter = el('text', { x: 0, y: -44, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-family': 'Cinzel, Georgia, serif',
+        'font-weight': 900, 'font-size': 21, fill: '#fff', stroke: '#1f1720', 'stroke-width': 3, 'stroke-linejoin': 'round', 'paint-order': 'stroke' }, body);
+      letter.textContent = team.letter;
+    } else {
+      // An older app sends only the shape.
+      el('path', { d: shapePath(team.shape, 0, -44, 8.5), fill: '#fff', stroke: '#1f1720', 'stroke-width': 2.4, 'stroke-linejoin': 'round' }, body);
+    }
     var crown = el('path', { d: 'M-11 -69 L-11 -80 L-5.5 -74 L0 -82 L5.5 -74 L11 -80 L11 -69 Z', fill: '#f2c94c', stroke: '#1f1720', 'stroke-width': 1.8 }, body);
     crown.style.display = 'none';
     return { g: g, body: body, float: float, crown: crown, color: c, moving: false, walking: false, anim: null };

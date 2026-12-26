@@ -1,6 +1,6 @@
 # Game Night — Flutter mobile and web app
 
-Four party games for a group: 30-Second Sprint, Charades, Trivia Challenge and Tabuu. Classic play remains one phone passed around the room. Sprint and Tabuu optionally support a second, locally connected referee phone. There are no accounts or cloud backend.
+Four party games for a group: 30-Second Sprint, Charades, Trivia Challenge and Tabuu. Classic play remains one phone passed around the room. Sprint and Tabuu optionally support a referee on a second phone, in its web browser (no app needed there). There are no accounts or cloud backend.
 
 The card decks are **candidate drafts** (see `../content/README.md`). The app is suitable for development and private playtesting, not release.
 
@@ -63,15 +63,14 @@ npx playwright test tests/quest_display.spec.ts # TV display engine, both transp
 | Suite | What it covers |
 |---|---|
 | `test/session_controller_test.dart` | Session creation, team config, rotation, rounds, every game's scoring, timer expiry at the exact deadline, no scoring after expiry, no duplicate scoring, pause/resume, referee Sprint decisions and Tabuu review, Trivia answer randomisation, correct/wrong/timeout, equal difficulty per round, repetition prevention, exhaustion + explicit reshuffle, cross-session freshness, persistence and restore, winners and ties, early end |
-| `test/local_referee_test.dart` | QR/manual pairing, authentication rejection, snapshots, duplicate and stale BUZZ, rapid Sprint actions, deadline races, reconnect, session reset, Classic fallback, correction and held-score confirmation |
-| `test/local_referee_qr_test.dart` | Legacy payload compatibility, compact payload size/QR version, and host QR visual configuration |
-| `integration_test/local_referee_qr_scan_test.dart` | On-device Mobile Scanner/ML Kit QR decode followed by an authenticated local WebSocket pairing |
+| `test/local_referee_test.dart` | The referee host over real loopback sockets: serving the page, hello/ready gating, hidden card before the turn, duplicate and stale BUZZ, Sprint marks and deadline races, held review score and corrections, page close/hide/heartbeat pausing, reconnect, takeover by a newer page, Classic fallback, game over and port reuse |
+| `test/host_referee_screen_test.dart` | Setup's Host Referee option, the QR/address screen, connected state and hosting failures |
 | `test/app_flow_test.dart` | Home → setup defaults → handover hides the card → play; Time! splash, late-tap guard, wake lock; double-tap can't skip results or start the next clock; Resume/Discard; refresh mid-turn; Trivia reveal; paused overlay |
 | `test/content_test.dart` | 2,300 cards match the manifest, IDs preserved, no editorial keys in runtime decks |
 | `e2e/tests/gameplay.spec.ts` | Real Chromium, release build, Pixel-class viewport: full journeys for all four games, concealment during handover, refresh mid-turn (no time gained), refresh between turns + Resume, discard confirmation, **offline play after first load**, 360×640 layout |
 | `test/cast_test.dart` | Google Cast against a fake Cast device on real sockets: protocol framing, launch and join, state mirroring, connection loss, heartbeat timeout, reconnection and catch-up, address changes, takeover by another phone, recovery after an app restart, launch errors; no card content reaches the TV |
 | `test/cast_sheet_test.dart`, `test/quest_display_test.dart` | The Cast to TV sheet and status pill; the browser display server and long-poll |
-| `e2e/tests/quest_display.spec.ts` | The TV display engine in Chromium over HTTP long-poll and as the Cast receiver: live updates, reconnect overlay and catch-up, ended screen, malformed messages, receiver self-close |
+| `e2e/tests/quest_display.spec.ts` | The TV display engine in Chromium over HTTP long-poll and as the Cast receiver: live updates, the scoreboard view (ranking, rounds, live re-ranking, champions, view switching and pinning), reconnect overlay and catch-up, ended screen, malformed messages, receiver self-close |
 
 ## Architecture
 
@@ -110,21 +109,19 @@ e2e/            Playwright tests + tiny static server
 
 **Offline.** Flutter no longer generates a caching service worker (its `flutter_service_worker.js` now unregisters itself), so `tool/build_web.dart` writes `sw.js`: cache-first precache of the shell, code, fonts, icons and the four decks (4.3 MB), versioned by content hash. The engine is built with `--no-web-resources-cdn` (no CDN at runtime); the page tells the worker which CanvasKit variant it loaded so only that one is cached, instead of precaching every variant (20 MB). Fonts are bundled TTFs, so Flutter never fetches fallback fonts.
 
-## Local Referee Mode
+## Host Referee (browser referee)
 
-On native Android and iOS, Sprint and Tabuu setup offer Classic (default) or Referee play. The host starts a temporary WebSocket server on its local Wi-Fi IPv4 interface. Pair by scanning the host QR code or manually entering its address, port and one-time code; both devices must be on the same Wi-Fi or hotspot. Internet access is not used. Web builds leave Referee Mode unavailable and keep Classic play unchanged.
+On native Android and iOS, Sprint and Tabuu setup offer **Classic** (default) or **Host Referee**. Host Referee starts a small web server on the host phone's Wi-Fi or hotspot address and shows a QR code plus the address (for example `192.168.1.20:8095`). The referee scans it with their normal camera and the referee screen opens in their browser: **the referee's phone does not need the app.** Both phones must be on the same Wi-Fi or hotspot; internet is not used. Web builds can't host (browsers can't run a server) and keep Classic play.
 
-The host `SessionController` remains authoritative for card queues, turn/card-instance IDs, scoring, deadlines and persistence. The referee receives only the current playable card projection and sends authenticated, versioned actions. Pairing uses a temporary QR token or a 12-character code, challenge-response authentication and signed messages; it provides integrity/authentication, not encryption. Commands are checked against the session, turn, card instance, game, phase and host deadline; message IDs are idempotent. Tabuu buzzes cannot carry over to another card. Sprint terms support Correct, Disqualify and reversal. Referee-mode scores are held through a review screen until the host confirms. On connection loss the host pauses; reconnect restores the host snapshot, while Classic fallback invalidates the pairing and preserves progress.
+The page is plain HTML/JS in `assets/referee/web/`, served by `lib/services/local_referee_io.dart` with a WebSocket at `/ws`. The host `SessionController` stays authoritative for card queues, turn/card-instance IDs, scoring, deadlines and persistence. The page receives only the current card while it is in play, and sends actions that are checked against the turn, card instance, phase and host deadline; message IDs are idempotent. Tabuu buzzes cannot carry over to another card. Sprint terms support Correct, Disqualify and reversal. Referee-mode scores are held through a review screen until the host confirms, and the referee can request a correction there.
 
-Pairing tokens are random and temporary, but local WebSockets are unencrypted. Use a trusted in-person network. The embedded server is not kept alive in the background. If the host process is restarted, its ephemeral credentials are gone and the saved game is switched safely to Classic Mode. QR camera access is requested only when the referee selects scanning.
+If the referee page closes, is hidden (screen off, another app) or goes silent for 4.5 s, the host pauses the turn and can't start the next one; the page reconnects by itself and resynchronises. A newer page (a reload, or another phone) replaces the previous one. The server prefers ports 8095–8098 and keeps its port across restarts, so an open referee page also picks up the host's next referee game and a game restored after the app restarts.
 
-The host QR uses the existing `qr_flutter` package: 260 logical pixels, circular data modules and finder eyes, medium error correction, dark ink on a warm-white card, and a 14-pixel renderer quiet zone surrounded by a 12-pixel same-color frame (more than four modules at the rendered v8 size). No center logo is used. Pairing payload v3 is compact JSON (`v`, `h`, `p`, `s`, `t`, `e`); the session ID remains 128 random bits and the token 256 random bits, encoded as unpadded base64url to reduce text length. Readers continue to accept verbose v2 payloads. An on-device integration test runs the entire framed QR through `mobile_scanner`'s Android ML Kit image analyzer and completes a local pairing.
-
-The current UI captures are in [`docs/screenshots/`](../docs/screenshots/). They include Home, Referee setup, manual joining, and the host pairing QR; sample pairing details are synthetic and no live credentials are included. The QR capture is from a debug session, so any yellow baseline guides are Flutter diagnostics rather than app text styling; release builds omit them.
+**No login.** There is no pairing secret: anyone on the same private network who opens the address can referee, and the connection is unencrypted. Requests from outside private (RFC 1918) addresses are refused. Use a trusted in-person network. Browsers don't allow keeping the screen awake on a plain-HTTP local page, so the referee phone follows its own screen-timeout setting.
 
 ## Cast to TV (live quest map)
 
-On native Android and iOS, **Cast to TV** (on the setup screen's quest map card and in the in-game menu) shows the live quest map on a TV: team pins moving along the route, scores, whose turn it is, round progress and the finish. Play continues on the phone, and no card content, answer or control reaches the TV.
+On native Android and iOS, **Cast to TV** (on the setup screen's quest map card and in the in-game menu) shows the live quest map on a TV: team pins moving along the route, scores, whose turn it is, round progress and the finish. The host can switch the TV to a **scoreboard** instead: a ranked table of every team's points round by round, with live totals and animated rank changes ([details](docs/quest-display.md#map-or-scoreboard)). Play continues on the phone, and no card content, answer or control reaches the TV.
 
 Two ways to connect share one display engine (`assets/quest/web/`) and one state feed (`lib/quest/quest_feed.dart`):
 
@@ -175,7 +172,7 @@ Newly proposed (not in the boards): the paused overlay, the "deck empty" states,
 - The browser Back button on Android leaves the app (the session is saved and offered for Resume). Flutter's default single-page navigation doesn't map browser history.
 - First load downloads the rendering engine (CanvasKit: 5.7 MB on Chromium browsers, 7.2 MB elsewhere, before compression) on top of the 4.3 MB precache. On slow connections, open the app once on Wi-Fi before the party.
 - Offline was verified in Chromium; Safari/Firefox installation and offline behaviour have not been tested on devices.
-- Local referee transport has automated loopback integration coverage, but two-physical-phone Wi-Fi/hotspot play, cross-platform Android/iOS pairing, camera-denial recovery, screen locking and Wi-Fi changes still require manual verification.
+- The browser referee has automated loopback coverage of the host and was driven in headless Chrome at 390×844 (Tabuu BUZZ, Sprint marks, review correction). Two physical phones on Wi-Fi/hotspot, iOS Safari and Android Chrome as the referee, screen locking and Wi-Fi changes still need manual verification.
 - An iOS build cannot be produced on Windows; it requires macOS and Xcode.
 - Cast to TV is covered by automated tests against a fake Cast device and a stand-in receiver SDK. Real Chromecast/Google TV play, and compiling the iOS Bonjour discovery code, still need manual verification ([checklist](../docs/cast-to-tv.md#still-needs-a-real-device)). Google Cast needs the TV online once to load the receiver; offline parties use the browser display.
 - The UI is English only (Shona/Ndebele strings were an open item in the design review).
@@ -183,7 +180,7 @@ Newly proposed (not in the boards): the paused overlay, the "deck empty" states,
 
 ## Review and verification log
 
-- **Local Referee implementation:** see the [implementation and validation report](../docs/local-referee-mode-report.md) for automated results, Android APK build details, platform limits, and the remaining physical-device checklist.
+- **Local Referee implementation:** the [implementation and validation report](../docs/local-referee-mode-report.md) describes the earlier app-to-app referee, since replaced by the browser referee (see Host Referee above).
 
 - **Automated:** 52 Flutter unit/widget tests; 9 Playwright journeys plus a 24-screen capture at 390×844 and 360×740, run in headless Chromium against the release build.
 - **Independent review:** one adversarial reviewer agent read the code, design boards and screenshots without seeing my conclusions. It scored the build ~82.5/100 and found no score-corrupting bug. It raised two major flow issues (double-taps carrying over between screens; a late Lock in tap skipping the Trivia reveal) and four robustness issues (dead Pause button on the Trivia reveal, crash on saved sessions with removed card IDs, a race in engine caching for offline, Trivia explanation off-screen at 360 px). All six were fixed, with regression tests where testable. Minor fixes followed: strict lock-in, accurate "ended early" text, Undo moved away from the Got it pad, the wake-lock race, the ticker idling while paused, duplicate team names, validation before writing decks, and dead code.

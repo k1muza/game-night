@@ -1,6 +1,10 @@
 // Quest display client. Read-only: receives the public game state from the
-// Game Night app and renders it with questBoard. Plain ES2015 + XHR for
-// smart-TV browsers.
+// Game Night app and renders it with questBoard (the map) or questScoreboard
+// (the table), whichever the host picked. Plain ES2015 + XHR for smart-TV
+// browsers.
+//
+// A screen can pin one view with ?view=map or ?view=scores in its address,
+// e.g. the map on the TV and the table on a laptop beside it.
 //
 // The state arrives through a transport:
 //  - by default, long-polling the app's local web server
@@ -14,6 +18,10 @@
   var $ = function (id) { return document.getElementById(id); };
   var stage = $('stage'), bg = $('bg'), svg = $('ov'), fxCanvas = $('fx');
   var board = window.questBoard;
+  var scoreboard = window.questScoreboard;
+  scoreboard.mount($('sb'));
+  var pinnedView = (/[?&]view=(map|scores)(?:&|$)/.exec(location.search) || [])[1] || null;
+  var view = 'map', sbCelebrated = null;
 
   var ended = false;
   var latest = null;          // last state from the app
@@ -123,8 +131,12 @@
     if (loadingMap) return; // render() runs again when the map is ready
     $('idle').classList.add('hidden');
     stage.classList.remove('hidden');
+    var next = pinnedView || (s.view === 'scores' ? 'scores' : 'map');
+    var switched = next !== view;
+    view = next;
+    stage.classList.toggle('scores', view === 'scores');
     if (s.status === 'lobby') { hideQuiz(); renderLobby(s); }
-    else { renderQuiz(s); renderGame(s); }
+    else { renderQuiz(s); renderGame(s, switched); }
     resize();
   }
 
@@ -150,6 +162,7 @@
         shown = true;
         bg.src = img.src;
         bg.classList.add('ready');
+        scoreboard.backdrop(img);
         mapId = id; loadingMap = null;
         sessionId = null; celebrated = null; lastScores = {};
         board.init({ route: route, svg: svg, stopCount: 30 });
@@ -173,22 +186,37 @@
     hideWin();
     setStatus(s.game, 'Get ready to set off…', null);
     $('chips').innerHTML = '';
+    if (view === 'scores') scoreboard.lobby(s, route.title);
   }
 
-  function renderGame(s) {
+  // switched: the view just changed between map and scoreboard, so the newly
+  // shown one is drawn as it stands rather than animating old changes.
+  function renderGame(s, switched) {
     var fresh = s.session !== sessionId;
     if (fresh) {
       if (sessionId !== null) board.init({ route: route, svg: svg, stopCount: s.stops });
-      sessionId = s.session; celebrated = null; lastScores = {};
+      sessionId = s.session; celebrated = null; sbCelebrated = null; lastScores = {};
       hideWin();
     }
     var playingPhase = s.phase === 'ready' || s.phase === 'playing' || s.phase === 'turnReview';
+    // Behind the scoreboard the map is kept current without animating, so
+    // switching back shows it as it stands (the victory march waits for it).
     board.applyState({
       stopCount: s.stops,
       activeTeamId: playingPhase ? s.activeTeam : null,
-      teams: s.teams.map(function (t) { return { id: t.id, name: t.name, color: t.color, shape: t.shape, score: t.score }; }),
-    }, { instant: fresh });
-    renderChips(s, fresh);
+      teams: s.teams.map(function (t) { return { id: t.id, name: t.name, color: t.color, shape: t.shape, letter: t.letter, score: t.score }; }),
+    }, { instant: fresh || view === 'scores' });
+    if (view === 'scores') {
+      hideWin();
+      scoreboard.render(s, route.title, { fresh: fresh || switched });
+      if (!s.finished) sbCelebrated = null;
+      else if (sbCelebrated !== s.session) {
+        sbCelebrated = s.session;
+        fireworks(fresh || switched ? 4000 : 9000, { x: 0.5, y: 0.3 });
+      }
+      return;
+    }
+    renderChips(s, fresh || switched);
     renderStatus(s);
     if (s.finished) {
       if (celebrated !== s.session) {
@@ -240,6 +268,18 @@
   function shapeSvg(t) {
     var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     s.setAttribute('viewBox', '-12 -12 24 24');
+    if (t.letter) {
+      // The team's letter on its colour, as on its map pin.
+      var disc = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      disc.setAttribute('r', '10.5'); disc.setAttribute('fill', t.color); disc.setAttribute('stroke', '#3b2b25'); disc.setAttribute('stroke-width', '1.6');
+      var tx = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      tx.setAttribute('text-anchor', 'middle'); tx.setAttribute('dominant-baseline', 'central'); tx.setAttribute('y', '0.5');
+      tx.setAttribute('font-size', '13'); tx.setAttribute('font-weight', '900'); tx.setAttribute('fill', '#fff');
+      tx.setAttribute('stroke', '#3b2b25'); tx.setAttribute('stroke-width', '2'); tx.setAttribute('paint-order', 'stroke');
+      tx.textContent = t.letter;
+      s.appendChild(disc); s.appendChild(tx);
+      return s;
+    }
     var p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
     var d = { circle: 'M-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z', triangle: 'M0 -10L9.5 7.5L-9.5 7.5Z', square: 'M-8 -8H8V8H-8Z',
       diamond: 'M0 -10.5L10 0L0 10.5L-10 0Z', hex: 'M9.5 0L4.8 8.2L-4.8 8.2L-9.5 0L-4.8 -8.2L4.8 -8.2Z',
@@ -374,13 +414,14 @@
 
   // Canvas fireworks over the destination, plus confetti. Runs for `ms`, then stops.
   var fxRun = 0;
-  function fireworks(ms) {
+  // origin: where the bursts go off, as fractions of the stage (default: the destination).
+  function fireworks(ms, origin) {
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var run = ++fxRun;
     var ctx = fxCanvas.getContext('2d');
     var dpr = Math.min(1.5, window.devicePixelRatio || 1);
     var W = fxCanvas.width = Math.round(stage.clientWidth * dpr), H = fxCanvas.height = Math.round(stage.clientHeight * dpr);
-    var f = board.finishPoint();
+    var f = origin || board.finishPoint();
     var parts = [], t0 = null, nextBurst = 0;
     var palette = ['#f2c94c', '#fff3b0', '#ff7ab6', '#5cc8ff', '#b4e33d', '#ffffff', '#ff9f43'];
     function burst(x, y, n, power) {
@@ -424,7 +465,8 @@
   // ------------------------------------------------------------ layout
   // --fw/--fh: the 16:9 frame that fits the screen. --u: 1% of its width,
   // the unit every HUD size is in (display.css shrinks it for the smaller
-  // map shown beside a Trivia question).
+  // map shown beside a Trivia question). --s: 1% of the stage's width, the
+  // scoreboard's unit, so the table scales with the stage.
   function resize() {
     var vw = window.innerWidth, vh = window.innerHeight;
     var fw = Math.min(vw, vh * 16 / 9) || stage.clientWidth;
@@ -432,6 +474,7 @@
     root.setProperty('--fw', fw + 'px');
     root.setProperty('--fh', (fw * 9 / 16) + 'px');
     root.setProperty('--u', (fw / 100) + 'px');
+    root.setProperty('--s', (fw * (document.body.classList.contains('quiz') ? 0.63 : 1) / 100) + 'px');
   }
   window.addEventListener('resize', resize);
   resize();

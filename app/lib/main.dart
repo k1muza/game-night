@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -27,17 +29,25 @@ Future<void> main() async {
   final store = results[1] as PrefsSessionStore;
   final controller = SessionController(library: library, store: store)
     ..restore();
-  // A process restart invalidates the ephemeral pairing token and embedded
-  // server. Preserve the session but resume it safely as a local game.
-  if (controller.session?.config.mode == PlayMode.referee) {
-    controller.switchToClassic();
+  final referee = createLocalRefereeService(controller);
+  // A restored referee game serves its page again (on the same port when it
+  // can, so an open referee page reconnects by itself). Where hosting isn't
+  // possible, it continues as a one-phone game.
+  final restored = controller.session;
+  if (restored?.config.mode == PlayMode.referee) {
+    if (!referee.supported || restored!.phase == Phase.gameResults) {
+      controller.switchToClassic();
+    } else {
+      // On failure the in-game banner offers the QR screen or Classic Mode.
+      unawaited(referee.startHost().catchError((Object _) {}));
+    }
   }
   runApp(
     GameNightApp(
       controller: controller,
       fx: Fx(),
       store: store,
-      referee: createLocalRefereeService(controller),
+      referee: referee,
       questDisplay: createQuestDisplayService(controller),
     ),
   );

@@ -55,9 +55,9 @@ class AppScope extends InheritedWidget {
   bool updateShouldNotify(AppScope old) => false;
 }
 
-enum AppRoute { home, setup, hostPairing, joinReferee, referee, session }
+enum AppRoute { home, setup, hostReferee, session }
 
-/// Small top-level navigation for game and pairing flows.
+/// Small top-level navigation for the game flows.
 class AppNav extends ChangeNotifier {
   AppRoute route = AppRoute.home;
   GameKind setupGame = GameKind.sprint;
@@ -69,9 +69,7 @@ class AppNav extends ChangeNotifier {
   }
 
   void session() => _go(AppRoute.session);
-  void hostPairing() => _go(AppRoute.hostPairing);
-  void joinReferee() => _go(AppRoute.joinReferee);
-  void referee() => _go(AppRoute.referee);
+  void hostReferee() => _go(AppRoute.hostReferee);
 
   void _go(AppRoute r) {
     route = r;
@@ -148,11 +146,8 @@ class _GameNightAppState extends State<GameNightApp>
       unawaited(referee.resumeFromBackground());
       unawaited(questDisplay.resumeFromBackground());
       widget.fx.keepAwake(
-        (widget.controller.session?.phase == Phase.playing &&
-                widget.controller.session?.turn?.paused != true) ||
-            (referee.status == RefereeConnectionStatus.connected &&
-                referee.snapshot?['phase'] == Phase.playing.name &&
-                referee.snapshot?['paused'] != true),
+        widget.controller.session?.phase == Phase.playing &&
+            widget.controller.session?.turn?.paused != true,
       );
     } else if (state == AppLifecycleState.detached ||
         state == AppLifecycleState.paused ||
@@ -248,32 +243,10 @@ class _ShellState extends State<_Shell> {
     setState(() {});
   }
 
-  Future<void> _repairRefereePairing() async {
-    try {
-      await widget.referee.startHost();
-      if (mounted) widget.nav.hostPairing();
-    } catch (error) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Could not restart pairing: $error')),
-        );
-      }
-    }
-  }
-
-  Future<void> _cancelHostPairing() async {
-    await widget.referee.takeOverClassic();
-    if (mounted) widget.nav.session();
-  }
-
   void _syncWakeLock() => widget.fx.keepAwake(
-    (widget.controller.session?.phase == Phase.playing &&
-            widget.controller.session?.turn?.paused != true &&
-            widget.nav.route == AppRoute.session) ||
-        (widget.nav.route == AppRoute.referee &&
-            widget.referee.status == RefereeConnectionStatus.connected &&
-            widget.referee.snapshot?['phase'] == Phase.playing.name &&
-            widget.referee.snapshot?['paused'] != true),
+    widget.controller.session?.phase == Phase.playing &&
+        widget.controller.session?.turn?.paused != true &&
+        widget.nav.route == AppRoute.session,
   );
 
   void _onChange() {
@@ -342,9 +315,7 @@ class _ShellState extends State<_Shell> {
         key: ValueKey(widget.nav.setupGame),
         game: widget.nav.setupGame,
       ),
-      AppRoute.hostPairing => const HostPairingScreen(),
-      AppRoute.joinReferee => const JoinRefereeScreen(),
-      AppRoute.referee => const RefereeGameScreen(),
+      AppRoute.hostReferee => const HostRefereeScreen(),
       AppRoute.session => switch (s!.phase) {
         Phase.ready => HandoverScreen(
           key: ValueKey('ready-${s.history.length}'),
@@ -376,14 +347,11 @@ class _ShellState extends State<_Shell> {
       canPop: route == AppRoute.home,
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) {
-          if (route == AppRoute.hostPairing) {
-            unawaited(_cancelHostPairing());
+          if (route == AppRoute.hostReferee) {
+            widget.nav.session();
             return;
           }
           if (s?.phase == Phase.playing) c.pause();
-          if (route == AppRoute.joinReferee || route == AppRoute.referee) {
-            unawaited(widget.referee.stop());
-          }
           widget.nav.home();
         }
       },
@@ -427,7 +395,8 @@ class _ShellState extends State<_Shell> {
                             const SizedBox(width: 8),
                             Expanded(
                               child: Text(
-                                'Referee disconnected. The turn is paused.',
+                                widget.referee.connectionError ??
+                                    'No referee connected yet.',
                                 style: Gn.uiStyle(
                                   13,
                                   color: Gn.text1,
@@ -441,8 +410,8 @@ class _ShellState extends State<_Shell> {
                           mainAxisAlignment: MainAxisAlignment.end,
                           children: [
                             TextButton(
-                              onPressed: _repairRefereePairing,
-                              child: const Text('Re-pair'),
+                              onPressed: widget.nav.hostReferee,
+                              child: const Text('Show referee QR'),
                             ),
                             TextButton(
                               onPressed: widget.referee.takeOverClassic,

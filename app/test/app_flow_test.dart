@@ -6,7 +6,6 @@ import 'package:game_night/model/game_kind.dart';
 import 'package:game_night/services/fx.dart';
 import 'package:game_night/services/local_referee_types.dart';
 import 'package:game_night/session/session.dart';
-import 'package:game_night/ui/screens/local_referee.dart';
 import 'package:game_night/ui/widgets/common.dart';
 
 import 'helpers.dart';
@@ -148,7 +147,7 @@ void main() {
     await t.pump(const Duration(milliseconds: 400));
 
     expect(find.text('Classic'), findsOneWidget);
-    expect(find.text('Referee'), findsOneWidget);
+    expect(find.text('Host Referee'), findsWidgets);
     expect(find.text('Classic: One phone.'), findsOneWidget);
 
     await t.tap(find.byIcon(Icons.settings_rounded));
@@ -219,28 +218,12 @@ void main() {
     expect(last.hitTestable(), findsOneWidget);
   });
 
-  testWidgets('referee pairing and game screens initialize from AppScope', (
+  testWidgets('Home has no join-as-referee entry: referees use a browser', (
     t,
   ) async {
     final a = AppHarness();
     await a.pump(t);
-    final nav = t.widget<AppScope>(find.byType(AppScope)).nav;
-
-    nav.hostPairing();
-    await t.pump(const Duration(milliseconds: 300));
-    expect(find.byType(HostPairingScreen), findsOneWidget);
-
-    nav.joinReferee();
-    await t.pump(const Duration(milliseconds: 300));
-    expect(find.byType(JoinRefereeScreen), findsOneWidget);
-
-    nav.referee();
-    await t.pump(const Duration(milliseconds: 300));
-    expect(find.byType(RefereeGameScreen), findsOneWidget);
-    expect(
-      find.text('Waiting for the host to synchronise the game…'),
-      findsOneWidget,
-    );
+    expect(find.text('Join as Referee'), findsNothing);
   });
 
   testWidgets('Home → setup with defaults → handover hides the card → play', (
